@@ -1,0 +1,199 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Especificaciones técnicas de montaje}
+\renewcommand{\VolNum}{04}
+
+\begin{document}
+\Caratula{VOLUMEN 04}{ESPECIFICACIONES TÉCNICAS DE MONTAJE}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{GENERALIDADES}
+\subsection{Alcance}
+Este volumen define los procedimientos, tolerancias, pruebas y requisitos de seguridad del
+\textbf{montaje electromecánico} de la \Proyecto: transporte en obra, montaje de la tubería forzada y de los
+equipos hidromecánicos, montaje de los grupos turbina--generador, montaje eléctrico, pruebas y puesta en
+servicio.
+
+\subsection{Normas de seguridad y calidad}
+\begin{itemize}[leftmargin=*,nosep]
+\item Reglamento de Seguridad y Salud en el Trabajo con Electricidad (RESESATE), R.M. N.° 111-2013-MEM/DM.
+\item Ley N.° 29783 de Seguridad y Salud en el Trabajo y su reglamento.
+\item Norma G.050 Seguridad durante la construcción (RNE).
+\item CNE Suministro 2011 y CNE Utilización.
+\item Manuales de montaje de los fabricantes (prevalecen en tolerancias específicas).
+\end{itemize}
+
+\subsection{Obligaciones del contratista}
+\begin{itemize}[leftmargin=*]
+\item Presentar antes de iniciar el montaje: plan de trabajo, procedimientos de montaje, plan de seguridad
+(IPERC por actividad), plan de calidad y relación de personal y equipos.
+\item Disponer de un ingeniero residente electromecánico colegiado y de supervisores de montaje de los
+fabricantes de la turbina y el generador.
+\item Llevar el cuaderno de obra y los protocolos firmados de cada actividad.
+\end{itemize}
+
+% =====================================================================
+\section{TRANSPORTE, RECEPCIÓN Y ALMACENAMIENTO}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Estudio de ruta} Juliaca--Putina--Cuyocuyo--Sandia: gálibos, capacidad de puentes y radios
+de curva para las piezas más pesadas (estator, transformador de \STrafo~MVA, virolas de tubería).
+\item \textbf{Época:} el transporte de piezas pesadas se programará entre mayo y octubre, fuera de la
+temporada de huaicos.
+\item \textbf{Recepción:} inspección visual y verificación contra la lista de embarque. En el transformador
+se revisan el registrador de impactos y el punto de rocío del gas o aceite.
+\item \textbf{Almacenamiento:} equipos eléctricos bajo techo, con calefacción anticondensación; virolas
+sobre durmientes y con tapas en los extremos.
+\end{enumerate}
+
+% =====================================================================
+\section{MONTAJE DE LA TUBERÍA FORZADA}
+\subsection{Secuencia}
+\begin{enumerate}[leftmargin=*]
+\item Verificación topográfica de ejes y cotas de silletas y anclajes (\nSil~silletas).
+\item Izaje de virolas con grúa o winche de cable en la ladera, de abajo hacia arriba, empezando en el
+anclaje inferior.
+\item Alineamiento y presentación de juntas; soldadura con procedimiento calificado (WPS/PQR, AWS D1.1) y
+soldadores homologados.
+\item Ensayos no destructivos de soldaduras de campo: 100\% de ultrasonido o radiografía en tramos 3 y 4
+(mayor presión) y 25\% en tramos 1 y 2.
+\item Vaciado de concreto de anclajes después de soldar y aceptar el tramo correspondiente.
+\item Retoque de pintura en juntas soldadas (mismo sistema que en fábrica).
+\end{enumerate}
+
+\subsection{Tolerancias}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Lc@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Tolerancia}\\
+\midrule
+Desalineamiento entre virolas (high-low) & $\leq$ 10\% del espesor, máx. 2~mm\\
+Ovalidad & $\leq$ 0.5\% del diámetro (\DV~m)\\
+Desviación del eje en planta y perfil & $\pm$ 20~mm\\
+Cota de apoyo de silletas & $\pm$ 10~mm\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Prueba hidrostática en campo}
+Se prueba por tramos, con tapas provisionales, a \textbf{1.25 veces la presión máxima de diseño} del tramo
+(\pmax~MPa en el tramo inferior). La presión se mantiene 2~h sin caídas ni filtraciones. El llenado y el
+vaciado se hacen lentamente y con venteo en los puntos altos.
+
+% =====================================================================
+\section{MONTAJE DE EQUIPOS HIDROMECÁNICOS}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Compuertas:} empotrar guías y marcos en segunda etapa de concreto; tolerancia de planitud de
+sellos $\pm$1~mm; prueba de estanqueidad y de operación (10 ciclos).
+\item \textbf{Rejillas y limpiarrejas:} verificar la inclinación de diseño (75°) y el recorrido completo
+del rastrillo.
+\item \textbf{Válvulas de guardia:} montaje con el carrete de desmontaje; prueba de cierre por contrapeso
+con flujo (prueba de cierre de emergencia durante la puesta en servicio).
+\end{itemize}
+
+% =====================================================================
+\section{MONTAJE DE LOS GRUPOS TURBINA -- GENERADOR}
+\subsection{Secuencia típica (eje horizontal)}
+\begin{enumerate}[leftmargin=*]
+\item Nivelación y fijación de placas de anclaje y pernos de fundación; concreto de segunda etapa (grout)
+sin retracción.
+\item Montaje de la carcasa de la turbina y del distribuidor (bifurcación hacia los \zsel~inyectores).
+\item Montaje de los cojinetes y del eje; colocación del rodete Pelton (\Dpsel~m).
+\item Montaje del estator y del rotor del generador (\polos~polos) con el puente grúa de 20~t.
+\item Alineamiento turbina--generador.
+\item Montaje de inyectores, agujas, deflectores y servomotores; calibración de carreras.
+\item Montaje de la unidad oleohidráulica, tuberías de aceite y sistema de refrigeración.
+\item Instrumentación: RTD, sensores de vibración, velocidad (tacómetro y relé de sobrevelocidad) y presión.
+\end{enumerate}
+
+\subsection{Tolerancias de montaje}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Lc@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Tolerancia}\\
+\midrule
+Nivelación de placas base & $\leq$ 0.05~mm/m\\
+Alineamiento de ejes (desplazamiento radial) & $\leq$ 0.05~mm\\
+Alineamiento de ejes (angular) & $\leq$ 0.03~mm/100~mm\\
+Excentricidad del chorro respecto al plano de cucharas & $\leq$ 1~mm\\
+Entrehierro del generador (variación) & $\leq$ $\pm$10\% del valor medio\\
+Holgura de cojinetes & Según fabricante\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{MONTAJE ELÉCTRICO}
+\subsection{Transformador de potencia}
+\begin{enumerate}[leftmargin=*,nosep]
+\item Posicionamiento sobre su base con foso de aceite y muro cortafuego.
+\item Montaje de bushings, radiadores, conservador y accesorios.
+\item Tratamiento y llenado de aceite al vacío; reposo mínimo de 24~h antes de energizar.
+\item Pruebas: relación de transformación, resistencia de devanados, aislamiento (IR e índice de
+polarización), factor de potencia del aislamiento, rigidez dieléctrica y análisis de gases del aceite.
+\end{enumerate}
+
+\subsection{Celdas, cables y tableros}
+\begin{itemize}[leftmargin=*]
+\item Celdas de \Vgen~kV: nivelación, unión de barras con torque especificado y prueba de resistencia de
+contactos ($\mu\Omega$).
+\item Cables N2XSY: tendido en bandejas o ductos respetando el radio mínimo de curvatura (15$\times$ el
+diámetro exterior); terminaciones termocontraíbles; prueba VLF o de tensión aplicada después de instalar.
+\item Cableado de control: identificación en ambos extremos, pruebas de continuidad y de aislamiento.
+\end{itemize}
+
+\subsection{Patio de llaves y línea de \Vlin~kV}
+\begin{itemize}[leftmargin=*]
+\item Montaje de estructuras, equipos y barras; pruebas de interruptores (tiempos de apertura y cierre,
+resistencia de contactos) y de transformadores de medida (relación y polaridad).
+\item Línea: replanteo, excavación y cimentación de estructuras, izado, tendido y flechado del AAAC
+120~mm$^2$ según la tabla de tensado, puesta a tierra de cada estructura ($\leq$25~$\Omega$).
+\end{itemize}
+
+\subsection{Malla de puesta a tierra}
+Excavación a \hmalla~m, tendido del conductor de Cu 70~mm$^2$ en cuadrícula de \Dmalla~m, \nrod~varillas
+y conexiones exotérmicas. Al terminar se mide la resistencia por el método de caída de potencial: debe ser
+$\leq$\Rg~$\Omega$. También se miden las tensiones de toque y de paso.
+
+% =====================================================================
+\section{PRUEBAS Y PUESTA EN SERVICIO}
+\subsection{Pruebas en seco (sin agua)}
+\begin{itemize}[leftmargin=*,nosep]
+\item Prueba funcional de protecciones con inyección secundaria (curvas y disparos).
+\item Pruebas del SCADA: señales punto a punto, mandos, alarmas y enclavamientos.
+\item Prueba de servomotores, deflectores y válvulas (tiempos de apertura y cierre).
+\end{itemize}
+
+\subsection{Pruebas con agua}
+\begin{enumerate}[leftmargin=*]
+\item Llenado lento del canal, de la cámara de carga y de la tubería mediante el bypass. Inspección de
+anclajes y juntas.
+\item Primer giro mecánico, verificación de vibraciones y de temperaturas de cojinetes.
+\item Prueba de sobrevelocidad (disparo a 115\% $n$) y medición del embalamiento.
+\item Secado y pruebas del generador en vacío y en cortocircuito (curvas características).
+\item Sincronización con el SEIN y toma de carga en escalones de 25\%, 50\%, 75\% y 100\%.
+\item \textbf{Rechazos de carga} al 25\%, 50\%, 75\% y 100\%: medir la sobrepresión (debe ser
+$\leq$\dHmich~m) y la sobrevelocidad.
+\item Prueba de eficiencia según IEC 60041 y verificación de la potencia garantizada (\PtUnid~kW por
+turbina).
+\item Operación continua de 72~h sin fallas.
+\end{enumerate}
+
+\subsection{Recepción}
+La recepción provisional se da después de la operación continua y de presentar los protocolos, los planos
+conforme a obra y los manuales. El COES otorga la \textbf{operación comercial} cuando se completan sus
+procedimientos de operatividad.
+
+% =====================================================================
+\section{CAPACITACIÓN}
+El contratista capacitará al personal de operación y mantenimiento (40~h teóricas y 80~h prácticas mínimo)
+en operación de los grupos, SCADA, maniobras en MT/AT con RESESATE, mantenimiento predictivo
+(vibraciones, termografía, análisis de aceite) y mantenimiento de rodetes Pelton (reparación de erosión
+por sedimentos).
+\end{document}

@@ -1,0 +1,78 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\renewcommand{\Volumen}{Planos}
+\renewcommand{\VolNum}{10}
+
+\begin{document}
+\Caratula{VOLUMEN 10}{PLANOS -- LISTA DE PLANOS}
+
+\begin{LimitacionesBox}[Alcance de esta entrega]
+Esta entrega incluye \textbf{10 láminas A3 de gabinete} (archivo \texttt{10\_Planos\_A3.pdf} e imágenes PNG en la
+carpeta \texttt{imagenes}), generadas con el código del Vol.~13 a partir de los resultados de cálculo. Son láminas
+de ingeniería básica: los trazos y cotas se validarán con la topografía y la geotecnia definitivas. La lista de
+la sección~2 es el juego completo de planos para la ingeniería de detalle (AutoCAD/Civil 3D).
+\end{LimitacionesBox}
+
+\section{LÁMINAS INCLUIDAS EN ESTA ENTREGA}
+\begin{center}\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+\textbf{Lámina} & \textbf{Título} & \textbf{Escala}\\
+\midrule
+L-00 & Índice de láminas y datos generales & S/E\\
+PU-01 & Plano de ubicación y localización (nacional, regional, provincial y del proyecto) & Indicada\\
+PG-01 & Planta general de obras, trazo de la LT 60~kV y perfil longitudinal & Indicada\\
+PH-01 & Obras hidráulicas: barraje, canal, desarenador y cámara de carga & 1:100 / 1:50 / 1:250\\
+PT-01 & Turbina Pelton: rodete (vista frontal, corte A-A y modelo 3D) & 1:10\\
+PT-02 & Turbina Pelton: cuchara (vista y cortes) & 1:4\\
+PT-03 & Turbina Pelton: inyector, tobera, aguja, deflector y servomotor & 1:10 / 1:4\\
+PT-04 & Turbina Pelton: diagramas de diseño y selección & S/E\\
+PM-01 & Casa de máquinas: disposición general (planta y corte) & 1:200\\
+PE-01 & Diagrama unifilar y sistema eléctrico & S/E\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{LISTA COMPLETA DE PLANOS PARA LA INGENIERÍA DE DETALLE}
+
+\begin{center}\small
+\begin{longtable}{@{}lp{6.8cm}p{5.2cm}@{}}
+\toprule
+\textbf{Código} & \textbf{Título} & \textbf{Información de origen}\\
+\midrule
+\endhead
+\rowcolor{AzulFondo}\multicolumn{3}{@{}l}{\textbf{GENERALES}}\\
+G-01 & Ubicación y localización & Vol.~13 (KML/GeoJSON), Vol.~01\\
+G-02 & Planta general del aprovechamiento & Topografía, Vol.~13\\
+G-03 & Perfil longitudinal general & Vol.~05 (perfil), topografía\\
+\rowcolor{AzulFondo}\multicolumn{3}{@{}l}{\textbf{OBRAS CIVILES}}\\
+C-01 & Bocatoma: planta, cortes y detalles del barraje & Vol.~05 (\S~Bocatoma)\\
+C-02 & Bocatoma: poza disipadora, limpia y muros & Vol.~05\\
+C-03 & Desarenador: planta y cortes & Vol.~05 (\S~Desarenador)\\
+C-04 & Canal de conducción: planta y perfil (3 láminas) & Vol.~05, topografía\\
+C-05 & Canal: secciones típicas, cubierta y alcantarillas & Vol.~05\\
+C-06 & Cámara de carga: planta, cortes y aliviadero & Vol.~05\\
+C-07 & Tubería forzada: planta y perfil & Vol.~06 (planilla)\\
+C-08 & Tubería forzada: anclajes y silletas (detalles) & Vol.~05 y 06\\
+C-09 & Casa de máquinas: arquitectura & Vol.~01, 03\\
+C-10 & Casa de máquinas: estructuras y cimentación de grupos & Diseño estructural (pendiente)\\
+C-11 & Canal de descarga & Vol.~05\\
+\rowcolor{AzulFondo}\multicolumn{3}{@{}l}{\textbf{HIDROMECÁNICOS Y ELECTROMECÁNICOS}}\\
+M-01 & Disposición de equipos en casa de máquinas & Vol.~03\\
+M-02 & Tubería forzada: despiece de virolas y espesores & Vol.~05 (\S~Espesores)\\
+M-03 & Compuertas y rejillas & Vol.~03\\
+\rowcolor{AzulFondo}\multicolumn{3}{@{}l}{\textbf{ELÉCTRICOS}}\\
+E-01 & Diagrama unifilar general & Vol.~01 (unifilar conceptual)\\
+E-02 & Diagrama de protección y medición & Vol.~03\\
+E-03 & Patio de llaves 60~kV: planta y cortes & Vol.~03\\
+E-04 & Malla de puesta a tierra & Vol.~05 (IEEE 80)\\
+E-05 & Servicios auxiliares CA y CC & Vol.~05\\
+E-06 & LT 60~kV: planta y perfil con plantillado (\Lltreal~km) & Vol.~06 (planilla)\\
+E-07 & LT 60~kV: armados S, AL, AA, AR y TR & Vol.~06\\
+E-08 & LT 60~kV: retenidas y puesta a tierra de estructuras & Vol.~06\\
+\bottomrule
+\end{longtable}
+\end{center}
+\end{document}

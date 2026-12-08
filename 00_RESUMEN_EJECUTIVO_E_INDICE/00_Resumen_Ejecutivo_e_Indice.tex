@@ -1,0 +1,118 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores3.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores4.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Resumen ejecutivo e índice}
+\renewcommand{\VolNum}{00}
+
+\begin{document}
+\Caratula{VOLUMEN 00}{RESUMEN EJECUTIVO E ÍNDICE}
+
+% =====================================================================
+\section*{ÍNDICE GENERAL DEL EXPEDIENTE TÉCNICO}
+\addcontentsline{toc}{section}{Índice general del expediente}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{4.3cm}Lc@{}}
+\toprule
+\textbf{Vol.} & \textbf{Título} & \textbf{Contenido principal} & \textbf{Estado}\\
+\midrule
+00 & Resumen ejecutivo e índice & Síntesis del proyecto, ficha técnica, índice & \textcolor{Verde}{\checkmark}\\
+01 & Memoria descriptiva & Antecedentes, ubicación, área, emplazamiento, obras, equipos, sistema eléctrico, permisos & \textcolor{Verde}{\checkmark}\\
+02 & Estudio de mercado eléctrico & Mercado peruano, oferta--demanda Puno, proyección de Sandia, comercialización, ingresos & \textcolor{Verde}{\checkmark}\\
+03 & Especificaciones técnicas de suministro & Datos técnicos garantizados de turbinas, generadores, tubería, transformador, celdas, patio, SSAA, control & \textcolor{Verde}{\checkmark}\\
+04 & Especificaciones técnicas de montaje & Transporte, montaje de tubería y grupos, montaje eléctrico, tolerancias, pruebas y puesta en servicio & \textcolor{Verde}{\checkmark}\\
+05 & Cálculos justificativos & Hidrología, avenidas, optimización de $Q_d$ y $D$, bocatoma, desarenador, canal, cámara, tubería, turbina, generador, cortocircuito, conductores, puesta a tierra, SSAA & \textcolor{Verde}{\checkmark}\\
+05-B & Diseño de la turbina Pelton & Selección de la turbomáquina, triángulos de velocidad, rodete, cucharas, inyectores, curvas características, dimensionamiento del generador y volante & \textcolor{Verde}{\checkmark}\\
+06 & Planilla de estructuras & Línea 60~kV (\nEstr~estructuras), cálculo mecánico del conductor, anclajes y silletas de la tubería & \textcolor{Verde}{\checkmark}\\
+07 & Metrados & Metrados por partida de todas las obras y equipos & \textcolor{Verde}{\checkmark}\\
+08 & Presupuesto & Presupuesto (S/ \presTOT~M), VAN, TIR, LCOE y sensibilidad & \textcolor{Verde}{\checkmark}\\
+09 & Cronograma & Gantt de 24 meses, hitos y curva S de desembolsos & \textcolor{Verde}{\checkmark}\\
+10 & Planos & Lista de planos y 10 láminas A3: ubicación, planta general, obras hidráulicas, turbina Pelton (rodete, cuchara, inyector, diagramas), casa de máquinas y unifilar & \textcolor{Verde}{\checkmark}\\
+11 & Estudios básicos y TdR & Estado de estudios y 6 términos de referencia & \textcolor{Verde}{\checkmark}\\
+12 & Anexos & Matrices, verificación, hojas de cálculo (Excel), fuentes & \textcolor{Verde}{\checkmark}\\
+13 & GIS y código de cálculo & KML/GeoJSON, serie de caudales, scripts Python, resultados y figuras & \textcolor{Verde}{\checkmark}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{RESUMEN EJECUTIVO}
+\subsection{Descripción del proyecto}
+La \Proyecto{} es una central de pasada sobre el río Sandia (cuenca del Inambari), en los distritos de
+Cuyocuyo y Sandia, provincia de Sandia, región Puno. Aprovecha un salto bruto de \HbV~m entre la
+captación (\ZcapV~m s.n.m.) y la casa de máquinas (\ZcmV~m s.n.m.). El agua se capta con un barraje fijo,
+pasa por un desarenador de dos naves y un canal de \Lcanal~m hasta una cámara de carga, y baja por una
+tubería forzada de acero de \DV~m de diámetro y \Ltub~m de longitud hasta dos turbinas Pelton. La energía se
+eleva a \Vlin~kV y se entrega al SEIN.
+
+\begin{figure}[H]\centering
+\resizebox{0.95\linewidth}{!}{\input{../comun/esquema_tikz.tex}}
+\caption{Esquema general del aprovechamiento.}
+\end{figure}
+
+\subsection{Ficha técnica}
+\begin{Caja}[Principales características]
+\small
+\begin{tabularx}{\linewidth}{@{}Lr@{}}
+Caudal medio del río / ecológico & \QmedV{} / \QecoMin--\QecoMax~\mtres\\
+Caudal de diseño (optimizado por VAN) & \textbf{\QdV~\mtres}\\
+Avenida de diseño $Q_{100}$ & \QcienV~\mtres\\
+Salto bruto / neto & \HbV{} / \textbf{\HnV~m}\\
+Potencia instalada & \textbf{\PeV~kW (\PeMW~MW)}\\
+Energía media anual / factor de planta & \textbf{\EanualGWh~GWh} / \FPV\%\\
+Turbinas & 2 Pelton eje horizontal, \zsel~iny., \nsel~rpm\\
+Generadores & 2 $\times$ \SgenNom~kVA, \Vgen~kV, 60~Hz\\
+Transformador & \STrafo~MVA, \Vgen/\Vlin~kV, YNd11\\
+Línea de transmisión & \Vlin~kV, \LltV~km (referencial), AAAC 120~mm$^2$\\
+Ingreso anual estimado (\precioV~US\$/MWh) & \IngresoV~MUS\$\\
+Plazo referencial de ejecución & 24 meses\\
+\end{tabularx}
+\end{Caja}
+
+\subsection{Resultados principales por volumen}
+\begin{description}[leftmargin=0pt,style=nextline]
+\item[Vol. 01 -- Memoria descriptiva] De cuatro alternativas, se eligió el tramo Cuyocuyo--Sandia
+(puntaje 3.75/5) por su salto y su accesibilidad. Se describen las obras civiles, los equipos y el sistema
+eléctrico, y se identifican los permisos ante MINEM, ANA, SERNANP, Ministerio de Cultura y COES.
+\item[Vol. 02 -- Mercado eléctrico] Puno produce más energía de la que consume. La demanda de la provincia
+de Sandia (\demEini--\demEfin~GWh/año) es varias veces menor que la producción de la central, así que el
+mercado es el SEIN, por subasta RER (prioridad de despacho para centrales $\leq$20~MW).
+\item[Vol. 03 -- Suministro] Datos técnicos garantizados de todos los equipos, con corrección del
+aislamiento por altitud y pruebas en fábrica.
+\item[Vol. 04 -- Montaje] Procedimientos, tolerancias y protocolo de puesta en servicio, incluidos los
+rechazos de carga y el ensayo de eficiencia según IEC 60041.
+\item[Vol. 05 -- Cálculos] El caudal de diseño (\QdV~\mtres, excedido el \Qdexc\% del tiempo) se obtuvo
+maximizando el VAN. El diámetro de la tubería (\DV~m) minimiza el costo anual de acero más pérdidas.
+Pérdidas totales: \perdPct\% del salto. Sobrepresión: \dHmich~m. Cortocircuito: \Iccsseis~kA en \Vgen~kV.
+La malla de tierra \okToque{} con las tensiones de toque de IEEE~80.
+\item[Vol. 05-B -- Turbina Pelton] Dos turbinas Pelton de eje horizontal con \zsel~inyectores a \nsel~rpm; rodete de
+$D_p$ = \Dpsel~m con \Tzb~cucharas, chorro de \Tdcero~mm y velocidad $c_1$ = \Tcuno~m/s. El generador
+(D = \GDg~m, L = \GLg~m) no alcanza la inercia que pide la regulación, por lo que se añade un volante de
+$\varnothing$\GDv~m.
+\item[Vols. 06 a 09 -- Planillas, metrados, presupuesto y cronograma] Línea de 60~kV de \Lltreal~km con
+\nEstr~estructuras; \nAnc~anclajes y \nSil~silletas en la tubería. Inversión total: S/ \presTOT~millones
+(\usdkW~US\$/kW sin IGV). VAN: US\$ \VANeco~M; TIR: \TIReco\%; LCOE: \LCOE~US\$/MWh. Ejecución en 24 meses.
+\item[Vols. 10 a 13] Lista de planos y 10 láminas A3 (ubicación, planta general, obras hidráulicas, turbina
+Pelton, casa de máquinas y unifilar), estudios básicos y TdR, anexos con hojas de cálculo, y
+GIS (KML/GeoJSON) con el código de cálculo.
+\end{description}
+
+\AvisoSerie
+
+\subsection{Recomendaciones para la siguiente etapa}
+\begin{enumerate}[leftmargin=*]
+\item Obtener la serie oficial de caudales (ANA-SNIRH/SENAMHI) y hacer aforos en estiaje y en avenida.
+Recalcular con el código del Vol.~13.
+\item Hacer el levantamiento topográfico y el estudio geológico-geotécnico del trazo.
+\item Consultar la compatibilidad con SERNANP y verificar los derechos eléctricos vigentes en el tramo.
+\item Solicitar a Electro Puno/COES el punto de conexión y la potencia de cortocircuito real.
+\item Reemplazar los precios unitarios referenciales por APU y cotizaciones, y desarrollar los planos de detalle a partir de las láminas de gabinete del Vol.~10.
+\end{enumerate}
+\end{document}

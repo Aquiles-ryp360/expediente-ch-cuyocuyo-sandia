@@ -1,0 +1,93 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Presupuesto}
+\renewcommand{\VolNum}{08}
+
+\begin{document}
+\Caratula{VOLUMEN 08}{PRESUPUESTO Y EVALUACIÓN ECONÓMICA}
+\tableofcontents
+\newpage
+
+\section{GENERALIDADES}
+El presupuesto se obtiene multiplicando los metrados (Vol.~07) por precios unitarios. Los equipos se
+cotizan en dólares y se convierten a soles con un tipo de cambio de \TC~S/ por US\$.
+
+\begin{LimitacionesBox}[Precios unitarios referenciales]
+Los precios unitarios son \textbf{referenciales y de carácter académico}: no provienen de cotizaciones ni de
+análisis de precios unitarios (APU). Para un presupuesto oficial se elaborarán APU con insumos de la zona
+(mano de obra según régimen de construcción civil, materiales puestos en obra en Sandia, equipos) y se
+pedirán cotizaciones formales para los equipos de los Vols.~03 y 04. El tipo de cambio debe
+actualizarse a la fecha del presupuesto.
+\end{LimitacionesBox}
+
+\section{RESUMEN DEL PRESUPUESTO}
+\begin{table}[H]
+\centering\small
+\caption{Resumen por componentes (S/)}
+\begin{tabularx}{\textwidth}{@{}lLrr@{}}
+\toprule
+\textbf{N.°} & \textbf{Componente} & \textbf{Monto (S/)} & \textbf{\% CD}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_presupuesto_res.tex}
+\end{tabularx}
+\end{table}
+
+\begin{Caja}[Indicadores de inversión]
+Inversión total: \textbf{S/ \presTOT~millones} ($\approx$ US\$ \presTOTusd~millones, con IGV).\\
+Inversión sin IGV: US\$ \invSinIGV~millones $\Rightarrow$ \textbf{\usdkW~US\$/kW instalado}, dentro del
+rango usual de pequeñas centrales hidroeléctricas de alta caída.
+\end{Caja}
+
+\section{PRESUPUESTO DETALLADO}
+\begin{center}\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lp{7.0cm}crrr@{}}
+\caption{Presupuesto por partidas (S/)}\\
+\toprule
+\textbf{Ítem} & \textbf{Descripción} & \textbf{Und.} & \textbf{Metrado} & \textbf{P.U. (S/)} & \textbf{Parcial (S/)}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ítem} & \textbf{Descripción} & \textbf{Und.} & \textbf{Metrado} & \textbf{P.U. (S/)} & \textbf{Parcial (S/)}\\
+\midrule
+\endhead
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_presupuesto_det.tex}
+\end{longtable}
+\end{center}
+
+\section{EVALUACIÓN ECONÓMICA}
+\subsection{Supuestos}
+\begin{itemize}[leftmargin=*,nosep]
+\item Inversión sin IGV: US\$ \invSinIGV~millones, desembolsada 40\% en el año 0 y 60\% en el año 1.
+\item Energía: \EanualGWh~GWh/año (Vol.~05); precio: \precioV~US\$/MWh (Vol.~02).
+\item Ingreso anual: US\$ \IngAnual~millones; operación y mantenimiento: 2\% de la inversión
+(US\$ \OManual~millones/año).
+\item Horizonte: \vidaV~años de operación; tasa de descuento: \tasaV\%.
+\end{itemize}
+
+\subsection{Indicadores}
+\[
+VAN=\sum_{t=0}^{n+1}\frac{F_t}{(1+i)^t},\qquad \sum_{t}\frac{F_t}{(1+TIR)^t}=0,\qquad
+LCOE=\frac{I\cdot FRC+O\&M}{E}
+\]
+\begin{Caja}[Resultados]
+VAN (\tasaV\%) = \textbf{US\$ \VANeco~millones}\quad TIR = \textbf{\TIReco\%}\quad B/C = \BC\\
+Costo nivelado de energía (LCOE) = \textbf{\LCOE~US\$/MWh}\quad Recuperación de la inversión $\approx$ \PRI~años de operación
+\end{Caja}
+
+\subsection{Análisis de sensibilidad}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Escenario} & \textbf{VAN (MUS\$)} & \textbf{TIR (\%)}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_sensibilidad.tex}
+\end{tabular}
+\end{table}
+El proyecto mantiene VAN positivo en todos los escenarios evaluados. La variable más sensible es el precio
+de venta de la energía, seguida de la inversión. El riesgo hidrológico (año seco) también reduce el VAN,
+por lo que la serie oficial de caudales es la principal información pendiente.
+\end{document}

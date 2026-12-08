@@ -1,0 +1,75 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Cronograma}
+\renewcommand{\VolNum}{09}
+
+\begin{document}
+\Caratula{VOLUMEN 09}{CRONOGRAMA DE EJECUCIÓN}
+\tableofcontents
+\newpage
+
+\section{CRITERIOS DE PROGRAMACIÓN}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Plazo total:} 24 meses, desde la firma del contrato hasta la operación comercial.
+\item \textbf{Clima:} las obras en el cauce (bocatoma, desvío del río) se programan en la época seca
+(mayo--octubre). El transporte de equipos pesados también se hace fuera de la temporada de huaicos.
+\item \textbf{Ruta crítica:} fabricación de los grupos turbina--generador $\rightarrow$ montaje
+electromecánico $\rightarrow$ pruebas. La obra civil de la casa de máquinas debe terminar antes de que
+lleguen los equipos.
+\item \textbf{Suministros de largo plazo:} grupos y transformador (10--11 meses de fabricación).
+\end{itemize}
+
+\section{CRONOGRAMA DE ACTIVIDADES}
+\begin{table}[H]
+\centering\small
+\caption{Actividades principales (meses)}
+\begin{tabularx}{\textwidth}{@{}cLlccc@{}}
+\toprule
+\textbf{N.°} & \textbf{Actividad} & \textbf{Tipo} & \textbf{Inicio} & \textbf{Fin} & \textbf{Duración}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_cronograma.tex}
+\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{gantt.pdf}
+\caption{Diagrama de Gantt de la ejecución del proyecto.}
+\end{figure}
+
+\section{CRONOGRAMA DE DESEMBOLSOS}
+El valor referencial de obra (S/ \presTOTobra~millones con IGV) se distribuye en los meses de ejecución
+de cada componente.
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{curva_s.pdf}
+\caption{Desembolsos mensuales y curva S de avance financiero.}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\caption{Desembolsos mensuales (millones de S/)}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{Mes} & \textbf{Desembolso} & \textbf{Acumulado} & \textbf{Avance (\%)}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_desembolsos.tex}
+\end{tabular}
+\end{table}
+
+\section{HITOS}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}cL@{}}
+\toprule
+\textbf{Mes} & \textbf{Hito}\\
+\midrule
+6 & Concesión definitiva, instrumento ambiental aprobado y CIRAS obtenidos\\
+11 & Bocatoma terminada (antes de la temporada de lluvias)\\
+16 & Casa de máquinas lista para recibir equipos\\
+19 & Tubería forzada montada y probada hidrostáticamente\\
+21 & Grupos montados; patio de llaves y línea energizables\\
+24 & Pruebas de rechazo de carga, 72~h de operación continua y operación comercial (COES)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}

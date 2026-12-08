@@ -1,0 +1,138 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Planilla de estructuras}
+\renewcommand{\VolNum}{06}
+
+\begin{document}
+\Caratula{VOLUMEN 06}{PLANILLA DE ESTRUCTURAS}
+\tableofcontents
+\newpage
+
+\section{GENERALIDADES}
+Este volumen presenta dos planillas: la de \textbf{estructuras de la línea de transmisión de \Vlin~kV}
+(casa de máquinas -- subestación de conexión) y la de \textbf{apoyos y anclajes de la tubería forzada}.
+Cada planilla indica la ubicación, el tipo y el armado de cada estructura, y sirve de base para los metrados
+(Vol.~07) y para el replanteo en obra.
+
+\begin{LimitacionesBox}[Trazo de gabinete]
+Las ubicaciones se obtuvieron de un trazo de gabinete. Las cotas de terreno son referenciales. La
+planilla definitiva se elabora con el levantamiento topográfico del eje (perfil y planimetría) y el
+\emph{plantillado} de estructuras sobre el perfil, verificando distancias de seguridad del CNE Suministro
+2011. Las mismas ubicaciones están en formato KML/GeoJSON en el Vol.~13.
+\end{LimitacionesBox}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth]{mapa_obras.pdf}
+\caption{Ubicación esquemática de las obras y de la línea de \Vlin~kV.}
+\end{figure}
+
+% =====================================================================
+\section{LÍNEA DE TRANSMISIÓN \Vlin~kV}
+\subsection{Características generales}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Tensión nominal & \Vlin~kV, 60~Hz, simple terna\\
+Longitud del trazo & \Lltreal~km\\
+Conductor & AAAC 120~mm$^2$\\
+Cable de guarda & OPGW\\
+Vano medio & \vanoMed~m\\
+Número de estructuras & \nEstr: \nTR{} terminales, \nAA{} ángulo-anclaje, \nAL{} ángulo-suspensión, \nAR{} anclaje-retención y \nS{} de suspensión\\
+Retenidas & \nRet\\
+Postes & Concreto armado centrifugado de 15~m (suspensión) y 18~m (anclaje y terminal)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Tipos de armado}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}llL@{}}
+\toprule
+\textbf{Código} & \textbf{Tipo} & \textbf{Uso}\\
+\midrule
+S-60 & Suspensión & Alineamiento; cadenas de suspensión; crucetas de concreto o metálicas\\
+AL-60 & Ángulo-suspensión & Deflexiones menores a 5°\\
+AA-60 & Ángulo-anclaje & Deflexiones mayores a 5°; cadenas de anclaje y 2 retenidas\\
+AR-60 & Anclaje-retención & Cada $\approx$3~km en alineamiento, para limitar la falla en cascada\\
+TR-60 & Terminal & Inicio (pórtico de la central) y llegada a la subestación\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cálculo mecánico del conductor}
+Ecuación de cambio de estado, con vano de regulación $a=\vanoRef$~m, tiro EDS del \EDS\% de la carga de
+rotura ($T_r=\Trot$~kN), peso propio $w=\wcond$~N/m y presión de viento $p=\pviento$~Pa (70~km/h):
+\[
+T_2^2\left[T_2-T_1+\frac{EA\,(w_1a)^2}{24\,T_1^2}+EA\,\alpha\,(t_2-t_1)\right]=\frac{EA\,(w_2a)^2}{24}
+\]
+\[
+f=\frac{w\,a^2}{8\,T}
+\]
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Hipótesis de cálculo mecánico (AAAC 120~mm$^2$; datos de catálogo referenciales)}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Hipótesis} & \textbf{$t$ (°C)} & \textbf{$w$ (N/m)} & \textbf{$T$ (kN)} & \textbf{\% $T_r$} & \textbf{Flecha (m)} & \textbf{C.S.}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_cambio_estado.tex}
+\end{tabular}
+\end{table}
+\begin{Caja}[Verificación]
+Coeficiente de seguridad mínimo en máximo esfuerzo: \CSmax{} $>$ 2.5 \checkmark.\quad Flecha máxima
+(50~°C): \flechaMax~m.\\
+Altura útil mínima del poste: $h=h_{seg}+f_{máx}+1.0=\hlibre+\flechaMax+1.0=\hpostemin$~m
+$\Rightarrow$ postes de 15~m (útil $\approx$13.4~m) en vanos normales y de 18~m en vanos largos o
+cruces (verificar en el plantillado).
+\end{Caja}
+
+\subsection{Planilla de estructuras}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}lllrrrrrrcc@{}}
+\caption{Planilla de estructuras de la línea de \Vlin~kV (UTM WGS84 zona 19S)}\\
+\toprule
+\textbf{Cód.} & \textbf{Tipo} & \textbf{Armado} & \textbf{Prog. (m)} & \textbf{Vano (m)} & \textbf{Este (m)} & \textbf{Norte (m)} & \textbf{Cota (m)} & \textbf{Defl. (°)} & \textbf{$h$ (m)} & \textbf{Ret.}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Cód.} & \textbf{Tipo} & \textbf{Armado} & \textbf{Prog. (m)} & \textbf{Vano (m)} & \textbf{Este (m)} & \textbf{Norte (m)} & \textbf{Cota (m)} & \textbf{Defl. (°)} & \textbf{$h$ (m)} & \textbf{Ret.}\\
+\midrule
+\endhead
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_planilla_lt.tex}
+\end{longtable}
+\end{center}
+
+% =====================================================================
+\section{TUBERÍA FORZADA: ANCLAJES Y SILLETAS}
+\subsection{Criterios}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Anclajes (\nAnc):} al inicio (salida de la cámara de carga), en cada cambio de dirección
+(codos de 15°, supuestos cada $\approx$230~m) y al final (antes de la casa de máquinas). Volumen
+proporcional a la presión interna en el punto (Vol.~05, \S~Apoyos y anclajes).
+Volumen total: \VancTot~m$^3$ de concreto ciclópeo.
+\item \textbf{Silletas (\nSil):} separación de \sepsill~m, de concreto f'c=210~kg/cm$^2$ (1.2~m$^3$ c/u),
+con placa de deslizamiento de acero inoxidable/teflón. Volumen total: \VsilTot~m$^3$.
+\item Junta de dilatación aguas abajo de cada anclaje.
+\end{itemize}
+
+\subsection{Planilla}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrcccr@{}}
+\caption{Planilla de apoyos de la tubería forzada (progresiva sobre el eje de la tubería)}\\
+\toprule
+\textbf{Cód.} & \textbf{Descripción} & \textbf{Prog. (m)} & \textbf{Prog. horiz. (m)} & \textbf{Cota eje (m)} & \textbf{Tramo} & \textbf{$e$ (mm)} & \textbf{$p$ (MPa)} & \textbf{Vol. (m$^3$)}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Cód.} & \textbf{Descripción} & \textbf{Prog. (m)} & \textbf{Prog. horiz. (m)} & \textbf{Cota eje (m)} & \textbf{Tramo} & \textbf{$e$ (mm)} & \textbf{$p$ (MPa)} & \textbf{Vol. (m$^3$)}\\
+\midrule
+\endhead
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_planilla_tub.tex}
+\end{longtable}
+\end{center}
+\end{document}

@@ -1,0 +1,187 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Estudio de mercado eléctrico}
+\renewcommand{\VolNum}{02}
+
+\begin{document}
+\Caratula{VOLUMEN 02}{ESTUDIO DE MERCADO ELÉCTRICO}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{OBJETIVO}
+Determinar a qué mercado se destinará la energía de la \Proyecto{} (\PeV~kW; \EanualGWh~GWh/año),
+cuantificar la demanda del área de influencia, establecer el balance oferta--demanda y estimar los
+ingresos por venta de energía según las modalidades de comercialización que permite la normativa
+peruana.
+
+% =====================================================================
+\section{MARCO DEL MERCADO ELÉCTRICO PERUANO}
+\subsection{Organización del sector}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Actividades:} generación, transmisión y distribución, separadas por la Ley de Concesiones
+Eléctricas (D.L. 25844). La generación es una actividad en competencia.
+\item \textbf{COES-SINAC:} coordina la operación del SEIN al mínimo costo (despacho económico) y
+administra el mercado de corto plazo, donde las transferencias se valorizan a costo marginal.
+\item \textbf{OSINERGMIN:} regula las tarifas (precios en barra), supervisa a los agentes y conduce las
+subastas de energía renovable.
+\item \textbf{Mercado regulado y mercado libre:} los usuarios regulados son atendidos por las
+distribuidoras (en la zona, Electro Puno S.A.A.); los clientes libres (grandes consumidores) contratan
+directamente con los generadores.
+\end{itemize}
+
+\subsection{Régimen de Recursos Energéticos Renovables (RER)}
+El D.L. N.° 1002 y su reglamento consideran RER a las centrales hidroeléctricas de hasta 20~MW. Una central
+RER tiene \textbf{prioridad en el despacho} del COES y puede participar en las \textbf{subastas RER}, donde
+se adjudica una tarifa por la energía de un periodo contractual. Como esta central tiene \PeMW~MW, califica
+como RER.
+
+% =====================================================================
+\section{OFERTA Y DEMANDA ELÉCTRICA DE LA REGIÓN PUNO}
+\begin{table}[H]
+\centering\small
+\caption{Indicadores eléctricos de la región Puno (MINEM, Anuario Estadístico de Electricidad 2023, cap.~2)}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Potencia instalada & 203.87~MW\\
+Potencia efectiva & 199.22~MW\\
+Producción de energía & 1\,040.81~GWh\\
+Consumo de energía & 657.87~GWh\\
+Ventas a clientes finales & 647~GWh\\
+Clientes finales & 343\,822\\
+\bottomrule
+\end{tabular}
+\end{table}
+Puno produce más energía de la que consume, gracias a San Gabán y otras centrales, y entrega sus
+excedentes al SEIN. Por eso, el mercado relevante para una nueva central no es solo la demanda local sino
+el \textbf{SEIN}, en particular la zona sur, donde según el Gobierno Regional de Arequipa la demanda crece
+alrededor de 3\% anual en energía y potencia.
+
+% =====================================================================
+\section{DEMANDA DEL ÁREA DE INFLUENCIA}
+\subsection{Área de influencia}
+El área de influencia directa es la provincia de Sandia (10 distritos), con \num{56720} habitantes según
+el Censo 2017. Entre 2007 (\num{62147} hab.) y 2017 la población disminuyó a una tasa media de
+$-0.9$\%/año, tendencia que se mantiene en la proyección.
+
+\subsection{Metodología de proyección}
+\begin{table}[H]
+\centering\small
+\caption{Supuestos de la proyección de demanda}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Población base & \num{56720} hab. (Censo 2017)\\
+Tasa de crecimiento poblacional & $-0.9$\%/año (intercensal 2007--2017)\\
+Habitantes por vivienda & 3.5\\
+Coeficiente de electrificación & 85\% en 2027, +0.5\%/año (máx. 98\%)\\
+Consumo unitario residencial & 40~kWh/mes/cliente en 2027, +3\%/año\\
+Demanda no residencial (comercial, alumbrado, cargas productivas) & 45\% de la residencial\\
+Factor de carga & 0.40\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\[
+E_t=N_{clientes}\cdot c_u\cdot12\cdot(1+0.45),\qquad MD=\frac{E_t}{8760\cdot FC}
+\]
+\begin{nota}
+El consumo unitario y el coeficiente de electrificación son valores referenciales para zonas rurales
+andinas. Deben reemplazarse por la información comercial de Electro Puno (clientes y ventas por
+distrito) en la siguiente etapa.
+\end{nota}
+
+\subsection{Proyección}
+\begin{table}[H]
+\centering\small
+\caption{Proyección de la demanda de la provincia de Sandia}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\textbf{Año} & \textbf{Población} & \textbf{Clientes} & \textbf{kWh/mes·cl.} & \textbf{$E$ (GWh)} & \textbf{MD (MW)} & \textbf{$E_{central}/E_{local}$}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_demanda.tex}
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{BALANCE OFERTA -- DEMANDA}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{mercado.pdf}
+\caption{Demanda estimada de la provincia frente a la producción de la central.}
+\end{figure}
+La demanda de la provincia pasaría de \demEini~GWh (\demMDini~MW) a \demEfin~GWh (\demMDfin~MW) en 20
+años. La central produciría \EanualGWh~GWh/año, es decir, \textbf{entre 4 y 6 veces la demanda local}.
+\begin{Caja}[Conclusión del balance]
+La central no puede dimensionarse para la demanda local. Se concibe como \textbf{central conectada al SEIN}
+en 60~kV: una parte de su energía cubrirá físicamente la demanda de la provincia y aumentará la confiabilidad
+del suministro, y el excedente (más de \excedente~GWh/año) se transmitirá al sistema.
+\end{Caja}
+
+% =====================================================================
+\section{MODALIDADES DE COMERCIALIZACIÓN}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lLL@{}}
+\toprule
+\textbf{Modalidad} & \textbf{Ventajas} & \textbf{Riesgos}\\
+\midrule
+Subasta RER & Tarifa garantizada por 20 años; prioridad de despacho & Depende de que se convoque una subasta y de la competencia\\
+Contrato con distribuidora o cliente libre & Ingreso estable; posibilidad de negociar precio & Exige potencia firme; la central de pasada tiene poca firmeza en estiaje\\
+Mercado de corto plazo (COES) & No requiere contrato & Costo marginal volátil, bajo en épocas de lluvia\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Para este expediente se adopta como escenario base la \textbf{venta mediante subasta RER}, con precio de
+referencia de \precioV~US\$/MWh (tarifa de la tercera subasta RER de 2013, en la que se adjudicaron 19
+hidroeléctricas de 4 a 20~MW).
+
+% =====================================================================
+\section{INGRESOS ESTIMADOS}
+\[
+\text{Ingreso anual}=E\cdot p=\EanualV\ \text{MWh}\times\precioV\ \text{US\$/MWh}
+\]
+\[
+\text{Ingreso anual}=\boxed{\IngresoV\ \text{millones de US\$/año}}
+\]
+\begin{table}[H]
+\centering\small
+\caption{Sensibilidad del ingreso al precio de venta}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Precio (US\$/MWh)} & \textbf{Ingreso anual (MUS\$)} & \textbf{Ingreso \vidaV~años sin descontar (MUS\$)}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_ingresos.tex}
+\end{tabular}}
+\end{table}
+La evaluación económica completa (VAN, TIR, costo nivelado) se hará con el presupuesto (Vol.~08). En el
+Vol.~05 se usó esta misma base de precio para optimizar el caudal de diseño.
+
+% =====================================================================
+\section{BENEFICIOS COMPLEMENTARIOS}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Emisiones evitadas:} con un factor referencial de \feco~tCO$_2$/MWh (a confirmar con el
+factor oficial del SEIN), la central evitaría unas \COdos~tCO$_2$/año.
+\item \textbf{Confiabilidad:} una fuente de generación cerca de la carga reduce la dependencia de líneas
+largas de 22.9~kV y 60~kV.
+\item \textbf{Desarrollo local:} empleo durante la construcción, canon y aportes por el uso del agua.
+\end{itemize}
+
+% =====================================================================
+\section{CONCLUSIONES}
+\begin{enumerate}[leftmargin=*]
+\item Puno produce más energía de la que consume; el mercado de la central es el SEIN.
+\item La demanda de la provincia de Sandia (\demEini--\demEfin~GWh/año) equivale a una fracción de la
+producción de la central (\EanualGWh~GWh/año), por lo que se justifica la conexión en 60~kV.
+\item Por su potencia (\PeMW~MW), la central califica como RER, con prioridad de despacho y acceso a subastas.
+\item Con \precioV~US\$/MWh el ingreso estimado es de \IngresoV~MUS\$/año.
+\end{enumerate}
+
+\section*{Fuentes}
+\begin{itemize}[leftmargin=*,nosep]\small
+\item MINEM, Anuario Estadístico de Electricidad 2023, cap.~2: \url{https://cdn.www.gob.pe/uploads/document/file/7549011/6411602-capitulo-2-estadistica-por-regiones-2023.pdf}
+\item INEI, Censos Nacionales 2007 y 2017 (vía City Population): \url{https://citypopulation.de/en/peru/puno/admin/2112__sandia/}
+\item Tercera subasta RER, tarifa 56.5~US\$/MWh: \url{https://proactivo.com.pe/proyectos-de-generacion-electrica-con-energias-renovables-para-el-2016/}
+\item Crecimiento de la demanda del sur: \url{https://energiminas.com/2024/10/17/ivan-prado-del-gore-arequipa-el-sur-peruano-esta-creciendo-en-energia-y-potencia-a-un-3-y-eso-significa-que-requeriremos-2000-mw-al-2034}
+\end{itemize}
+\end{document}

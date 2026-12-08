@@ -1,0 +1,974 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Bocatoma",
+    "cota": 3240.0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.5265,
+     -14.4478
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Casa de máquinas",
+    "cota": 2940.0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.509,
+     -14.4114
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Cámara de carga",
+    "cota": 3236.5
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.51199860006592,
+     -14.42161556751193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Desarenador",
+    "cota": 3239.85
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.52606490753716,
+     -14.447014482501835
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Canal"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -69.5265,
+      -14.4478
+     ],
+     [
+      -69.52606490753716,
+      -14.447014482501835
+     ],
+     [
+      -69.51199860006592,
+      -14.42161556751193
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "Tubería forzada"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -69.51199860006592,
+      -14.42161556751193
+     ],
+     [
+      -69.509,
+      -14.4114
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nombre": "LT 60 kV"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -69.5081642004607,
+      -14.41099493789309
+     ],
+     [
+      -69.50676787997075,
+      -14.40909448039408
+     ],
+     [
+      -69.50537158340178,
+      -14.407194013563771
+     ],
+     [
+      -69.50397531074952,
+      -14.405293537405601
+     ],
+     [
+      -69.50257906200969,
+      -14.403393051923015
+     ],
+     [
+      -69.50118283717798,
+      -14.401492557119418
+     ],
+     [
+      -69.49978663625011,
+      -14.399592052998257
+     ],
+     [
+      -69.49839045922181,
+      -14.397691539562976
+     ],
+     [
+      -69.49699430608875,
+      -14.395791016817
+     ],
+     [
+      -69.49559817684666,
+      -14.393890484763789
+     ],
+     [
+      -69.49420207149124,
+      -14.391989943406738
+     ],
+     [
+      -69.49280599001825,
+      -14.390089392749294
+     ],
+     [
+      -69.49140993242335,
+      -14.388188832794901
+     ],
+     [
+      -69.49075317590768,
+      -14.386066504900269
+     ],
+     [
+      -69.49009643240238,
+      -14.383944174410152
+     ],
+     [
+      -69.48943970190447,
+      -14.381821841325412
+     ],
+     [
+      -69.48878298441103,
+      -14.37969950564695
+     ],
+     [
+      -69.4881262799191,
+      -14.37757716737568
+     ],
+     [
+      -69.4874695884257,
+      -14.375454826512458
+     ],
+     [
+      -69.4868129099279,
+      -14.373332483058187
+     ],
+     [
+      -69.48615624442276,
+      -14.37121013701378
+     ],
+     [
+      -69.4854995919073,
+      -14.369087788380094
+     ],
+     [
+      -69.48484295237857,
+      -14.366965437158033
+     ],
+     [
+      -69.48418632583362,
+      -14.364843083348509
+     ],
+     [
+      -69.4835297122695,
+      -14.362720726952379
+     ],
+     [
+      -69.48287311168326,
+      -14.360598367970548
+     ],
+     [
+      -69.48221652407194,
+      -14.358476006403924
+     ],
+     [
+      -69.4815599494326,
+      -14.356353642253367
+     ],
+     [
+      -69.48090338776227,
+      -14.354231275519783
+     ],
+     [
+      -69.48024683905801,
+      -14.352108906204078
+     ],
+     [
+      -69.47959030331687,
+      -14.349986534307112
+     ],
+     [
+      -69.47816659249189,
+      -14.348200946744013
+     ],
+     [
+      -69.47674290440682,
+      -14.346415349666307
+     ],
+     [
+      -69.47531923905797,
+      -14.344629743077368
+     ],
+     [
+      -69.47389559644161,
+      -14.34284412698054
+     ],
+     [
+      -69.47247197655403,
+      -14.341058501379166
+     ],
+     [
+      -69.47104837939152,
+      -14.339272866276596
+     ],
+     [
+      -69.46962480495036,
+      -14.337487221676165
+     ],
+     [
+      -69.46820125322684,
+      -14.335701567581255
+     ],
+     [
+      -69.46677772421725,
+      -14.333915903995202
+     ],
+     [
+      -69.46535421791788,
+      -14.332130230921331
+     ],
+     [
+      -69.463930734325,
+      -14.330344548363032
+     ],
+     [
+      -69.46250727343491,
+      -14.328558856323633
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-001",
+    "tipo": "Terminal",
+    "armado": "TR-60",
+    "progresiva": 0.0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.5081642004607,
+     -14.41099493789309
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-002",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 258.5
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.50676787997075,
+     -14.40909448039408
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-003",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 517.1
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.50537158340178,
+     -14.407194013563771
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-004",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 775.6
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.50397531074952,
+     -14.405293537405601
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-005",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 1034.1
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.50257906200969,
+     -14.403393051923015
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-006",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 1292.7
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.50118283717798,
+     -14.401492557119418
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-007",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 1551.2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.49978663625011,
+     -14.399592052998257
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-008",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 1809.7
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.49839045922181,
+     -14.397691539562976
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-009",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 2068.3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.49699430608875,
+     -14.395791016817
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-010",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 2326.8
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.49559817684666,
+     -14.393890484763789
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-011",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 2585.3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.49420207149124,
+     -14.391989943406738
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-012",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 2843.9
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.49280599001825,
+     -14.390089392749294
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-013",
+    "tipo": "Ángulo-anclaje",
+    "armado": "AA-60",
+    "progresiva": 3102.4
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.49140993242335,
+     -14.388188832794901
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-014",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 3347.6
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.49075317590768,
+     -14.386066504900269
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-015",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 3592.8
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.49009643240238,
+     -14.383944174410152
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-016",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 3838.0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48943970190447,
+     -14.381821841325412
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-017",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 4083.1
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48878298441103,
+     -14.37969950564695
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-018",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 4328.3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.4881262799191,
+     -14.37757716737568
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-019",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 4573.5
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.4874695884257,
+     -14.375454826512458
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-020",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 4818.7
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.4868129099279,
+     -14.373332483058187
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-021",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 5063.9
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48615624442276,
+     -14.37121013701378
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-022",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 5309.0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.4854995919073,
+     -14.369087788380094
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-023",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 5554.2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48484295237857,
+     -14.366965437158033
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-024",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 5799.4
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48418632583362,
+     -14.364843083348509
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-025",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 6044.6
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.4835297122695,
+     -14.362720726952379
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-026",
+    "tipo": "Anclaje-retención",
+    "armado": "AR-60",
+    "progresiva": 6289.8
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48287311168326,
+     -14.360598367970548
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-027",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 6534.9
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48221652407194,
+     -14.358476006403924
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-028",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 6780.1
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.4815599494326,
+     -14.356353642253367
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-029",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 7025.3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48090338776227,
+     -14.354231275519783
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-030",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 7270.5
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48024683905801,
+     -14.352108906204078
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-031",
+    "tipo": "Ángulo-anclaje",
+    "armado": "AA-60",
+    "progresiva": 7515.7
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.47959030331687,
+     -14.349986534307112
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-032",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 7765.8
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.47816659249189,
+     -14.348200946744013
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-033",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 8016.0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.47674290440682,
+     -14.346415349666307
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-034",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 8266.1
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.47531923905797,
+     -14.344629743077368
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-035",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 8516.2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.47389559644161,
+     -14.34284412698054
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-036",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 8766.4
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.47247197655403,
+     -14.341058501379166
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-037",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 9016.5
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.47104837939152,
+     -14.339272866276596
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-038",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 9266.6
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.46962480495036,
+     -14.337487221676165
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-039",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 9516.8
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.46820125322684,
+     -14.335701567581255
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-040",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 9766.9
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.46677772421725,
+     -14.333915903995202
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-041",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 10017.1
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.46535421791788,
+     -14.332130230921331
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-042",
+    "tipo": "Suspensión",
+    "armado": "S-60",
+    "progresiva": 10267.2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.463930734325,
+     -14.330344548363032
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "codigo": "E-043",
+    "tipo": "Terminal",
+    "armado": "TR-60",
+    "progresiva": 10517.3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.46250727343491,
+     -14.328558856323633
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<name>PCH Cuyocuyo-Sandia (trazo de gabinete, referencial)</name>
+<Style id="canal"><LineStyle><color>ffcc6600</color><width>4</width></LineStyle></Style>
+<Style id="tub"><LineStyle><color>ff2828c6</color><width>5</width></LineStyle></Style>
+<Style id="lt"><LineStyle><color>ff00a5ff</color><width>2</width></LineStyle></Style>
+<Folder><name>Obras</name>
+<Placemark><name>Bocatoma</name><description>Cota 3240.0 m s.n.m.</description><Point><coordinates>-69.526500,-14.447800,0</coordinates></Point></Placemark>
+<Placemark><name>Casa de máquinas</name><description>Cota 2940.0 m s.n.m.</description><Point><coordinates>-69.509000,-14.411400,0</coordinates></Point></Placemark>
+<Placemark><name>Cámara de carga</name><description>Cota 3236.5 m s.n.m.</description><Point><coordinates>-69.511999,-14.421616,0</coordinates></Point></Placemark>
+<Placemark><name>Desarenador</name><description>Cota 3239.8 m s.n.m.</description><Point><coordinates>-69.526065,-14.447014,0</coordinates></Point></Placemark>
+<Placemark><name>Canal de conducción</name><styleUrl>#canal</styleUrl><LineString><coordinates>-69.526500,-14.447800,0 -69.526065,-14.447014,0 -69.511999,-14.421616,0</coordinates></LineString></Placemark>
+<Placemark><name>Tubería forzada</name><styleUrl>#tub</styleUrl><LineString><coordinates>-69.511999,-14.421616,0 -69.509000,-14.411400,0</coordinates></LineString></Placemark>
+</Folder><Folder><name>Línea 60 kV</name>
+<Placemark><name>LT 60 kV</name><styleUrl>#lt</styleUrl><LineString><coordinates>-69.508164,-14.410995,0 -69.506768,-14.409094,0 -69.505372,-14.407194,0 -69.503975,-14.405294,0 -69.502579,-14.403393,0 -69.501183,-14.401493,0 -69.499787,-14.399592,0 -69.498390,-14.397692,0 -69.496994,-14.395791,0 -69.495598,-14.393890,0 -69.494202,-14.391990,0 -69.492806,-14.390089,0 -69.491410,-14.388189,0 -69.490753,-14.386067,0 -69.490096,-14.383944,0 -69.489440,-14.381822,0 -69.488783,-14.379700,0 -69.488126,-14.377577,0 -69.487470,-14.375455,0 -69.486813,-14.373332,0 -69.486156,-14.371210,0 -69.485500,-14.369088,0 -69.484843,-14.366965,0 -69.484186,-14.364843,0 -69.483530,-14.362721,0 -69.482873,-14.360598,0 -69.482217,-14.358476,0 -69.481560,-14.356354,0 -69.480903,-14.354231,0 -69.480247,-14.352109,0 -69.479590,-14.349987,0 -69.478167,-14.348201,0 -69.476743,-14.346415,0 -69.475319,-14.344630,0 -69.473896,-14.342844,0 -69.472472,-14.341059,0 -69.471048,-14.339273,0 -69.469625,-14.337487,0 -69.468201,-14.335702,0 -69.466778,-14.333916,0 -69.465354,-14.332130,0 -69.463931,-14.330345,0 -69.462507,-14.328559,0</coordinates></LineString></Placemark>
+<Placemark><name>E-001</name><description>Terminal - TR-60 - prog 0 m</description><Point><coordinates>-69.508164,-14.410995,0</coordinates></Point></Placemark>
+<Placemark><name>E-002</name><description>Suspensión - S-60 - prog 259 m</description><Point><coordinates>-69.506768,-14.409094,0</coordinates></Point></Placemark>
+<Placemark><name>E-003</name><description>Suspensión - S-60 - prog 517 m</description><Point><coordinates>-69.505372,-14.407194,0</coordinates></Point></Placemark>
+<Placemark><name>E-004</name><description>Suspensión - S-60 - prog 776 m</description><Point><coordinates>-69.503975,-14.405294,0</coordinates></Point></Placemark>
+<Placemark><name>E-005</name><description>Suspensión - S-60 - prog 1034 m</description><Point><coordinates>-69.502579,-14.403393,0</coordinates></Point></Placemark>
+<Placemark><name>E-006</name><description>Suspensión - S-60 - prog 1293 m</description><Point><coordinates>-69.501183,-14.401493,0</coordinates></Point></Placemark>
+<Placemark><name>E-007</name><description>Suspensión - S-60 - prog 1551 m</description><Point><coordinates>-69.499787,-14.399592,0</coordinates></Point></Placemark>
+<Placemark><name>E-008</name><description>Suspensión - S-60 - prog 1810 m</description><Point><coordinates>-69.498390,-14.397692,0</coordinates></Point></Placemark>
+<Placemark><name>E-009</name><description>Suspensión - S-60 - prog 2068 m</description><Point><coordinates>-69.496994,-14.395791,0</coordinates></Point></Placemark>
+<Placemark><name>E-010</name><description>Suspensión - S-60 - prog 2327 m</description><Point><coordinates>-69.495598,-14.393890,0</coordinates></Point></Placemark>
+<Placemark><name>E-011</name><description>Suspensión - S-60 - prog 2585 m</description><Point><coordinates>-69.494202,-14.391990,0</coordinates></Point></Placemark>
+<Placemark><name>E-012</name><description>Suspensión - S-60 - prog 2844 m</description><Point><coordinates>-69.492806,-14.390089,0</coordinates></Point></Placemark>
+<Placemark><name>E-013</name><description>Ángulo-anclaje - AA-60 - prog 3102 m</description><Point><coordinates>-69.491410,-14.388189,0</coordinates></Point></Placemark>
+<Placemark><name>E-014</name><description>Suspensión - S-60 - prog 3348 m</description><Point><coordinates>-69.490753,-14.386067,0</coordinates></Point></Placemark>
+<Placemark><name>E-015</name><description>Suspensión - S-60 - prog 3593 m</description><Point><coordinates>-69.490096,-14.383944,0</coordinates></Point></Placemark>
+<Placemark><name>E-016</name><description>Suspensión - S-60 - prog 3838 m</description><Point><coordinates>-69.489440,-14.381822,0</coordinates></Point></Placemark>
+<Placemark><name>E-017</name><description>Suspensión - S-60 - prog 4083 m</description><Point><coordinates>-69.488783,-14.379700,0</coordinates></Point></Placemark>
+<Placemark><name>E-018</name><description>Suspensión - S-60 - prog 4328 m</description><Point><coordinates>-69.488126,-14.377577,0</coordinates></Point></Placemark>
+<Placemark><name>E-019</name><description>Suspensión - S-60 - prog 4573 m</description><Point><coordinates>-69.487470,-14.375455,0</coordinates></Point></Placemark>
+<Placemark><name>E-020</name><description>Suspensión - S-60 - prog 4819 m</description><Point><coordinates>-69.486813,-14.373332,0</coordinates></Point></Placemark>
+<Placemark><name>E-021</name><description>Suspensión - S-60 - prog 5064 m</description><Point><coordinates>-69.486156,-14.371210,0</coordinates></Point></Placemark>
+<Placemark><name>E-022</name><description>Suspensión - S-60 - prog 5309 m</description><Point><coordinates>-69.485500,-14.369088,0</coordinates></Point></Placemark>
+<Placemark><name>E-023</name><description>Suspensión - S-60 - prog 5554 m</description><Point><coordinates>-69.484843,-14.366965,0</coordinates></Point></Placemark>
+<Placemark><name>E-024</name><description>Suspensión - S-60 - prog 5799 m</description><Point><coordinates>-69.484186,-14.364843,0</coordinates></Point></Placemark>
+<Placemark><name>E-025</name><description>Suspensión - S-60 - prog 6045 m</description><Point><coordinates>-69.483530,-14.362721,0</coordinates></Point></Placemark>
+<Placemark><name>E-026</name><description>Anclaje-retención - AR-60 - prog 6290 m</description><Point><coordinates>-69.482873,-14.360598,0</coordinates></Point></Placemark>
+<Placemark><name>E-027</name><description>Suspensión - S-60 - prog 6535 m</description><Point><coordinates>-69.482217,-14.358476,0</coordinates></Point></Placemark>
+<Placemark><name>E-028</name><description>Suspensión - S-60 - prog 6780 m</description><Point><coordinates>-69.481560,-14.356354,0</coordinates></Point></Placemark>
+<Placemark><name>E-029</name><description>Suspensión - S-60 - prog 7025 m</description><Point><coordinates>-69.480903,-14.354231,0</coordinates></Point></Placemark>
+<Placemark><name>E-030</name><description>Suspensión - S-60 - prog 7270 m</description><Point><coordinates>-69.480247,-14.352109,0</coordinates></Point></Placemark>
+<Placemark><name>E-031</name><description>Ángulo-anclaje - AA-60 - prog 7516 m</description><Point><coordinates>-69.479590,-14.349987,0</coordinates></Point></Placemark>
+<Placemark><name>E-032</name><description>Suspensión - S-60 - prog 7766 m</description><Point><coordinates>-69.478167,-14.348201,0</coordinates></Point></Placemark>
+<Placemark><name>E-033</name><description>Suspensión - S-60 - prog 8016 m</description><Point><coordinates>-69.476743,-14.346415,0</coordinates></Point></Placemark>
+<Placemark><name>E-034</name><description>Suspensión - S-60 - prog 8266 m</description><Point><coordinates>-69.475319,-14.344630,0</coordinates></Point></Placemark>
+<Placemark><name>E-035</name><description>Suspensión - S-60 - prog 8516 m</description><Point><coordinates>-69.473896,-14.342844,0</coordinates></Point></Placemark>
+<Placemark><name>E-036</name><description>Suspensión - S-60 - prog 8766 m</description><Point><coordinates>-69.472472,-14.341059,0</coordinates></Point></Placemark>
+<Placemark><name>E-037</name><description>Suspensión - S-60 - prog 9017 m</description><Point><coordinates>-69.471048,-14.339273,0</coordinates></Point></Placemark>
+<Placemark><name>E-038</name><description>Suspensión - S-60 - prog 9267 m</description><Point><coordinates>-69.469625,-14.337487,0</coordinates></Point></Placemark>
+<Placemark><name>E-039</name><description>Suspensión - S-60 - prog 9517 m</description><Point><coordinates>-69.468201,-14.335702,0</coordinates></Point></Placemark>
+<Placemark><name>E-040</name><description>Suspensión - S-60 - prog 9767 m</description><Point><coordinates>-69.466778,-14.333916,0</coordinates></Point></Placemark>
+<Placemark><name>E-041</name><description>Suspensión - S-60 - prog 10017 m</description><Point><coordinates>-69.465354,-14.332130,0</coordinates></Point></Placemark>
+<Placemark><name>E-042</name><description>Suspensión - S-60 - prog 10267 m</description><Point><coordinates>-69.463931,-14.330345,0</coordinates></Point></Placemark>
+<Placemark><name>E-043</name><description>Terminal - TR-60 - prog 10517 m</description><Point><coordinates>-69.462507,-14.328559,0</coordinates></Point></Placemark>
+</Folder></Document></kml>

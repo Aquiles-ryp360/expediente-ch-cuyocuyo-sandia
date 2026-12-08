@@ -1,0 +1,33 @@
+EXPEDIENTE TÉCNICO — PEQUEÑA CENTRAL HIDROELÉCTRICA CUYOCUYO–SANDIA (río Sandia, Puno)
+Universidad Nacional del Altiplano — EPIME — Curso: Centrales Hidroeléctricas — IX semestre
+Estudiante: DILMAR HUMBERTO SIGUAYRO COILA
+Docente:    GREGORIO MEZA MAROCHO
+
+CONTENIDO (cada carpeta tiene su .tex y su .pdf):
+ 00 Resumen ejecutivo e índice        06 Planilla de estructuras
+ 01 Memoria descriptiva               07 Metrados
+ 02 Estudio de mercado eléctrico      08 Presupuesto y evaluación económica
+ 03 Esp. técnicas de suministro       09 Cronograma (Gantt y curva S)
+ 04 Esp. técnicas de montaje          10 Planos: lista de planos + 10 láminas A3 (10_Planos_A3.pdf)
+ 05 Cálculos justificativos              e imágenes PNG de cada lámina (10_PLANOS/imagenes)
+ 05-B Diseño de la turbina Pelton     11 Estudios básicos y TdR
+    (en la carpeta 05)                12 Anexos (+ Excel de hojas de cálculo)
+                                      13 GIS (KML/GeoJSON) y código de cálculo Python
+ EXPEDIENTE_COMPLETO.pdf = todos los volúmenes y las láminas A3 unidos en un solo archivo.
+
+LÁMINAS A3 (Vol. 10): L-00 índice, PU-01 ubicación, PG-01 planta general y perfil, PH-01 obras
+hidráulicas, PT-01 rodete Pelton (con modelo 3D), PT-02 cuchara, PT-03 inyector, PT-04 diagramas de
+diseño y selección de la turbina, PM-01 casa de máquinas, PE-01 unifilar.
+
+CÓMO COMPILAR (Overleaf o TeX Live):
+ 1) Subir la carpeta completa (respetar la estructura; cada volumen usa ../comun y ../13_...).
+ 2) Compilar con pdfLaTeX el .tex de cada carpeta 00 a 12 (dos veces, para índice y "Página X de Y").
+
+CÓMO ACTUALIZAR CON DATOS OFICIALES:
+ 1) Reemplazar 13_GIS_Y_CODIGO_DE_CALCULO/datos/caudales_diarios.csv (columnas: fecha,Q_m3s).
+ 2) Ajustar cotas, longitudes y supuestos en calc/calculos.py (bloques DATOS DEL SITIO y SUPUESTOS).
+ 3) Ejecutar los scripts en el orden indicado en 13_GIS_Y_CODIGO_DE_CALCULO/LEEME.txt.
+ 4) Recompilar los volúmenes: todos los números, tablas, gráficos y láminas se actualizan solos.
+
+IMPORTANTE: la serie de caudales es REFERENCIAL (regionalización), no observada; los precios unitarios
+del presupuesto, el eje del río y el trazo de la línea también son referenciales (fines académicos).

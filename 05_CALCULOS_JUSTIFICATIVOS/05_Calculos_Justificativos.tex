@@ -1,0 +1,581 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Cálculos justificativos}
+\renewcommand{\VolNum}{05}
+
+\begin{document}
+\Caratula{VOLUMEN 05}{CÁLCULOS JUSTIFICATIVOS}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{OBJETIVO, ALCANCE Y CRITERIOS GENERALES}
+El presente volumen sustenta numéricamente el dimensionamiento hidráulico, mecánico y eléctrico de la
+\Proyecto. Cada cálculo se presenta en el orden: \textbf{datos} $\rightarrow$ \textbf{ecuación}
+$\rightarrow$ \textbf{sustitución} $\rightarrow$ \textbf{resultado} $\rightarrow$ \textbf{verificación}.
+
+\AvisoSerie
+
+\subsection{Normas y referencias de cálculo}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\textbf{Tema} & \textbf{Norma / referencia}\\
+\midrule
+Hidrología & Ley 29338 y metodologías ANA; Chow, Maidment y Mays, \emph{Hidrología aplicada}\\
+Obras hidráulicas & Mansen, \emph{Diseño de bocatomas}; USBR, \emph{Design of Small Dams}; Krochin, \emph{Diseño hidráulico}\\
+Tubería forzada & ASCE Manual 79 \emph{Steel Penstocks}; ASTM A36; AWS D1.1\\
+Turbinas & IEC 60041; Mataix, \emph{Turbomáquinas hidráulicas}; OLADE, \emph{Manual de minicentrales}\\
+Generador y transformador & IEC 60034; IEC 60076\\
+Cortocircuito & IEC 60909\\
+Puesta a tierra & IEEE Std 80-2013\\
+Seguridad eléctrica & CNE Suministro 2011 (R.M. 214-2011-MEM/DM); CNE Utilización (R.M. 037-2006-MEM/DM)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Datos básicos de diseño}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Origen}\\
+\midrule
+Cota de captación $Z_1$ & \ZcapV~m s.n.m. & Gabinete (DEM)\\
+Cota de eje de inyectores $Z_2$ & \ZcmV~m s.n.m. & Gabinete (DEM)\\
+Área de cuenca hasta captación & 410~km$^2$ & Gabinete\\
+Longitud de canal / tubería forzada & \Lcanal~m / \Ltub~m & Trazo preliminar\\
+Gravedad / densidad del agua & 9.81~m/s$^2$ / 1000~kg/m$^3$ & --\\
+Viscosidad cinemática (10~°C) & $1.31\times10^{-6}$~m$^2$/s & --\\
+Frecuencia del sistema & 60~Hz & SEIN\\
+Precio de referencia de la energía & \precioV~US\$/MWh & Tercera subasta RER (2013)\\
+Tasa de descuento / vida útil & \tasaV\% / \vidaV~años & Criterio LCE\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{CÁLCULOS HIDROLÓGICOS}\label{sec:hidro}
+\subsection{Caudal medio por regionalización}
+\[
+\bar Q=\frac{C\,P\,A}{31.536\times10^6}=\frac{0.50(0.950)(410\times10^6)}{31.536\times10^6}=\boxed{6.18\ \text{m}^3/\text{s}}
+\]
+Con este caudal medio se construyó una serie referencial de caudales \textbf{diarios}
+(\anioIni--\anioFin, \nDias~días), con régimen mensual de vertiente oriental, variabilidad interanual,
+fluctuación diaria autocorrelacionada y crecidas en época de lluvias (código en el Vol.~13). Usar datos
+diarios, y no promedios mensuales, evita sobrestimar el caudal aprovechable en estiaje.
+
+\subsection{Caudales medios mensuales}
+\begin{table}[H]
+\centering\small
+\caption{Caudales en la captación (m$^3$/s) -- serie referencial}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Mes} & \textbf{Medio} & \textbf{Mín. mensual} & \textbf{Máx. mensual} & \textbf{$Q_{eco}$} & \textbf{Disponible}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_mensual.tex}
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{hidrograma.pdf}
+\caption{Hidrograma medio mensual, banda diaria p10--p90, caudal ecológico y caudal de diseño.}
+\end{figure}
+
+\subsection{Caudal ecológico}
+Criterio provisional, hasta que la ANA lo fije con su metodología vigente:
+\[
+Q_{eco,mes}=0.10\,\bar Q_{mes}\;\Rightarrow\;Q_{eco}=\QecoMin\ \text{a}\ \QecoMax\ \text{m}^3/\text{s},
+\qquad Q_{disp}=Q_{río}-Q_{eco}
+\]
+
+\subsection{Curva de duración de caudales}
+\[
+p_i=\frac{i}{N+1}\times100\%,\qquad N=\nDias\ \text{días}
+\]
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{curva_duracion.pdf}
+\caption{Curva de duración de caudales diarios.}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\caption{Caudales característicos (m$^3$/s)}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Excedencia (\%)} & \textbf{Natural} & \textbf{Disponible}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_fdc.tex}
+\end{tabular}
+\end{table}
+
+\subsection{Caudales máximos de avenida}
+Las obras en el cauce (barraje, muros de encauzamiento, poza disipadora) se diseñan con la avenida de
+100~años. Se ajustó la distribución de Gumbel a los máximos diarios anuales y se convirtió a caudal
+instantáneo con el factor de Fuller.
+\[
+\alpha=\frac{\sqrt6\,s}{\pi}=\gumAlpha,\qquad u=\bar x-0.5772\,\alpha=\gumU
+\]
+\[
+Q_T=u+\alpha\,y_T,\quad y_T=-\ln\!\left[-\ln\!\left(1-\tfrac1T\right)\right]
+\]
+\[
+\text{Fuller: }\ \frac{Q_{inst}}{Q_{diario}}=1+\frac{2.66}{A^{0.3}}=1+\frac{2.66}{410^{0.3}}=\fuller
+\]
+\begin{table}[H]
+\centering\small
+\caption{Caudales de avenida (m$^3$/s), $\bar x=\gumMu$, $s=\gumSd$}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{$T$ (años)} & \textbf{$y_T$} & \textbf{$Q$ máx. diario} & \textbf{$Q$ instantáneo}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_avenidas.tex}
+\end{tabular}
+\end{table}
+\begin{Caja}[Avenida de diseño]
+$Q_{100}=\QcienV$~\mtres{} (diseño de bocatoma) \qquad $Q_{500}=\QquinV$~\mtres{} (verificación).
+\end{Caja}
+\begin{nota}
+Con una serie sintética las avenidas son solo un orden de magnitud. En el valle de Sandia son frecuentes
+los huaicos; el caudal de diseño definitivo debe obtenerse de registros de máximas, de precipitación máxima
+en 24~h (SENAMHI) con modelo lluvia--escorrentía, y de huellas de crecidas medidas en campo.
+\end{nota}
+
+\subsection{Caudal de diseño: optimización técnico-económica}
+Para cada caudal candidato se calcularon la potencia, la energía con la serie diaria, la inversión y el
+VAN a \vidaV~años y \tasaV\%:
+\[
+I=c_{kW}\,P,\qquad c_{kW}=c_{ref}\left(\frac{P}{5000}\right)^{-0.20}\ (c_{ref}=\cref\ \text{US\$/kW})
+\]
+\[
+VAN=\frac{E\,p-0.02\,I}{FRC}-I,\quad FRC=\crfV
+\]
+Se busca el máximo VAN dentro del rango técnico $Q_{60}$--$Q_{20}$ (\QdLo--\QdHi~\mtres).
+
+\begin{table}[H]
+\centering\small
+\caption{Optimización del caudal de diseño}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\textbf{$Q_d$} & \textbf{$P$ (kW)} & \textbf{$E$ (GWh)} & \textbf{FP (\%)} & \textbf{US\$/kW} & \textbf{$I$ (MUS\$)} & \textbf{VAN (MUS\$)}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_optim_qd.tex}
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{optim_qd.pdf}
+\caption{VAN y factor de planta en función del caudal de diseño.}
+\end{figure}
+\begin{Caja}[Caudal de diseño adoptado]
+\[
+\boxed{Q_d=\QdV\ \text{m}^3/\text{s}}\quad(\text{excedido el }\Qdexc\%\ \text{del tiempo; 2 unidades de }\QdUnidad~\text{m}^3/\text{s})
+\]
+Caudal de captación (con 10\% para purga): $Q_{cap}=1.10\,Q_d=\QcapV$~\mtres.
+\end{Caja}
+\begin{nota}
+El costo unitario de inversión es un supuesto paramétrico para fines académicos; el VAN definitivo se
+calculará con los metrados y el presupuesto (Vols. 07 y 08).
+\end{nota}
+
+% =====================================================================
+\section{BOCATOMA}
+\subsection{Barraje fijo tipo Creager}
+Ancho del río en el eje de captación: $L=\Bbarr$~m (por verificar con topografía).
+\[
+Q_{100}=C\,L\,H_d^{3/2}\;\Rightarrow\;H_d=\left(\frac{Q_{100}}{C\,L}\right)^{2/3}
+=\left(\frac{\QcienV}{\Ccreager(\Bbarr)}\right)^{2/3}=\boxed{\Hd\ \text{m}}
+\]
+\subsection{Altura del barraje}
+\[
+P=h_{umbral}+h_{ventana}+0.20=\humbral+\hvent+0.20=\boxed{\Pbarr\ \text{m}}
+\]
+El umbral de \humbral~m evita que el material de fondo entre a la ventana; los 0.20~m garantizan la carga
+sobre la ventana en estiaje.
+
+\subsection{Ventana de captación}
+Funciona como vertedero con rejilla ($K=0.85$):
+\[
+Q_{cap}=K\,C\,b\,h^{3/2}\;\Rightarrow\;b=\frac{\QcapV}{0.85(1.84)(\hvent)^{1.5}}=\bvent\ \text{m}
+\;\Rightarrow\;\boxed{b=\bventc\ \text{m}}
+\]
+\subsection{Rejilla gruesa (Kirschmer)}
+Barras de \sbar~mm con separación libre de \bbar~mm, inclinación 75°, velocidad de aproximación \vrg~m/s:
+\[
+\Delta h=\beta\left(\frac{s}{b}\right)^{4/3}\frac{v^2}{2g}\sin\alpha
+=2.42\left(\frac{\sbar}{\bbar}\right)^{4/3}\frac{(\vrg)^2}{2(9.81)}\sin75^\circ=\boxed{\hrg\ \text{cm}}
+\]
+\subsection{Canal de limpia}
+Ancho $b_{limpia}\geq\max(2.0;\,L/10)=\blimp$~m, con compuerta radial que permite evacuar sedimentos y
+mantener el cauce frente a la ventana.
+
+\subsection{Poza disipadora (USBR)}
+\[
+q=\frac{Q_{100}}{L}=\qunit\ \text{m}^2/\text{s},\qquad
+E_0=P+H_d=\Ecero\ \text{m}=y_1+\frac{q^2}{2g\,y_1}\;\Rightarrow\;y_1=\yuno\ \text{m}
+\]
+\[
+v_1=\vuno\ \text{m/s},\quad Fr_1=\Fruno
+\]
+\[
+y_2=\frac{y_1}{2}\left(\sqrt{1+8Fr_1^2}-1\right)=\ydos\ \text{m},\quad
+L_{poza}=5(y_2-y_1)=\boxed{\Lpoza\ \text{m}}
+\]
+
+% =====================================================================
+\section{DESARENADOR}
+\begin{enumerate}[leftmargin=*]
+\item Partícula de diseño \dpart~mm (turbinas Pelton de alta caída); $w=\wsed$~cm/s (Arkhangelski).
+\item Velocidad horizontal (Camp): $v_h=0.44\sqrt{d}=0.44\sqrt{\dpart}=\vh$~m/s.
+\item Tiempo de sedimentación: $t=h/w=\hdes/0.0216=\tsed$~s.
+\item Longitud: $L=1.25\,v_h\,t=1.25(\vh)(\tsed)\approx\boxed{\Ldes\ \text{m}}$.
+\item Ancho total: $B=Q_{cap}/(h\,v_h)=\QcapV/(\hdes\cdot\vh)=\Bdes$~m $\Rightarrow$ \textbf{2 naves de \BdesCam~m}.
+\item Transición de entrada (12.5°): $L_t=\dfrac{B_{nave}-b_{canal}}{2\tan12.5^\circ}=\Ltrans$~m.
+\end{enumerate}
+Cada nave tiene compuerta de purga de fondo y vertedero de salida; pérdida adoptada en desarenador y
+transiciones: \hdesar~m.
+
+% =====================================================================
+\section{CANAL DE CONDUCCIÓN}
+\[
+Q_c=1.05\,Q_d=\QcanalV\ \text{m}^3/\text{s},\qquad n=\nman,\qquad S=\Scanal
+\]
+Sección rectangular de máxima eficiencia ($b=2y$, $R=y/2$):
+\[
+y=\left[\frac{Q_c\,n}{2(0.5)^{2/3}S^{1/2}}\right]^{3/8}=\ycero\ \text{m}\;\Rightarrow\;b=\bcanal\ \text{m (constructivo)}
+\]
+\begin{Caja}[Resultados del canal]
+$b=\bcanal$~m,\quad $y=\ycanal$~m,\quad $V=\Vcanal$~m/s,\quad $Fr=\Frcanal$ (subcrítico),\quad
+$BL=\BLcanal$~m,\quad $H=\Hcanal$~m\\[1mm]
+Pérdida de carga: $h_{canal}=S\,L=\Scanal\times\Lcanal=\boxed{\hcanal\ \text{m}}$
+\end{Caja}
+Verificación: $0.6<V<2.5$~m/s (sin sedimentación ni erosión del concreto). En los tramos expuestos a
+caída de rocas el canal será cubierto con losa.
+
+% =====================================================================
+\section{CÁMARA DE CARGA}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Sumergencia mínima (Gordon):} $h_s=0.543\,V\sqrt D=0.543(\Vt)\sqrt{\DV}=\boxed{\hsum\ \text{m}}$.
+\item \textbf{Volumen útil:} $V_{cc}\geq60\,Q_d=\Volcc$~m$^3$ (arranques y rechazos de carga).
+\item \textbf{Aliviadero} para rechazo total: $L=\dfrac{Q_c}{C\,h^{3/2}}=\dfrac{\QcanalV}{\Calv(\halv)^{1.5}}=\Lalv$~m $\Rightarrow$ \textbf{\Lalvc~m}.
+\item \textbf{Rejilla fina:} barras de \sfino~mm, luz \bfino~mm, $v=\vrf$~m/s; área bruta \Arf~m$^2$;
+      pérdida $\Delta h=\hrf$~cm. Con limpiarrejas automático.
+\end{itemize}
+
+% =====================================================================
+\section{TUBERÍA FORZADA}
+\subsection{Diámetro económico}
+El diámetro óptimo minimiza la suma del costo anualizado de la tubería (acero A36 instalado a
+\cacero~US\$/kg) y del valor de la energía perdida por fricción:
+\[
+C_{total}(D)=FRC\cdot W(D)\cdot c_{acero}+\Delta E(D)\cdot p
+\]
+\begin{table}[H]
+\centering\small
+\caption{Optimización del diámetro}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{$D$ (m)} & \textbf{$h_L$ (m)} & \textbf{Peso (t)} & \textbf{Tubería (kUS\$/año)} & \textbf{Pérdidas (kUS\$/año)} & \textbf{Total}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_optim_d.tex}
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth]{optim_d.pdf}
+\caption{Curvas de costo para la selección del diámetro económico.}
+\end{figure}
+\begin{Caja}[Diámetro adoptado]
+$D=\boxed{\DV\ \text{m}}$ \quad (por velocidad de 3.5~m/s resultaría $\Dteo$~m) \quad $\Rightarrow\ V=\Vt$~m/s
+\end{Caja}
+
+\subsection{Pérdidas de carga}
+\[
+Re=\frac{VD}{\nu}=\ReyV,\qquad
+f=\frac{0.25}{\left[\log_{10}\left(\frac{\varepsilon}{3.7D}+\frac{5.74}{Re^{0.9}}\right)\right]^2}=\fSJ\quad(\varepsilon=\epsmm\ \text{mm})
+\]
+\[
+h_f=f\frac{L}{D}\frac{V^2}{2g}=\fSJ\cdot\frac{\Ltub}{\DV}\cdot\hv=\boxed{\hf\ \text{m}}
+\]
+\begin{table}[H]
+\centering\small
+\caption{Pérdidas locales}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Accesorio} & \textbf{$K$} & \textbf{$h$ (m)}\\
+\midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_perdidas_K.tex}
+\end{tabular}
+\end{table}
+
+\subsection{Salto neto}
+\begin{table}[H]
+\centering\small
+\caption{Balance de salto (m)}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Concepto} & \textbf{m}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_salto.tex}
+\end{tabular}
+\end{table}
+\[
+H_n=\HbV-\perdTot=\boxed{\HnV\ \text{m}}\qquad(\text{pérdidas}=\perdPct\%\ \text{de}\ H_b<5\%\ \checkmark)
+\]
+
+\subsection{Golpe de ariete}
+\[
+a=\frac{1425}{\sqrt{1+\frac{K\,D}{E\,e}}}=\acel\ \text{m/s}\ (e_{medio}=\emed\ \text{mm})
+\]
+\[
+T_c=\frac{2L}{a}=\Tc\ \text{s}<T_{cierre}=\Tcierre\ \text{s}\Rightarrow\text{cierre lento}
+\]
+Parámetros de Allievi: $\rho=\dfrac{aV}{2gH_n}=\rhoAl$,\quad $\theta=\dfrac{aT}{2L}=\thetaAl$.
+Sobrepresión por Michaud:
+\[
+\Delta H=\frac{2LV}{gT}=\frac{2(\Ltub)(\Vt)}{9.81(\Tcierre)}=\boxed{\dHmich\ \text{m}}\quad(\dHpct\%\ \text{de}\ H_n)
+\]
+Los deflectores de chorro de las Pelton desvían el agua en un rechazo de carga sin cerrar bruscamente las
+agujas; por ello no se requiere chimenea de equilibrio.
+
+\subsection{Espesor de la tubería por tramos}
+Acero ASTM A36 ($\sigma_y=\sigy$~MPa), esfuerzo admisible $\sigma_{adm}=0.6\sigma_y=\sigadm$~MPa,
+eficiencia de soldadura $k_s=\ksold$, sobreespesor por corrosión \ecorr~mm. La sobrepresión se distribuye
+linealmente desde la cámara de carga (0) hasta la válvula ($\Delta H$).
+\[
+e=\frac{p\,D}{2\,\sigma_{adm}\,k_s}+e_c,\qquad e_{mín}=\max\!\left(\frac{D+508}{400};\ 6\right)=\eminf\ \text{mm}
+\]
+\begin{table}[H]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Espesores por tramo}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+\textbf{Tramo} & \textbf{Progresiva (m)} & \textbf{Cota inf.} & \textbf{$H_s$ (m)} & \textbf{$\Delta H$ (m)} & \textbf{$H_t$ (m)} & \textbf{$p$ (MPa)} & \textbf{$e_{calc}$ (mm)} & \textbf{$e$ (mm)}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_espesores.tex}
+\end{tabular}
+\end{table}
+Verificación en el tramo inferior: $p_{máx}=\rho g(H_s+\Delta H)=\pmax$~MPa;\;
+$e=\frac{\pmax(\DV\times10^3)}{2(\sigadm)(\ksold)}+\ecorr=\ecalcUlt$~mm $\Rightarrow$ \textbf{\eUlt~mm}.
+Peso total estimado (incluye 10\% por bridas y anillos): \textbf{\Wtub~t}.
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{presiones.pdf}
+\caption{Envolvente de presiones y espesores adoptados a lo largo de la tubería.}
+\end{figure}
+
+\subsection{Apoyos y anclajes}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Silletas:} separación \sepsill~m $\Rightarrow$ \nSil~apoyos de concreto con placa de deslizamiento.
+\item \textbf{Bloques de anclaje:} en cada cambio de dirección y al inicio y fin. Para un codo de \dth° en el
+      tramo inferior:
+\[
+F=2\,p\,A\sin\frac{\Delta\theta}{2}=\boxed{\Fanc\ \text{kN}},\qquad
+V_{concreto}\geq\frac{1.5\,F}{\mu\,\gamma_c}=\frac{1.5F}{0.5(23.5)}=\boxed{\Vanc\ \text{m}^3}
+\]
+\item Juntas de dilatación aguas abajo de cada anclaje.
+\end{itemize}
+
+% =====================================================================
+\section{POTENCIA Y ENERGÍA}
+\[
+P_h=\rho gQ_dH_n=1000(9.81)(\QdV)(\HnV)=\PhV\ \text{kW}
+\]
+\[
+P_e=P_h\,\eta_t\,\eta_g\,\eta_m=\PhV(\etaT)(\etaG)(\etaM)=\boxed{\PeV\ \text{kW}\approx\PeMW\ \text{MW}}
+\]
+La energía se calculó \textbf{día a día}: $Q_t=\min(Q_{disp},Q_d)$, una unidad si $Q_t\leq Q_d/2$,
+pérdidas proporcionales a $Q_t^2$ y curva de eficiencia típica Pelton.
+\begin{table}[H]
+\centering\small
+\caption{Producción media mensual}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Mes} & \textbf{$Q_t$ (m$^3$/s)} & \textbf{$P$ media (kW)} & \textbf{$E$ (MWh)}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_energia.tex}
+\end{tabular}
+\end{table}
+\begin{Caja}[Energía]
+$E=\EanualGWh$~GWh/año,\quad $FP=\FPV\%$,\quad horas equivalentes \HorasEq~h,\quad
+potencia garantizada al 90\% del tiempo \Pfirme~kW.
+\end{Caja}
+
+% =====================================================================
+\section{TURBINA}
+\begin{figure}[H]\centering
+\includegraphics[width=0.7\linewidth]{abaco_turbinas.pdf}
+\caption{Punto de operación en el ábaco de selección.}
+\end{figure}
+\[
+P_{t,u}=\rho g\frac{Q_d}{2}H_n\eta_t=\PtUnid\ \text{kW}=\PcvUnid\ \text{CV},\qquad
+n=\frac{7200}{p},\qquad n_s=\frac{n\sqrt{P}}{H_n^{5/4}},\qquad n_{s,j}=\frac{n_s}{\sqrt z}
+\]
+\[
+c_1=0.98\sqrt{2gH_n}=\cuno\ \text{m/s},\quad u=0.46c_1=\uper\ \text{m/s}
+\]
+\[
+d_j=\sqrt{\frac{4Q_j}{\pi c_1}},\quad D_p=\frac{60u}{\pi n},\quad m=\frac{D_p}{d_j}
+\]
+\begin{table}[H]
+\centering\footnotesize
+\caption{Alternativas de velocidad e inyectores (criterio: $12\leq n_{s,j}\leq28$, $10\leq m\leq30$)}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+\textbf{Polos} & \textbf{$n$} & \textbf{$z$} & \textbf{$n_s$} & \textbf{$n_{s,j}$} & \textbf{$d_j$ (mm)} & \textbf{$D_p$ (m)} & \textbf{$m$} & \textbf{Estado}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_turbina.tex}
+\end{tabular}
+\end{table}
+\textbf{Criterio de elección:} grupo de eje horizontal (máximo 2 inyectores por rodete); entre las
+combinaciones que cumplen ambos criterios se elige la de \emph{mayor velocidad sincrónica} (generador y
+rodete más pequeños) y, a igual velocidad, la de más inyectores (mejor rendimiento a carga parcial). El
+diseño completo de la turbina (triángulos de velocidad, cucharas, inyector, eje, curvas y diagramas) está
+en el \textbf{Vol.~05-B}.
+
+\begin{Caja}[Turbina Pelton seleccionada (por unidad)]
+Eje horizontal, $z=\zsel$ inyectores, $n=\nsel$~rpm (\polos~polos), $n_s=\nssel$, $n_{s,j}=\nsjsel$.\\
+Chorro $d_j=\djsel$~mm ($Q_j=\Qjet$~\mtres); rodete $D_p=\Dpsel$~m, $D_{ext}\approx\Dext$~m;
+\ncuch~cucharas de $B\times L\times T=\Bcuch\times\Lcuch\times\Tcuch$~mm; embalamiento $\approx$\nemb~rpm.
+\end{Caja}
+\textbf{Cota de instalación.} Nivel del río en la descarga para $Q_{100}$ (Manning, $b=\Bbarr$~m, $n=0.045$,
+$S=0.06$): $y=\ydesc$~m $\Rightarrow$ NAME $=\Zlecho+\ydesc=\NAMEdesc$~m s.n.m. El eje de inyectores a
+\ZcmV~m s.n.m. queda \textbf{\revancha~m} por encima: la rueda Pelton no queda ahogada en avenidas.
+
+% =====================================================================
+\section{GENERADOR}
+\[
+S_g=\frac{P_{e,u}}{\cos\varphi}=\frac{\PeUnid}{\fpV}=\Sgen\ \text{kVA}\Rightarrow\boxed{\SgenNom\ \text{kVA}},\qquad
+I_g=\frac{S}{\sqrt3V}=\Igen\ \text{A}
+\]
+\textbf{Inercia requerida.} Tiempo de arranque del agua $T_w=\dfrac{LV}{gH_n}=\Tw$~s. Para una regulación
+estable se exige $T_a\geq4T_w=\Tareq$~s:
+\[
+J\geq\frac{T_a\,P}{\omega^2}=\frac{\Tareq(\PeUnid\times10^3)}{(\omegaV)^2}=\Jreq\ \text{t·m}^2
+\]
+\[
+(\omega=\omegaV\ \text{rad/s}),\qquad GD^2=4J=\GDdos\ \text{t·m}^2
+\]
+Si la inercia propia del generador fuera menor, se añadirá volante de inercia.
+
+% =====================================================================
+\section{TRANSFORMADOR DE POTENCIA}
+\[
+S_T\geq2\times\SgenNom=\Stot\ \text{kVA}\Rightarrow\boxed{\STrafo\ \text{MVA}},\ \Vgen/\Vlin\ \text{kV, YNd11, ONAN},\ u_{cc}=\ucc\%
+\]
+\[
+I_{BT}=\frac{S_T}{\sqrt3\,\Vgen\ \text{kV}}=\ITbt\ \text{A},\qquad I_{AT}=\frac{S_T}{\sqrt3\,\Vlin\ \text{kV}}=\ITat\ \text{A}
+\]
+
+% =====================================================================
+\section{CORTOCIRCUITO (IEC 60909, método simplificado)}
+Base $S_b=100$~MVA. Potencia de cortocircuito de la red en 60~kV: \Sccred~MVA (supuesto, a confirmar con
+COES/Electro Puno). Línea de \LltV~km, $x=\xlkm$~$\Omega$/km; $Z_b=\Zbsesenta$~$\Omega$.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Elemento} & \textbf{$x$ (p.u.)}\\
+\midrule
+Red equivalente $S_b/S_{cc}$ & \xred\\
+Línea 60~kV & \xlt\\
+Transformador $u_{cc}\,S_b/S_T$ & \xtr\\
+Generador ($x''_d=\xdpp$) & \xgen\ (2 en paralelo: \xgp)\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{Caja}[Resultados]
+Barra \Vgen~kV: $x_{eq}=\xeqsseis$~p.u.;\; $I''_k=\dfrac{\Ibsseis}{\xeqsseis}=\boxed{\Iccsseis\ \text{kA}}$
+($S''_k=\Sccsseis$~MVA, $i_p=\ipsseis$~kA).\\[1mm]
+Barra \Vlin~kV (central): $I''_k=\boxed{\Iccsesenta\ \text{kA}}$.\\[1mm]
+$\Rightarrow$ Celdas de \Vgen~kV de 25~kA y equipos de 60~kV de 31.5~kA cubren holgadamente estos valores.
+\end{Caja}
+
+% =====================================================================
+\section{CONDUCTORES}
+\subsection{Cables de potencia generador--celdas (\Vgen~kV)}
+\[
+I_{diseño}=1.25\,I_g=\Idiscab\ \text{A}
+\]
+\[
+\text{N2XSY 1}\times400\ \text{mm}^2\ 8.7/15\ \text{kV: } \ampcab\ \text{A}\times\fccab=\ampcorr\ \text{A}>\Idiscab\ \text{A}\ \checkmark
+\]
+Caída de tensión en 60~m: $\Delta V=\dvcab\%$ (despreciable). \emph{Capacidad de corriente según
+catálogo del fabricante; verificar con el producto ofertado.}
+
+\subsection{Línea de transmisión \Vlin~kV}
+\[
+I=\frac{P}{\sqrt3V\cos\varphi}=\Ilt\ \text{A};\quad\text{AAAC 120 mm}^2\ (\approx\ampAAAC\ \text{A})\ \checkmark
+\]
+\[
+\Delta V\%=\frac{\sqrt3\,I\,L\,(R\cos\varphi+X\sin\varphi)}{V}\times100=\boxed{\dvlt\%}<5\%\ \checkmark
+\]
+\[
+P_{pérd}=3I^2RL=\Perdlt\ \text{kW}\ (\Perdltpct\%)
+\]
+con $R=\rlkm$~$\Omega$/km y $X=\xlkm$~$\Omega$/km.
+
+% =====================================================================
+\section{SISTEMA DE PUESTA A TIERRA (IEEE 80)}
+Malla de \Lx$\times$\Ly~m, cuadrícula de \Dmalla~m, conductor Cu 70~mm$^2$ a \hmalla~m, \nrod~varillas de
+\Lrod~m. Resistividad del terreno $\rho=\rhog$~$\Omega$·m (supuesto, medir en campo); capa de grava de
+\hs~m con $\rho_s=\rhos$~$\Omega$·m; tiempo de falla $t_f=\tf$~s.
+\[
+R_g=\rho\left[\frac1{L_T}+\frac1{\sqrt{20A}}\left(1+\frac1{1+h\sqrt{20/A}}\right)\right]=\boxed{\Rg\ \Omega}
+\]
+\[
+E_{toque,50}=(1000+1.5C_s\rho_s)\frac{0.116}{\sqrt{t_f}}=\Etoque\ \text{V}
+\]
+\[
+E_{paso,50}=(1000+6C_s\rho_s)\frac{0.116}{\sqrt{t_f}}=\Epaso\ \text{V}\quad(C_s=\Cs)
+\]
+Corriente de malla $I_G=S_f\,I_f=\Igmalla$~kA; GPR $=I_G R_g=\GPR$~V. Como GPR supera la tensión de toque
+tolerable, se calculan las tensiones de malla y de paso:
+\[
+E_m=\frac{\rho\,I_G\,K_m\,K_i}{L_M}=\Emalla\ \text{V}\ (K_m=\Km,\ K_i=\Ki)\quad\Rightarrow\quad\textbf{\okToque}
+\]
+\[
+E_s=\frac{\rho\,I_G\,K_s\,K_i}{L_S}=\Espaso\ \text{V}\ (K_s=\Ks)\quad\Rightarrow\quad\textbf{\okPaso}
+\]
+
+% =====================================================================
+\section{SERVICIOS AUXILIARES}
+\begin{table}[H]
+\centering\small
+\caption{Cargas de servicios auxiliares en corriente alterna}
+\begin{tabularx}{\textwidth}{@{}Lcccc@{}}
+\toprule
+\textbf{Carga} & \textbf{Cant.} & \textbf{kW c/u} & \textbf{FD} & \textbf{kW}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_ssaa.tex}
+\end{tabularx}
+\end{table}
+\[
+S_{SSAA}=\frac{\Pss}{0.85}\times1.25=\Sss\ \text{kVA}\Rightarrow\boxed{\Sssstd\ \text{kVA},\ \Vgen/0.38\text{--}0.22\ \text{kV}}
+\]
+\textbf{Corriente continua 110~Vcc:} carga \Pdc~kW, autonomía 4~h, factor de envejecimiento 1.25 y
+profundidad de descarga 0.8:
+$C=\frac{P}{V}\,t\,\frac{1.25}{0.8}=\Ahbat$~Ah $\Rightarrow$ \textbf{banco de \Ahstd~Ah}.
+
+% =====================================================================
+\section{RESUMEN DE RESULTADOS}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Lr@{}}
+\toprule
+Caudal de diseño / de captación & \QdV{} / \QcapV~\mtres\\
+Avenida de diseño $Q_{100}$ & \QcienV~\mtres\\
+Barraje: altura / carga de diseño / poza & \Pbarr~m / \Hd~m / \Lpoza~m\\
+Desarenador & 2 naves de \BdesCam$\times$\Ldes~m, $h=\hdes$~m\\
+Canal & $b=\bcanal$~m, $H=\Hcanal$~m, $L=\Lcanal$~m\\
+Tubería forzada & $D=\DV$~m, $e=6$--\eUlt~mm, \Wtub~t\\
+Salto bruto / neto & \HbV{} / \HnV~m\\
+Potencia / energía / FP & \PeV~kW / \EanualGWh~GWh / \FPV\%\\
+Turbinas & 2 Pelton, \zsel~iny., \nsel~rpm, $D_p=\Dpsel$~m\\
+Generadores & 2$\times$\SgenNom~kVA, \Vgen~kV\\
+Transformador & \STrafo~MVA, \Vgen/\Vlin~kV\\
+Cortocircuito \Vgen~kV / \Vlin~kV & \Iccsseis{} / \Iccsesenta~kA\\
+Malla de tierra & $R_g=\Rg$~$\Omega$ (\okToque)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}

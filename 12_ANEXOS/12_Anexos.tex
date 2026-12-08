@@ -1,0 +1,108 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Anexos}
+\renewcommand{\VolNum}{12}
+\newcommand{\chkS}{\textcolor{Verde}{\checkmark}}
+\newcommand{\chkP}{\textcolor{Ambar}{$\circ$}}
+\newcommand{\chkN}{\textcolor{Rojo}{$\times$}}
+
+\begin{document}
+\Caratula{VOLUMEN 12}{ANEXOS}
+\tableofcontents
+\newpage
+
+\section{ANEXO A: MATRIZ DE DATOS DEL PROYECTO}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}llLc@{}}
+\toprule
+\textbf{Grupo} & \textbf{Dato} & \textbf{Valor} & \textbf{Estado}\\
+\midrule
+Ubicación & Captación & E \EcapV, N \NcapV{} (UTM 19S), \ZcapV~m s.n.m. & Gabinete\\
+Ubicación & Casa de máquinas & E \EcmV, N \NcmV{} (UTM 19S), \ZcmV~m s.n.m. & Gabinete\\
+Hidrología & Serie de caudales & Diaria referencial \anioIni--\anioFin & \textcolor{Ambar}{Referencial}\\
+Hidrología & Caudal de diseño & \QdV~\mtres & Calculado\\
+Hidráulica & Salto bruto / neto & \HbV{} / \HnV~m & Calculado\\
+Hidráulica & Tubería forzada & $D$=\DV~m; $L$=\Ltub~m; \Wtub~t & Calculado\\
+Energía & Potencia / energía & \PeV~kW / \EanualGWh~GWh & Calculado\\
+Eléctrica & Punto de conexión & SET en Sandia, \Vlin~kV, \Lltreal~km & \textcolor{Rojo}{Por definir}\\
+Ambiental & Superposición ANP/ZA & Consulta a SERNANP & \textcolor{Rojo}{Pendiente}\\
+Económico & Inversión / TIR & S/ \presTOT~M / \TIReco\% & Referencial\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{ANEXO B: MATRIZ NORMATIVA}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lp{4.4cm}lL@{}}
+\toprule
+\textbf{Tema} & \textbf{Norma} & \textbf{Entidad} & \textbf{Uso}\\
+\midrule
+Eléctrico & D.L. 25844 -- LCE; D.S. 009-93-EM & MINEM & Concesión definitiva de generación\\
+Renovables & D.L. 1002 y reglamento & MINEM/OSINERGMIN & Calificación RER y subastas\\
+Diseño eléctrico & R.M. 214-2011-MEM/DM (CNE Suministro) & MINEM & Distancias de seguridad, patio y línea\\
+Diseño eléctrico & R.M. 037-2006-MEM/DM (CNE Utilización) & MINEM & Instalaciones interiores\\
+Seguridad & R.M. 111-2013-MEM/DM (RESESATE) & MINEM & Montaje y operación\\
+Agua & Ley 29338 y procedimientos ANA & ANA & Disponibilidad hídrica y licencia de uso\\
+Ambiente & D.S. 014-2019-EM; D.S. 011-2026-EM & MINEM & Instrumento ambiental\\
+ANP & Ley 26834 & SERNANP & Compatibilidad\\
+Arqueología & CIRAS; R.V.M. 356-2024-VMPCIC/MC & Min. Cultura & Certificado y monitoreo\\
+Civil & RNE E.030, E.050, E.060, E.090, G.050 & MVCS & Diseño estructural y seguridad\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{ANEXO C: LISTA DE VERIFICACIÓN DEL EXPEDIENTE}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llc|llc@{}}
+\toprule
+Alcance & Nivel y conexión definidos & \chkS & Hidráulica & Esquema, diámetro, pérdidas & \chkS\\
+Ubicación & Coordenadas y mapa & \chkP & Hidráulica & Golpe de ariete y espesores & \chkS\\
+Restricciones & ANP / derechos / agua & \chkP & Energía & Potencia, energía, FP & \chkS\\
+Hidrología & Serie oficial & \chkN & Equipos & Turbina, generador, trafo & \chkS\\
+Hidrología & FDC, $Q_{eco}$, $Q_d$, avenidas & \chkS & Eléctrico & Cortocircuito, cables, tierra & \chkS\\
+Topografía & Levantamiento de campo & \chkN & Mercado & Demanda e ingresos & \chkS\\
+Geotecnia & Estudio de campo & \chkN & Costos & Metrados y presupuesto & \chkP\\
+Normativa & Matriz de permisos & \chkS & Planos & Lista de planos & \chkP\\
+\bottomrule
+\end{tabular}
+
+\medskip\chkS~completo\quad\chkP~referencial / parcial\quad\chkN~pendiente
+\end{table}
+
+\section{ANEXO D: HOJAS DE CÁLCULO}
+El archivo \texttt{Anexo\_Hojas\_de\_Calculo.xlsx} (en esta carpeta) contiene las hojas:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Resultados}: todos los parámetros calculados.
+\item \textbf{Espesores\_tuberia}: presiones y espesores por tramo.
+\item \textbf{Caudales\_diarios}: serie referencial (\nDias~días).
+\item \textbf{Metrados\_Presupuesto}: metrados, precios unitarios y parciales.
+\item \textbf{Planilla\_LT60kV} y \textbf{Planilla\_Tuberia}: planillas de estructuras.
+\item \textbf{Cronograma} y \textbf{Desembolsos}.
+\end{itemize}
+
+\section{ANEXO E: PANEL FOTOGRÁFICO}
+\begin{nota}
+Pendiente: fotografías georreferenciadas de la visita de campo (captación, trazo del canal, ladera de la
+tubería, terraza de la casa de máquinas, vía de acceso y punto de conexión).
+\end{nota}
+
+\section{ANEXO F: FUENTES}
+\begin{itemize}[leftmargin=*]\small
+\item MINEM -- Anuario Estadístico de Electricidad 2023, cap.~2: \url{https://cdn.www.gob.pe/uploads/document/file/7549011/6411602-capitulo-2-estadistica-por-regiones-2023.pdf}
+\item MINEM -- Ley de Concesiones Eléctricas y Reglamento: \url{https://www.gob.pe/institucion/minem/informes-publicaciones/4768546-ley-de-concesiones-electricas-y-reglamento}
+\item MINEM -- D.S. 014-2019-EM: \url{https://www.gob.pe/institucion/minem/normas-legales/283432-014-2019-em}
+\item MINEM -- D.S. 011-2026-EM: \url{https://www.gob.pe/institucion/minem/normas-legales/8376639-011-2026-em}
+\item OSINERGMIN -- CNE Suministro 2011: \url{https://www.gob.pe/institucion/osinergmin/normas-legales/738581-0214-2011-mem-dm}
+\item SERNANP -- Compatibilidad: \url{https://www.gob.pe/institucion/sernanp/pages/8471-acceder-al-modulo-de-compatibilidad-virtual-del-sernanp}
+\item Ministerio de Cultura -- CIRAS: \url{https://www.gob.pe/institucion/cultura/pages/39932-obtener-el-certificado-de-inexistencia-de-restos-arqueologicos-en-superficie-ciras}
+\item INEI -- Censos 2007 y 2017 (City Population): \url{https://citypopulation.de/en/peru/puno/admin/2112__sandia/}
+\item Tercera subasta RER: \url{https://proactivo.com.pe/proyectos-de-generacion-electrica-con-energias-renovables-para-el-2016/}
+\item Bibliografía: Mataix, \emph{Turbomáquinas hidráulicas}; Ortiz Flórez, \emph{Pequeñas centrales hidroeléctricas}; ESHA, \emph{Guía para el desarrollo de una pequeña central hidroeléctrica}; USBR, \emph{Design of Small Dams}; ASCE MOP 79; IEEE Std 80-2013.
+\end{itemize}
+\end{document}

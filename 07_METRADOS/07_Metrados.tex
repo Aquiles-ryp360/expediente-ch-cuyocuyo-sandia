@@ -1,0 +1,72 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Metrados}
+\renewcommand{\VolNum}{07}
+
+\begin{document}
+\Caratula{VOLUMEN 07}{METRADOS}
+\tableofcontents
+\newpage
+
+\section{GENERALIDADES}
+Los metrados cuantifican cada partida de obra a partir de las dimensiones obtenidas en los cálculos
+justificativos (Vol.~05) y de las planillas de estructuras (Vol.~06). Se organizan por componentes del
+aprovechamiento y siguen la secuencia constructiva.
+
+\subsection{Criterios de medición}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Excavaciones (m$^3$):} volumen geométrico con sobreancho de trabajo; en ladera se aplica un
+factor de 1.5 por talud y pendiente transversal.
+\item \textbf{Concreto (m$^3$):} volumen neto de los elementos (barraje, losas, muros, anclajes, silletas).
+\item \textbf{Encofrado (m$^2$):} superficie de contacto concreto--encofrado.
+\item \textbf{Acero de refuerzo (kg):} cuantías referenciales por tipo de elemento: 30~kg/m$^3$ (barraje
+masivo), 60--90~kg/m$^3$ (canal, muros, losas y casa de máquinas), 25~kg/m$^3$ (anclajes ciclópeos).
+\item \textbf{Tubería forzada (kg):} peso por tramos según espesores (Vol.~05), más 10\% por bridas,
+anillos rigidizadores y desperdicio.
+\item \textbf{Equipos (u, glb):} según las especificaciones de suministro (Vol.~03).
+\item \textbf{Línea (u, km):} según la planilla de estructuras (Vol.~06), con 2\% adicional de conductor
+por flecha y desperdicio.
+\end{itemize}
+
+\begin{LimitacionesBox}[Nivel de precisión]
+Los metrados se obtuvieron de dimensiones de predimensionamiento y de cuantías referenciales. Se
+ajustarán con los planos de ingeniería de detalle y el diseño estructural (RNE E.060, E.030, E.050).
+\end{LimitacionesBox}
+
+\subsection{Dimensiones base}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Bocatoma & Barraje de \Pbarr~m $\times$ \Bbarr~m; poza de \Lpoza~m; ventana de \bventc~m\\
+Desarenador & 2 naves de \BdesCam~m $\times$ \Ldes~m, $h=\hdes$~m\\
+Canal & \Lcanal~m, sección interior \bcanal$\times$\Hcanal~m, muros y losa de 0.20~m\\
+Cámara de carga & 15 $\times$ 6 $\times$ 4.5~m (volumen útil $\geq$\Volcc~m$^3$)\\
+Tubería forzada & $D=\DV$~m, $L=\Ltub$~m, \Wtub~t; \nAnc~anclajes y \nSil~silletas\\
+Casa de máquinas & 30 $\times$ 14~m, 2 grupos Pelton, puente grúa de 20~t\\
+Línea 60~kV & \Lltreal~km, \nEstr~estructuras\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{RESUMEN DE METRADOS}
+\begin{center}\small
+\begin{longtable}{@{}lp{9.2cm}cr@{}}
+\caption{Metrados por partida}\\
+\toprule
+\textbf{Ítem} & \textbf{Descripción} & \textbf{Und.} & \textbf{Metrado}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ítem} & \textbf{Descripción} & \textbf{Und.} & \textbf{Metrado}\\
+\midrule
+\endhead
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_metrados.tex}
+\end{longtable}
+\end{center}
+Los valores de cada metrado están en la hoja de cálculo Excel del Vol.~12 (hoja \emph{Metrados\_Presupuesto}),
+y las fórmulas que los generan, en el código del Vol.~13.
+\end{document}

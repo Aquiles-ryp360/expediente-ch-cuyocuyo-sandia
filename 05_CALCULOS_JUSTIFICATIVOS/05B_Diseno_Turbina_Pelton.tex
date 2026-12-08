@@ -1,0 +1,439 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores3.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Diseño de la turbina Pelton}
+\renewcommand{\VolNum}{05-B}
+
+\begin{document}
+\Caratula{VOLUMEN 05-B}{DISEÑO DE LA TURBINA PELTON Y SELECCIÓN DE TURBOMÁQUINAS}
+\tableofcontents
+\listoffigures
+\newpage
+
+% =====================================================================
+\section{OBJETIVO Y DATOS DE DISEÑO}
+Este volumen desarrolla el diseño hidráulico y mecánico preliminar de las turbinas de la
+\Proyecto: selección del tipo de turbomáquina, número de unidades e inyectores, velocidad de giro,
+triángulos de velocidad, dimensiones del rodete y de las cucharas, inyector y servomotor, eje y cojinetes,
+curvas características y regulación. Los planos T-01 a T-05 (Vol.~10) se dibujan con estos resultados.
+
+\begin{table}[H]
+\centering\small
+\caption{Datos de entrada (de los Vols.~05 y 13)}
+\begin{tabularx}{\textwidth}{@{}Llr@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Símbolo} & \textbf{Valor}\\
+\midrule
+Caudal de diseño de la central & $Q_d$ & \QdV~m$^3$/s\\
+Caudal por unidad / por inyector & $Q_u$, $Q_j$ & \TQu{} / \TQj~m$^3$/s\\
+Salto neto de diseño & $H_n$ & \THn~m\\
+Salto disponible antes de la tubería & $H_0$ & \THini~m\\
+Coeficiente de pérdidas de la tubería ($h_L=kQ^2$) & $k$ & \Tkloss~s$^2$/m$^5$\\
+Velocidad sincrónica / polos (60~Hz) & $n$, $p$ & \Tn~rpm / \Tpolos\\
+Velocidad angular & $\omega$ & \Tomega~rad/s\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Coeficientes de diseño adoptados}
+\begin{tabularx}{\textwidth}{@{}lcL@{}}
+\toprule
+\textbf{Coeficiente} & \textbf{Valor} & \textbf{Justificación}\\
+\midrule
+Coeficiente de velocidad de la tobera $k_c$ & \Tkc & Toberas mecanizadas y pulidas: 0.97--0.99\\
+Relación de velocidades $k_u=u/c_1$ & \Tku & Óptimo práctico 0.45--0.48 (por la geometría real de la cuchara)\\
+Coeficiente de fricción en la cuchara $\psi$ & \Tpsi & Cucharas pulidas: 0.90--0.95\\
+Ángulo de salida $\beta_2$ & \Tbeta° & 10--15°: evita que el agua golpee la cuchara siguiente\\
+Rendimiento mecánico $\eta_m$ & \Tetamec & Cojinetes de deslizamiento y ventilación\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{center}
+\begin{tikzpicture}[node distance=3.5mm and 3.5mm, font=\scriptsize,
+   p/.style={draw=AzulUNO,fill=AzulFondo,rounded corners=2pt,minimum width=25mm,minimum height=8mm,align=center},
+   a/.style={-{Latex},thick,AzulUNO}]
+  \node[p] (a1) {$Q_d$, $H_n$};
+  \node[p,right=of a1] (a2) {Tipo de turbina\\($n_s$, matriz)};
+  \node[p,right=of a2] (a3) {N.° de unidades\\e inyectores};
+  \node[p,right=of a3] (a4) {Velocidad $n$\\y polos};
+  \node[p,below=of a4] (a5) {Triángulos de\\velocidad};
+  \node[p,left=of a5] (a6) {Rodete y\\cucharas};
+  \node[p,left=of a6] (a7) {Inyector y\\servomotor};
+  \node[p,left=of a7] (a8) {Eje y\\cojinetes};
+  \node[p,below=of a8] (a9) {Curvas y\\colina};
+  \node[p,right=of a9] (a10) {Regulación y\\sobrevelocidad};
+  \node[p,right=of a10] (a11) {Materiales};
+  \node[p,right=of a11,fill=Verde!12,draw=Verde] (a12) {Planos\\T-01 a T-05};
+  \draw[a] (a1)--(a2); \draw[a] (a2)--(a3); \draw[a] (a3)--(a4); \draw[a] (a4)--(a5);
+  \draw[a] (a5)--(a6); \draw[a] (a6)--(a7); \draw[a] (a7)--(a8); \draw[a] (a8)--(a9);
+  \draw[a] (a9)--(a10); \draw[a] (a10)--(a11); \draw[a] (a11)--(a12);
+\end{tikzpicture}
+\end{center}
+
+% =====================================================================
+\section{SELECCIÓN DEL TIPO DE TURBINA}
+\subsection{Velocidades específicas}
+La velocidad específica agrupa caudal, salto y velocidad en un solo número que identifica la forma del
+rodete más adecuada. Se calcula por unidad y por inyector (en la Pelton cada chorro trabaja como una
+turbina independiente):
+\[
+n_s=\frac{n\sqrt{P}}{H_n^{5/4}},\qquad n_q=\frac{n\sqrt{Q}}{H_n^{3/4}},\qquad
+n_{QE}=\frac{(n/60)\sqrt{Q}}{(gH_n)^{3/4}},\qquad \Omega=\frac{\omega\sqrt{Q}}{(gH_n)^{3/4}}
+\]
+\begin{table}[H]
+\centering\small
+\caption{Velocidades específicas de la unidad}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+\textbf{Índice} & \textbf{Por unidad} & \textbf{Por inyector} & \textbf{Rango Pelton}\\
+\midrule
+$n_s$ (CV, rpm, m) & \Tnscv & \Tnscvj & 1 chorro: 5--30\\
+$n_s$ (kW, rpm, m) & \Tnskw & \Tnskwj & 1 chorro: 4--26\\
+$n_q$ (m$^3$/s, rpm, m) & \Tnq & \Tnqj & 1 chorro: 2--8\\
+$n_{QE}$ (adimensional) & \TnQE & \TnQEj & \TnQEmin--\TnQEmax{} (2 chorros)\\
+$\Omega$ (adimensional) & \TOm & -- & 0.05--0.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+Con $gH_n=\TE$~J/kg, todos los índices caen dentro del campo de las turbinas Pelton de uno o dos
+inyectores. El rango de $n_{QE}$ es el que recomienda la guía de la ESHA para pequeñas centrales.
+
+\subsection{Ábaco de selección}
+\begin{figure}[H]\centering
+\includegraphics[width=0.66\linewidth]{abaco_turbinas.pdf}
+\caption{Punto de operación de cada unidad en el ábaco de selección de turbinas.}
+\end{figure}
+
+\subsection{Matriz de selección}
+\begin{table}[H]
+\centering\small
+\caption{Matriz multicriterio (1 = desfavorable, 5 = favorable)}
+\begin{tabularx}{\textwidth}{@{}Lccccc@{}}
+\toprule
+\textbf{Criterio} & \textbf{Peso} & \textbf{Pelton} & \textbf{Turgo} & \textbf{Francis} & \textbf{Michell--Banki}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_t_matriz.tex}
+\end{tabularx}
+\end{table}
+
+\subsection{Verificación de la alternativa Francis (cavitación)}
+Una Francis solo entra en su campo de velocidad específica ($0.05\le n_{QE}\le0.33$) si gira muy rápido.
+Para esa velocidad se estima el coeficiente de Thoma y la altura de aspiración admisible:
+\[
+\sigma=1.2715\,n_{QE}^{1.41}+\frac{V^2}{2gH_n},\qquad
+H_s=\frac{p_{atm}-p_v}{\rho g}-1.3\,\sigma H_n
+\]
+con presión atmosférica a la cota de descarga (\Tzdesc~m s.n.m.) de \THatm~m de columna de agua.
+\begin{table}[H]
+\centering\small
+\caption{Francis: velocidad específica y altura de aspiración según la velocidad}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\textbf{$n$ (rpm)} & \textbf{$n_{QE}$} & \textbf{¿En rango Francis?} & \textbf{$\sigma$} & \textbf{$H_s$ (m)}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_t_francis.tex}
+\end{tabular}
+\end{table}
+\begin{idea}
+La Francis solo es viable a \TnFr~rpm y exige $H_s=\THsfr$~m, es decir, el rodete por debajo del nivel de
+descarga. Eso exige casa de máquinas excavada y tubo de aspiración, con mayor exposición a la
+abrasión por sedimentos (velocidades relativas altas a \THn~m de salto) y mal rendimiento a carga parcial.
+La Turgo trabaja bien hasta unos 250~m, pero su rendimiento máximo es menor. La Michell--Banki está fuera
+de rango por salto. \textbf{Se selecciona la turbina Pelton} (puntaje \Tptpelton).
+\end{idea}
+
+% =====================================================================
+\section{NÚMERO DE UNIDADES E INYECTORES}
+Se compararon tres configuraciones con la serie diaria de caudales (Vol.~05), con conmutación óptima de
+inyectores y de unidades, y descontando el mantenimiento programado: 15 días por unidad y por año en el
+estiaje (agosto). El costo relativo del equipamiento se estima con economía de escala $C\propto N^{0.3}$.
+\begin{table}[H]
+\centering\small
+\caption{Comparación del número de unidades}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Lccccc@{}}
+\toprule
+\textbf{Configuración} & \textbf{$E$ bruta (GWh)} & \textbf{Mant. (MWh)} & \textbf{$E$ neta (GWh)} & \textbf{$\Delta$ (\%)} & \textbf{Costo}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_t_unidades.tex}
+\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth]{t_unidades.pdf}
+\caption{Energía neta anual según el número de unidades.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{t_eficiencia_carga.pdf}
+\caption{Rendimiento de la turbina en función del caudal: un inyector, unidad de 2 inyectores y central de
+2 unidades.}
+\end{figure}
+\begin{CajaVerde}[Decisión]
+La energía bruta casi no depende del número de unidades: la Pelton con conmutación de inyectores mantiene
+un rendimiento alto en todo el estiaje. La diferencia está en la \textbf{disponibilidad}. Con una sola
+unidad, cada mantenimiento detiene toda la central (\TPmUno~MWh/año perdidos); con dos, la otra sigue
+generando (\TPmDos~MWh/año). La tercera unidad gana solo \TdEtres\% de energía con un costo 13\% mayor.
+\textbf{Se adoptan 2 unidades Pelton de eje horizontal con 2 inyectores cada una}, que además son más
+livianas para transportar por la carretera de montaña.
+\end{CajaVerde}
+
+% =====================================================================
+\section{VELOCIDAD DE GIRO}
+La turbina se acopla directamente al generador, por lo que debe girar a velocidad sincrónica,
+$n=120f/p$. Para cada velocidad se verificaron el $n_s$ por chorro y la relación $m=D/d_0$, que limita el
+tamaño relativo de las cucharas:
+\begin{table}[H]
+\centering\footnotesize
+\caption{Alternativas de velocidad e inyectores}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+\textbf{Polos} & \textbf{$n$} & \textbf{$z$} & \textbf{$n_s$} & \textbf{$n_{s,j}$} & \textbf{$d_j$ (mm)} & \textbf{$D_p$ (m)} & \textbf{$m$} & \textbf{Estado}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_turbina.tex}
+\end{tabular}
+\end{table}
+Se elige \textbf{$n=\Tn$~rpm (\Tpolos~polos)}: la mayor velocidad que cumple ambos criterios con 2 inyectores.
+Una velocidad mayor daría $m<10$ (cucharas demasiado grandes respecto al rodete).
+
+% =====================================================================
+\section{TRIÁNGULOS DE VELOCIDAD Y RENDIMIENTO}
+\subsection{Velocidades}
+El chorro sale de la tobera con $c_1=k_c\sqrt{2gH_n}$. La cuchara se mueve con $u=k_u c_1$, de modo que el
+agua entra con velocidad relativa $w_1=c_1-u$ y sale desviada \Tdesv° con $w_2=\psi w_1$:
+\begin{table}[H]
+\centering\small
+\caption{Triángulos de velocidad en el diámetro Pelton (m/s)}
+\begin{tabularx}{\textwidth}{@{}Llr@{}}
+\toprule
+\textbf{Magnitud} & \textbf{Expresión} & \textbf{Valor}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_t_triang.tex}
+\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{t_triangulos.pdf}
+\caption{Triángulos de velocidad a la entrada y a la salida de la cuchara.}
+\end{figure}
+
+\subsection{Ecuación de Euler y rendimiento hidráulico}
+\[
+H_E=\frac{u\,(c_{1u}-c_{2u})}{g}=\frac{u\,(c_1-u)(1+\psi\cos\beta_2)}{g}
+\]
+\[
+\eta_h=\frac{H_E}{H_n}=2k_c^2\,k_u(1-k_u)(1+\psi\cos\beta_2)
+\]
+\[
+\eta_h=2(\Tkc)^2(\Tku)(1-\Tku)(1+\Tpsi\cos\Tbeta^\circ)=\boxed{\Tetah}\qquad
+\eta_t=\eta_h\,\eta_m=\boxed{\Tetat}
+\]
+La energía cinética que el agua conserva a la salida, $c_2^2/2g=\Tperdsal$~m (\Tperdsalpct\% del salto),
+es la principal pérdida que controla el ángulo $\beta_2$.
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{t_eta_ku.pdf}
+\caption{Rendimiento hidráulico en función de la relación de velocidades $k_u$.}
+\end{figure}
+
+% =====================================================================
+\section{DIMENSIONAMIENTO DEL RODETE}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Diámetro del chorro:} $d_0=\sqrt{\dfrac{4Q_j}{\pi c_1}}=\sqrt{\dfrac{4(\TQj)}{\pi(\Tcuno)}}=\boxed{\Tdcero~\text{mm}}$
+\item \textbf{Diámetro Pelton} (círculo tangente al eje del chorro):
+      $D=\dfrac{60u}{\pi n}=\dfrac{60(\Tu)}{\pi(\Tn)}=\boxed{\TD~\text{m}}$
+\item \textbf{Relación de diámetros:} $m=D/d_0=\Tm$ ($\geq10$: cucharas proporcionadas).
+\item \textbf{Número de cucharas} (Tygun): $z_c=\dfrac{m}{2}+15=\dfrac{\Tm}{2}+15\Rightarrow\boxed{\Tzb}$;
+      paso angular \Tpaso°, paso en el círculo Pelton \Tparc~mm.
+\item \textbf{Diámetro exterior:} $D_{ext}=D+1.2L=\TDext$~m. \textbf{Diámetro del disco:} $D_d=D-0.8L=\TDdisc$~m,
+      con espesor de \Tedisc~mm.
+\item \textbf{Masa estimada del rodete:} disco aligerado \Tmdisc~kg + \Tzb$\times$\Tmcuch~kg de cucharas
+      $\approx$ \textbf{\Tmrod~kg}; momento de inercia $J_r\approx$ \TJrod~kg·m$^2$.
+\end{enumerate}
+
+% =====================================================================
+\section{DISEÑO DE LA CUCHARA}
+Las dimensiones se expresan en función del diámetro del chorro, con las proporciones empíricas usuales en el
+diseño de turbinas Pelton:
+\begin{table}[H]
+\centering\small
+\caption{Dimensiones de la cuchara}
+\begin{tabularx}{\textwidth}{@{}Lccc@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Rango ($\times d_0$)} & \textbf{Adoptado ($\times d_0$)} & \textbf{Valor (mm)}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_t_cuchara.tex}
+\end{tabularx}
+\end{table}
+\begin{itemize}[leftmargin=*]
+\item La \textbf{arista central} divide el chorro en dos mitades simétricas: el empuje axial se anula.
+\item La \textbf{escotadura} permite que la cuchara entre al chorro sin chocar con su borde exterior.
+\item El ángulo de salida de \Tbeta° evita que el agua desviada golpee el dorso de la cuchara siguiente.
+\end{itemize}
+\textbf{Esfuerzo en la raíz de la cuchara} (caso extremo: rodete detenido, chorro completo sobre una cuchara):
+\[
+F_0=\rho Q_j c_1(1+\psi\cos\beta_2)=\TFcero~\text{kN},\qquad
+M=F_0\,(0.4L)=\TMroot~\text{kN·m}
+\]
+\[
+W=\frac{b\,h^2}{6}=\TWroot~\text{cm}^3\ (b=\Tbr,\ h=\Thr~\text{mm})
+\]
+\[
+\sigma=\frac{M}{W}=\boxed{\Tsigroot~\text{MPa}}
+\]
+Se adopta acero inoxidable martensítico ASTM A743 CA6NM ($\sigma_y\approx550$~MPa). Con un factor de 5
+por fatiga e impacto ($\sigma_{adm}\approx110$~MPa), la raíz cumple con holgura. El diseño definitivo
+exige análisis por elementos finitos y verificación a fatiga.
+
+% =====================================================================
+\section{INYECTOR, DISTRIBUIDOR Y SERVOMOTOR}
+\subsection{Tobera y aguja}
+\begin{itemize}[leftmargin=*]
+\item Diámetro de la boca de la tobera: $d_t=\Trdt\,d_0=\boxed{\Tdt~\text{mm}}$.
+\item Ángulo de la punta de la aguja: $\alpha=\Talfa^\circ$; diámetro máximo de la aguja \Tdaguja~mm.
+\item Área anular de paso para una carrera $s$:
+\[
+A(s)=\pi s\sin\frac{\alpha}{2}\left(d_t-s\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}\right)
+\]
+\item Área requerida a plena apertura: $A_{req}=A_0/C_c=\TAcero/\Tcc=\TAreq$~cm$^2$ ($C_c=\Tcc$).
+\item Carrera máxima: $A(s_{máx})=A_{req}\Rightarrow s_{máx}=\boxed{\Tsmax~\text{mm}}$ ($=\Tsmaxdt\,d_t$).
+\end{itemize}
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{t_inyector_curva.pdf}
+\caption{Ley de apertura del inyector: caudal en función de la carrera de la aguja.}
+\end{figure}
+
+\subsection{Distribuidor (bifurcación) y válvula}
+Velocidad máxima de 5.5~m/s en el distribuidor de cada unidad: DN~\TDdist~mm ($V=\TVdist$~m/s). Cada rama
+de inyector es DN~\TDinyc~mm (5~m/s). Cada unidad lleva una válvula esférica DN~\TDdist{} PN~40 aguas arriba
+del distribuidor.
+
+\subsection{Servomotor de la aguja y deflector}
+Presión máxima en el inyector (estática + golpe de ariete): $p=\Tpmax$~MPa.
+\[
+F_{agua}=p\,\frac{\pi d_t^2}{4}=\TFagua~\text{kN};\qquad
+F_{serv}=1.3F_{agua}=\TFserv~\text{kN}
+\]
+\[
+A_{pistón}=\frac{F_{serv}}{p_{aceite}}=\TApist~\text{cm}^2\ (\Tpaceite~\text{bar})
+\]
+\[
+D_{pistón}=\TDpist~\text{mm}\ \Rightarrow\ \boxed{\varnothing\,\TDpistc~\text{mm}};\qquad
+v_{aguja}=\frac{s_{máx}}{T_{cierre}}=\Tvaguja~\text{mm/s}\ (T_{cierre}=\Ttcierre~\text{s})
+\]
+El \textbf{deflector} desvía el chorro en \Ttdefl~s ante un rechazo de carga. Mientras tanto la aguja cierra
+lentamente, lo que limita la sobrepresión en la tubería (\dHmich~m, Vol.~05).
+
+% =====================================================================
+\section{FUERZAS, EJE Y COJINETES}
+\subsection{Fuerza del chorro y par}
+\[
+F_j=\rho Q_j(c_1-u)(1+\psi\cos\beta_2)=\TFj~\text{kN por chorro};\qquad
+T=z\,F_j\frac{D}{2}=\TTtot~\text{kN·m}
+\]
+Verificación: $P=T\omega=\TPeuler$~kW, frente a \TPt~kW calculados con $\eta_t$ (la diferencia son las
+pérdidas mecánicas). Par nominal en el eje: $T_n=P_t/\omega=\TTnom$~kN·m.
+
+\subsection{Diámetro del eje (código ASME)}
+Acero AISI 4140 templado y revenido ($S_y=\Tsy$, $S_u=\Tsu$~MPa); con chavetero,
+$\tau_{adm}=0.75\min(0.30S_y;\,0.18S_u)=\Ttauadm$~MPa. Rodete en voladizo a $a=\Tav$~m del cojinete, con
+carga radial de diseño $F_r=\sqrt2\,(1.25F_j)+W_r=\TFrad$~kN (chorros a 90° y factor dinámico 1.25):
+\[
+M=F_r\,a=\TMe~\text{kN·m}
+\]
+\[
+d\geq\left[\frac{16}{\pi\tau_{adm}}\sqrt{(K_mM)^2+(K_tT_n)^2}\right]^{1/3}=\Tdeje~\text{mm}
+\]
+con $K_m=1.5$ (flexión) y $K_t=1.0$ (torsión).
+\begin{Caja}[Eje adoptado]
+$d=\Tdejec$~mm en el asiento del rodete y \Tdcoj~mm en los cojinetes (margen para rigidez, chavetero y
+cambios de sección).
+\end{Caja}
+
+\textbf{Velocidad crítica.} Deflexión estática por el peso del rodete ($L_b=\TLb$~m entre cojinetes):
+$\delta=\Tdelta~\mu$m $\Rightarrow n_c=\frac{30}{\pi}\sqrt{g/\delta}=\Tncrit$~rpm, que es \Tncritrel{} veces la
+velocidad de embalamiento (\Tnemb~rpm) \checkmark.
+
+\textbf{Cojinetes de deslizamiento.} Reacciones $R_B=\TRB$~kN (lado rodete) y $R_A=\TRA$~kN. Con $l=\Tlcoj$~mm
+y $d=\Tdcoj$~mm, la presión específica es $p=R/(l\,d)=\Tpcoj$~MPa, menor que 2.5~MPa (antifricción con
+lubricación forzada) \checkmark.
+
+% =====================================================================
+\section{CURVAS CARACTERÍSTICAS}
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{t_curvas_n.pdf}
+\caption{Potencia y par en función de la velocidad a salto constante (curvas teóricas de Euler).}
+\end{figure}
+El punto nominal (\Tn~rpm) queda cerca del máximo de potencia. El par es máximo con el rodete detenido y
+se anula cerca del embalamiento. Este arranque fácil es característico de la Pelton.
+
+\textbf{Diagrama de colina.} En variables unitarias, $n_{11}=nD/\sqrt{H}=\Tnonce$~rpm y
+$Q_{11}=Q/(D^2\sqrt{H})=\TQonce$~L/s. Como el salto de la central es prácticamente constante, la operación
+recorre una línea vertical de $n_{11}$ constante.
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{t_colina.pdf}
+\caption{Diagrama de colina semiempírico de la unidad y rango de operación.}
+\end{figure}
+\begin{nota}
+La colina y las curvas de rendimiento son modelos semiempíricos para el diseño académico. Las curvas
+contractuales salen de los ensayos de modelo del fabricante (IEC 60193) y se verifican en campo (IEC 60041).
+\end{nota}
+
+% =====================================================================
+\section{REGULACIÓN Y SOBREVELOCIDAD}
+Tiempo de arranque del agua: $T_w=\TTw$~s. La inercia total del grupo, con el requisito $T_a\geq4T_w$ del
+Vol.~05 más el rodete, es $J\approx\TJtot$~t·m$^2$ ($GD^2\approx\TGDtot$~t·m$^2$). Su energía cinética
+nominal es \TEk~MJ. En un rechazo total de carga, el exceso de potencia acelera el grupo hasta que el
+deflector corta el chorro:
+\[
+J\,\omega\frac{d\omega}{dt}=P(t),\qquad P(t)=P_t\left(1-\frac{t}{t_d}\right)
+\]
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{t_sobrevelocidad.pdf}
+\caption{Sobrevelocidad tras un rechazo total de carga.}
+\end{figure}
+\begin{Caja}[Resultado]
+Con deflector ($t_d=\Ttdefl$~s), la sobrevelocidad máxima es \textbf{+\Tdndefl\%}, aceptable para el
+generador. Sin deflector, cerrando solo las agujas en \Ttcierre~s, el grupo llegaría al embalamiento. Por
+eso el deflector es obligatorio.
+\end{Caja}
+
+% =====================================================================
+\section{MATERIALES Y PROTECCIÓN ANTIEROSIÓN}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\textbf{Componente} & \textbf{Material / tratamiento}\\
+\midrule
+Rodete (monobloque) & ASTM A743 CA6NM (13Cr-4Ni), fundido o forjado y mecanizado CNC; ensayos PT/UT al 100\%\\
+Agujas y boquillas & Acero inoxidable con recubrimiento HVOF de carburo de tungsteno (WC-CoCr)\\
+Deflectores & Acero inoxidable con placas de desgaste reemplazables\\
+Eje & AISI 4140 templado y revenido; camisas de acero inoxidable en sellos\\
+Carcasa & Acero estructural soldado, con blindaje en la zona de impacto del agua\\
+Cojinetes & Babbitt sobre casquillo de acero, lubricación forzada y refrigeración por agua\\
+\bottomrule
+\end{tabularx}
+\end{table}
+El río transporta sedimentos en avenidas. Por eso, además del desarenador (partícula \dpart~mm), se
+recomiendan los recubrimientos duros, un rodete de repuesto y medir el desgaste de las agujas en cada
+mantenimiento anual.
+
+% =====================================================================
+\section{RESUMEN DEL DISEÑO}
+\begin{table}[H]
+\centering\small
+\caption{Características principales de cada turbina}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_t_resumen.tex}
+\end{tabularx}
+\end{table}
+\textbf{Planos asociados (Vol.~10):} T-01 Rodete Pelton, T-02 Cuchara, T-03 Inyector, T-04 Grupo
+turbina--generador y T-05 Casa de máquinas.
+
+Con la curva de rendimiento por inyectores, la energía media anual es \TEdos~GWh netos de mantenimiento,
+frente a \TEvol~GWh del cálculo preliminar del Vol.~05. Ambos valores son consistentes.
+\end{document}

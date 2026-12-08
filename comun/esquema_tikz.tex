@@ -1,0 +1,53 @@
+% Esquema general del aprovechamiento (no a escala)
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  lbl/.style={draw=black!70,fill=white,rounded corners=1pt,inner sep=2pt,font=\scriptsize\bfseries},
+  obra/.style={draw=black,fill=gray!35,line width=0.6pt}]
+  % cielo / fondo
+  \fill[AzulFondo] (0,0) rectangle (15,7.6);
+  % ladera
+  \fill[brown!30] (0,0) -- (0,6.2) .. controls (3,6.5) and (6,6.4) .. (8.6,6.15)
+        .. controls (10,4.8) and (11.4,2.4) .. (12.6,1.45) -- (15,1.0) -- (15,0) -- cycle;
+  \draw[brown!60!black,line width=0.6pt] (0,6.2) .. controls (3,6.5) and (6,6.4) .. (8.6,6.15)
+        .. controls (10,4.8) and (11.4,2.4) .. (12.6,1.45) -- (15,1.0);
+  % montañas de fondo
+  \fill[gray!25] (0,6.2) -- (1.8,7.4) -- (3.2,6.6) -- (4.6,7.5) -- (6.4,6.4) -- cycle;
+  % río (cauce en el fondo del valle)
+  \draw[AzulDOS,line width=3pt,decorate,decoration={snake,amplitude=0.6pt,segment length=9pt}]
+      (0,5.15) .. controls (4,4.6) and (8,3.0) .. (11,1.6) -- (15,0.55);
+  \node[AzulUNO,font=\scriptsize\itshape,rotate=-14] at (5.2,4.05) {Río Sandia};
+  % captación
+  \draw[obra] (0.55,5.05) rectangle (1.05,5.65);
+  \node[lbl,above=2pt] at (0.8,5.65) {Bocatoma};
+  % desarenador
+  \draw[obra] (1.5,5.8) rectangle (2.6,6.15);
+  \node[lbl,above=2pt] at (2.05,6.15) {Desarenador};
+  \draw[AzulDOS,line width=1.2pt] (1.05,5.4) -- (1.5,5.95);
+  % canal
+  \draw[AzulUNO,line width=1.8pt] (2.6,6.0) .. controls (4.5,6.25) and (6.5,6.2) .. (8.2,6.05);
+  \node[lbl] at (5.3,6.85) {Canal de conducción (\Lcanal~m)};
+  \draw[-{Latex},thin] (5.3,6.68) -- (5.3,6.25);
+  % cámara de carga
+  \draw[obra] (8.2,5.85) rectangle (8.95,6.35);
+  \node[lbl,above=2pt] at (8.6,6.35) {Cámara de carga};
+  % tubería forzada
+  \draw[Rojo,line width=2.6pt] (8.75,5.85) .. controls (10.2,4.4) and (11.2,2.6) .. (12.25,1.75);
+  \node[lbl,anchor=east] at (9.9,3.0) {Tubería forzada ($D$=\DV~m, $L$=\Ltub~m)};
+  \draw[-{Latex},thin] (9.9,3.0) -- (10.75,3.3);
+  % anclajes
+  \foreach \p in {(9.6,4.85),(10.55,3.6),(11.45,2.45)} \fill[gray!70] \p rectangle ++(0.22,0.22);
+  % casa de máquinas
+  \draw[obra,fill=gray!50] (12.1,1.45) rectangle (13.3,2.3);
+  \draw[obra,fill=gray!70] (12.0,2.3) -- (12.7,2.75) -- (13.4,2.3) -- cycle;
+  \node[lbl,anchor=north] at (12.4,0.95) {Casa de máquinas (2 $\times$ Pelton)};
+  % descarga
+  \draw[Verde,line width=1.6pt,-{Latex}] (13.3,1.6) -- (13.9,0.9);
+  \node[lbl] at (14.2,2.05) {Descarga};
+  % salto
+  \draw[{Latex}-{Latex},thick] (0.3,0.4)++(0,5.2) -- (0.3,1.6);
+  \draw[dashed,thin] (0.3,1.6) -- (12.1,1.6);
+  \node[lbl,rotate=90] at (0.3,3.4) {$H_b$ = \HbV~m};
+  % línea eléctrica
+  \draw[thick] (13.0,2.75) -- (13.6,3.6) -- (14.6,3.9);
+  \foreach \x/\y in {13.6/3.6,14.6/3.9} \draw[thick] (\x,\y) -- (\x,\y-0.9);
+  \node[lbl] at (14.1,4.4) {LT \Vlin~kV};
+\end{tikzpicture}

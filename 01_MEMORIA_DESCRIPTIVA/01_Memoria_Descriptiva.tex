@@ -1,0 +1,306 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Memoria descriptiva}
+\renewcommand{\VolNum}{01}
+
+\begin{document}
+\Caratula{VOLUMEN 01}{MEMORIA DESCRIPTIVA}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{GENERALIDADES}
+\subsection{Nombre del proyecto}
+\textbf{``Expediente técnico de la Pequeña Central Hidroeléctrica Cuyocuyo--Sandia de \PeMW~MW, río
+Sandia, provincia de Sandia, región Puno''.}
+
+\subsection{Antecedentes}
+La región Puno tiene dos realidades hidroenergéticas. En el altiplano, los ríos tienen poca pendiente y
+el salto aprovechable es escaso. En la vertiente oriental (provincias de Sandia y Carabaya), en cambio,
+los ríos bajan desde más de \SI{4000}{m~s.n.m.} hasta la selva en distancias cortas. Allí operan las
+centrales San Gabán, que demuestran el potencial hidroenergético de esta vertiente.
+
+El río Sandia, afluente del Inambari, recorre un valle encañonado entre Cuyocuyo y Sandia, con una
+carretera paralela al cauce. Esta combinación de gran desnivel, caudal permanente y accesibilidad
+justifica estudiar una central de pasada de pequeña escala. Según el Anuario Estadístico de Electricidad 2023
+del MINEM (cap.~2), la región Puno tiene \SI{203.87}{MW} de potencia instalada, producción de
+\SI{1040.81}{GWh} y consumo de \SI{657.87}{GWh}, con \num{343822} clientes finales. La nueva central
+añadiría generación renovable al Sistema Eléctrico Interconectado Nacional (SEIN) desde el sur del país.
+
+\subsection{Objetivos}
+\textbf{Objetivo general.} Desarrollar el expediente técnico (volúmenes 00 a 05) de una pequeña central
+hidroeléctrica de pasada sobre el río Sandia, conectada al SEIN.
+
+\textbf{Objetivos específicos.}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Describir el emplazamiento, las obras civiles, el equipamiento y el sistema eléctrico.
+  \item Determinar el caudal de diseño, el salto neto, la potencia y la energía.
+  \item Analizar el mercado eléctrico al que se destinará la energía.
+  \item Especificar el suministro y el montaje electromecánico.
+  \item Sustentar con cálculos justificativos el dimensionamiento de las obras y los equipos.
+\end{enumerate}
+
+\subsection{Alcance y organización del expediente}
+\begin{table}[H]
+\centering\small
+\caption{Volúmenes del expediente técnico}
+\begin{tabularx}{\textwidth}{@{}cLl@{}}
+\toprule
+\textbf{Vol.} & \textbf{Contenido} & \textbf{Estado en esta entrega}\\
+\midrule
+00 & Resumen ejecutivo e índice & \textcolor{Verde}{Desarrollado}\\
+01 & Memoria descriptiva & \textcolor{Verde}{Desarrollado}\\
+02 & Estudio de mercado eléctrico & \textcolor{Verde}{Desarrollado}\\
+03 & Especificaciones técnicas de suministro & \textcolor{Verde}{Desarrollado}\\
+04 & Especificaciones técnicas de montaje & \textcolor{Verde}{Desarrollado}\\
+05 & Cálculos justificativos & \textcolor{Verde}{Desarrollado}\\
+06--09 & Planilla de estructuras, metrados, presupuesto, cronograma & \textcolor{Verde}{Desarrollado}\\
+10 & Planos & Solo lista de planos\\
+11--12 & Estudios básicos y TdR; anexos & \textcolor{Verde}{Desarrollado}\\
+13 & GIS y código de cálculo & \textcolor{Verde}{Desarrollado}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\AvisoSerie
+
+% =====================================================================
+\section{UBICACIÓN Y ACCESOS}
+\subsection{Ubicación política}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Región & Puno\\
+Provincia & Sandia\\
+Distritos & Cuyocuyo (captación, desarenador y canal) y Sandia (cámara de carga, tubería y casa de máquinas); límite por verificar\\
+Cuenca & Río Sandia -- cuenca del Inambari (vertiente del Atlántico)\\
+Región natural & Valle interandino oriental / ceja de selva\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Ubicación geográfica}
+\begin{table}[H]
+\centering\small
+\caption{Coordenadas de las obras principales (WGS84; UTM zona 19 Sur)}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Obra} & \textbf{Latitud} & \textbf{Longitud} & \textbf{Este (m)} & \textbf{Norte (m)} & \textbf{Cota (m s.n.m.)}\\
+\midrule
+Bocatoma & \latcap & \loncap & \EcapV & \NcapV & \ZcapV\\
+Casa de máquinas & \latcm & \loncm & \EcmV & \NcmV & \ZcmV\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accesos}
+El acceso es por carretera desde Juliaca, pasando por Putina y Cuyocuyo, y luego descendiendo por el valle
+del río Sandia. Como la vía discurre paralela al río, permite transportar la tubería forzada, los grupos
+turbina--generador y el transformador. En la temporada de lluvias (diciembre--marzo) hay deslizamientos y
+huaicos frecuentes, por lo que el transporte de equipos pesados se programará en época seca. El estado de
+la vía y las distancias deben verificarse con Provías.
+
+% =====================================================================
+\section{CARACTERÍSTICAS DEL ÁREA DEL PROYECTO}
+\subsection{Clima e hidrografía}
+La zona tiene clima templado a templado-cálido según la altitud. Las lluvias se concentran entre diciembre
+y marzo y el estiaje va de junio a setiembre. Para este expediente se adoptó una precipitación media areal
+de 950~mm/año (por validar con las estaciones SENAMHI de Cuyocuyo y Sandia). El río Sandia drena unos
+410~km$^2$ hasta la captación y tiene escurrimiento permanente, con un caudal medio estimado de
+\QmedV~\mtres.
+
+\subsection{Geología y geomorfología}
+El valle es encañonado, con laderas de fuerte pendiente y depósitos coluviales. Los principales riesgos
+son la caída de rocas y los deslizamientos en época de lluvias. Estas condiciones guían el trazo del canal
+(tramos cubiertos), la cimentación de los anclajes y la ubicación de la casa de máquinas, que irá sobre una
+terraza y fuera de la llanura de inundación. Se requiere mapeo geológico-geotécnico (GEOCATMIN/INGEMMET
+y campo).
+
+\subsection{Población y actividades económicas}
+Según el Censo 2017 (INEI), la provincia de Sandia tiene \num{56720} habitantes. El distrito de Sandia
+tiene \num{11420} y el de Cuyocuyo \num{5568}. Las actividades principales son la agricultura en andenes
+(papa, maíz, frutales) y, en los valles bajos de la provincia, el cultivo de café y la minería aurífera.
+La central generaría empleo local durante la construcción y daría más confiabilidad al suministro
+eléctrico de la provincia.
+
+% =====================================================================
+\section{SELECCIÓN DEL EMPLAZAMIENTO}
+Se evaluaron cuatro alternativas con una matriz multicriterio. El salto disponible se trató como criterio
+eliminatorio.
+\begin{table}[H]
+\centering\small
+\caption{Matriz multicriterio (1 = desfavorable, 5 = favorable). A: río Sandia; B: río Patambuco; C: río Ramis (altiplano); D: canal de riego}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Criterio} & \textbf{Peso} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D}\\
+\midrule
+Salto disponible & 0.25 & 5 & 5 & 1 & 2\\
+Caudal permanente & 0.20 & 4 & 3 & 5 & 2\\
+Accesibilidad & 0.15 & 4 & 2 & 5 & 5\\
+Cercanía a red & 0.15 & 3 & 2 & 4 & 4\\
+Restricciones ambientales/sociales & 0.15 & 3 & 3 & 2 & 4\\
+Riesgo geológico & 0.10 & 2 & 2 & 4 & 4\\
+\midrule
+\rowcolor{AzulFondo}\textbf{Puntaje} & 1.00 & \textbf{3.75} & 3.10 & 3.30 & 3.25\\
+\bottomrule
+\end{tabular}
+\end{table}
+Se elige la \textbf{alternativa A (río Sandia, tramo Cuyocuyo--Sandia)}. La alternativa C (altiplano)
+tiene caudal, pero no tiene salto sin una presa. La D solo alcanza para autoconsumo.
+
+% =====================================================================
+\section{DESCRIPCIÓN DEL PROYECTO}
+\subsection{Esquema general}
+Se trata de una central de pasada (sin embalse de regulación). El agua se capta en la margen del río, se
+conduce por un canal que sigue la curva de nivel y baja por una tubería forzada hasta la casa de máquinas,
+desde donde vuelve al río.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{../comun/esquema_tikz.tex}}
+\caption{Esquema general del aprovechamiento (no a escala).}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{perfil_longitudinal.pdf}
+\caption{Perfil longitudinal esquemático.}
+\end{figure}
+
+\subsection{Obras civiles}
+\begin{description}[leftmargin=0pt,style=nextline]
+\item[Bocatoma] Barraje fijo de concreto tipo Creager de \Pbarr~m de altura y \Bbarr~m de longitud,
+diseñado para la avenida de 100~años ($Q_{100}=\QcienV$~\mtres). Ventana de captación de \bventc~m con
+rejilla gruesa, canal de limpia de \blimp~m con compuerta radial, poza disipadora de \Lpoza~m y muros de
+encauzamiento. Escala de peces y vertedero para el caudal ecológico.
+\item[Desarenador] De dos naves de \BdesCam~m de ancho y \Ldes~m de longitud útil, con profundidad de
+\hdes~m. Retiene partículas mayores a \dpart~mm y tiene compuertas de purga de fondo.
+\item[Canal de conducción] Rectangular de concreto armado, \Lcanal~m de longitud, sección
+\bcanal$\times$\Hcanal~m, pendiente \Scanal{} y caudal \QcanalV~\mtres. Tramos cubiertos donde hay
+riesgo de caída de rocas, con alcantarillas para cruzar quebradas.
+\item[Cámara de carga] Con volumen útil mínimo de \Volcc~m$^3$, sumergencia de \hsum~m sobre la clave de
+la tubería, rejilla fina con limpiarrejas automático, aliviadero de \Lalvc~m para rechazo total y canal
+de demasías.
+\item[Tubería forzada] De acero ASTM A36, $D=\DV$~m, $L=\Ltub$~m, espesores de 6 a \eUlt~mm en
+4~tramos y peso aproximado de \Wtub~t. Apoyada en \nSil~silletas, con bloques de anclaje en los cambios
+de dirección y juntas de dilatación.
+\item[Casa de máquinas] Edificio de concreto y estructura metálica para dos grupos Pelton de eje
+horizontal, con puente grúa de 20~t, sala de control, tableros, taller y servicios auxiliares. Eje de
+inyectores a \ZcmV~m s.n.m., \revancha~m por encima del nivel del río para $Q_{100}$.
+\item[Canal de descarga] Devuelve el caudal turbinado al río Sandia.
+\item[Obras complementarias] Caminos de servicio, campamento, patio de llaves de 60~kV, cerco perimétrico
+y drenajes.
+\end{description}
+
+\subsection{Equipamiento electromecánico}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Turbinas:} 2 Pelton de eje horizontal de \zsel~inyectores, \PtUnid~kW cada una,
+\nsel~rpm, rodete de \Dpsel~m, deflectores de chorro y agujas con servomotor.
+\item \textbf{Válvulas de guardia:} 2 válvulas esféricas o mariposa con bypass, aguas arriba de cada turbina.
+\item \textbf{Reguladores de velocidad:} electrónicos digitales (PID) con unidad oleohidráulica.
+\item \textbf{Generadores:} 2 síncronos trifásicos de \SgenNom~kVA, \Vgen~kV, 60~Hz, fp \fpV, \polos~polos,
+excitación estática o brushless con AVR, e inercia mínima $GD^2=\GDdos$~t·m$^2$.
+\item \textbf{Puente grúa:} 20~t, para montaje y mantenimiento.
+\end{itemize}
+
+\subsection{Sistema eléctrico}
+\begin{itemize}[leftmargin=*]
+\item Barra de \Vgen~kV en celdas metal-clad con interruptores de vacío (25~kA).
+\item Transformador elevador de \STrafo~MVA, \Vgen/\Vlin~kV, YNd11, ONAN.
+\item Patio de llaves de 60~kV con interruptor, seccionadores, transformadores de medida y pararrayos.
+\item Línea de transmisión de 60~kV, simple terna, conductor AAAC 120~mm$^2$, longitud referencial de
+\Lltreal~km (\nEstr~estructuras) hasta la subestación de conexión (por definir con Electro Puno/COES).
+\item Servicios auxiliares: transformador de \Sssstd~kVA, \Vgen/0.38--0.22~kV, grupo electrógeno de
+emergencia y banco de baterías de 110~Vcc y \Ahstd~Ah.
+\item Control: SCADA local con telecontrol y telemedición hacia el COES.
+\item Protecciones principales (código ANSI): generador 87G, 51V, 40, 32, 46, 59/27, 81O/U, 64G;
+transformador 87T, 63, 49, 50/51, 51N; línea 21, 67N, 50/51.
+\item Malla de puesta a tierra de \Lx$\times$\Ly~m, $R_g=\Rg$~$\Omega$.
+\end{itemize}
+\begin{figure}[H]\centering
+\resizebox{0.8\linewidth}{!}{\input{../comun/unifilar_tikz.tex}}
+\caption{Diagrama unifilar conceptual.}
+\end{figure}
+
+% =====================================================================
+\section{CARACTERÍSTICAS TÉCNICAS PRINCIPALES}
+\begin{table}[H]
+\centering\small
+\caption{Ficha técnica de la central}
+\begin{tabularx}{\textwidth}{@{}Lr@{}}
+\toprule
+\rowcolor{AzulFondo}\multicolumn{2}{@{}l}{\textbf{Hidrología}}\\
+Caudal medio del río en captación & \QmedV~\mtres\\
+Caudal ecológico & \QecoMin--\QecoMax~\mtres\\
+Caudal de diseño (excedencia \Qdexc\%) & \QdV~\mtres\\
+Avenida de diseño ($T$=100 años) & \QcienV~\mtres\\
+\rowcolor{AzulFondo}\multicolumn{2}{@{}l}{\textbf{Salto y potencia}}\\
+Salto bruto / neto & \HbV{} / \HnV~m\\
+Potencia instalada & \PeV~kW\\
+Energía media anual & \EanualGWh~GWh\\
+Factor de planta & \FPV\%\\
+Potencia garantizada (90\% del tiempo) & \Pfirme~kW\\
+\rowcolor{AzulFondo}\multicolumn{2}{@{}l}{\textbf{Obras}}\\
+Barraje (altura × longitud) & \Pbarr$\times$\Bbarr~m\\
+Canal & \Lcanal~m, \bcanal$\times$\Hcanal~m\\
+Tubería forzada & $D$=\DV~m, $L$=\Ltub~m\\
+\rowcolor{AzulFondo}\multicolumn{2}{@{}l}{\textbf{Equipos}}\\
+Turbinas & 2 Pelton, \nsel~rpm\\
+Generadores & 2$\times$\SgenNom~kVA, \Vgen~kV\\
+Transformador & \STrafo~MVA, \Vgen/\Vlin~kV\\
+Línea de transmisión & 60~kV, \LltV~km, AAAC 120~mm$^2$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{PRODUCCIÓN DE ENERGÍA}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{energia_mensual.pdf}
+\caption{Energía media mensual generada.}
+\end{figure}
+La producción se concentra entre diciembre y abril. En estiaje (junio--setiembre) la central opera a
+carga parcial y, cuando el caudal no alcanza para dos grupos, con una sola unidad. Las turbinas Pelton
+mantienen buen rendimiento en esa condición.
+
+% =====================================================================
+\section{ASPECTOS AMBIENTALES, SOCIALES Y NORMATIVOS}
+\begin{table}[H]
+\centering\small
+\caption{Permisos y autorizaciones principales}
+\begin{tabularx}{\textwidth}{@{}lLl@{}}
+\toprule
+\textbf{Entidad} & \textbf{Trámite} & \textbf{Norma}\\
+\midrule
+MINEM & Concesión definitiva de generación ($>$500~kW, recursos hídricos) & D.L. 25844; D.S. 009-93-EM\\
+MINEM (DGAAE) & Instrumento de gestión ambiental & D.S. 014-2019-EM; D.S. 011-2026-EM\\
+ANA / AAA / ALA & Disponibilidad hídrica, autorización de obras, licencia de uso no consuntivo, caudal ecológico & Ley 29338\\
+SERNANP & Compatibilidad (PN Bahuaja--Sonene y su ZA) & Ley 26834\\
+Ministerio de Cultura & CIRAS y plan de monitoreo arqueológico & R.V.M. 356-2024-VMPCIC/MC\\
+COES & Estudios de pre-operatividad y operatividad & PR-20 COES\\
+OSINERGMIN & Supervisión & --\\
+Comunidades / municipios & Servidumbres, acuerdos y licencias & LCE, Título IX\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Impactos principales y medidas: reducción de caudal en el tramo derivado (se mitiga con el caudal ecológico
+y la escala de peces), movimiento de tierras en laderas (estabilización y revegetación), tránsito de obra
+(plan de seguridad vial) y relación con las comunidades (plan de relaciones comunitarias y empleo local).
+
+% =====================================================================
+\section{PLAZO REFERENCIAL DE EJECUCIÓN}
+Se estima un plazo de \textbf{24 meses}: estudios definitivos y permisos (meses 1--6), obras civiles
+(meses 4--20), fabricación y suministro electromecánico (meses 6--18), montaje (meses 16--22), y pruebas y
+puesta en servicio (meses 22--24). El cronograma detallado corresponde al Vol.~09.
+
+% =====================================================================
+\section{CONCLUSIONES DE LA MEMORIA}
+\begin{enumerate}[leftmargin=*]
+\item El tramo Cuyocuyo--Sandia permite un salto bruto de \HbV~m con una conducción de \Lconduccion~m.
+\item El caudal de diseño, \QdV~\mtres, se obtuvo por optimización técnico-económica sobre una serie
+diaria. Con él resultan \PeV~kW y \EanualGWh~GWh/año.
+\item La tecnología adecuada es Pelton de eje horizontal (2 unidades), conectada al SEIN en 60~kV.
+\item Antes de pasar a ingeniería de detalle deben validarse la hidrología oficial, la topografía, la
+geotecnia, la compatibilidad con SERNANP y el punto de conexión.
+\end{enumerate}
+\end{document}

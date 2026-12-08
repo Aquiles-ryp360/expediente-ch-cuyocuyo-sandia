@@ -1,0 +1,110 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Estudios básicos y TdR}
+\renewcommand{\VolNum}{11}
+
+\begin{document}
+\Caratula{VOLUMEN 11}{ESTUDIOS BÁSICOS Y TÉRMINOS DE REFERENCIA}
+\tableofcontents
+\newpage
+
+\section{ESTADO DE LOS ESTUDIOS BÁSICOS}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lLl@{}}
+\toprule
+\textbf{Estudio} & \textbf{Situación en este expediente} & \textbf{Estado}\\
+\midrule
+Hidrológico & Serie diaria referencial por regionalización; avenidas por Gumbel--Fuller (Vol.~05) & \textcolor{Ambar}{Referencial}\\
+Topográfico & Cotas y trazos de gabinete (DEM) & \textcolor{Rojo}{Pendiente}\\
+Geológico-geotécnico & Descripción general del valle & \textcolor{Rojo}{Pendiente}\\
+Sedimentológico & Partícula de diseño \dpart~mm adoptada & \textcolor{Rojo}{Pendiente}\\
+Impacto ambiental & Impactos y medidas identificados (Vol.~01) & \textcolor{Rojo}{Pendiente}\\
+Arqueológico (CIRAS) & Requisito identificado & \textcolor{Rojo}{Pendiente}\\
+Mercado eléctrico & Desarrollado (Vol.~02) & \textcolor{Verde}{Desarrollado}\\
+Pre-operatividad COES & Requisito identificado & \textcolor{Rojo}{Pendiente}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{RESUMEN DEL ESTUDIO HIDROLÓGICO (REFERENCIAL)}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Área de cuenca hasta captación & 410~km$^2$\\
+Precipitación media anual adoptada & 950~mm\\
+Coeficiente de escorrentía & 0.50\\
+Caudal medio & \QmedV~\mtres\\
+Caudal al 95\% de persistencia & \QnovcNat~\mtres\\
+Caudal ecológico & \QecoMin--\QecoMax~\mtres\\
+Avenida $T$=100 años & \QcienV~\mtres\\
+Caudal de diseño & \QdV~\mtres\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{TÉRMINOS DE REFERENCIA}
+Cada TdR indica el objetivo, las actividades mínimas, los entregables y el plazo. Están redactados para
+contratar los estudios pendientes de la etapa de ingeniería definitiva.
+
+\subsection{TdR 1 -- Estudio hidrológico definitivo}
+\textbf{Objetivo:} determinar la disponibilidad hídrica, el caudal ecológico y las avenidas de diseño en
+la captación, con información oficial.\\
+\textbf{Actividades:} recopilar series ANA-SNIRH y SENAMHI (caudales y precipitación); análisis de
+consistencia (doble masa, saltos y tendencias); completar y extender series; generar caudales en la
+captación (transposición o modelo lluvia--escorrentía calibrado: Lutz Scholz, GR2M o similar); curva de
+duración diaria; caudal ecológico según la metodología ANA vigente; máximas avenidas (precipitación
+máxima en 24~h, hidrograma unitario y comparación con métodos regionales); aforos en estiaje y avenida;
+transporte de sedimentos.\\
+\textbf{Entregables:} informe, series en Excel/CSV, memoria de cálculo y expediente para la acreditación
+de disponibilidad hídrica.\\
+\textbf{Plazo:} 90 días.
+
+\subsection{TdR 2 -- Levantamiento topográfico}
+\textbf{Objetivo:} obtener la topografía de detalle de todas las obras.\\
+\textbf{Actividades:} enlace a puntos geodésicos del IGN (orden C); levantamiento con estación total, GNSS
+y/o dron fotogramétrico; franjas de 100~m a lo largo del canal y la tubería, 200$\times$200~m en
+bocatoma y casa de máquinas; perfil y secciones del río en la captación y la descarga; eje de la línea de
+60~kV con perfil para el plantillado.\\
+\textbf{Entregables:} planos a escala 1:500 (obras) y 1:2000 (trazos), curvas cada 1~m, archivos
+DWG/LandXML, libreta de BM y monografías.\\
+\textbf{Plazo:} 60 días.
+
+\subsection{TdR 3 -- Estudio geológico-geotécnico}
+\textbf{Objetivo:} caracterizar el terreno de fundación y los riesgos geodinámicos del trazo.\\
+\textbf{Actividades:} mapeo geológico a escala 1:5000; identificación de deslizamientos, caídas de roca y
+quebradas activas; calicatas (mínimo 15) y ensayos (granulometría, límites, densidad, corte directo);
+perforaciones diamantinas en bocatoma, anclajes y casa de máquinas; geofísica (refracción sísmica / MASW);
+clasificación geomecánica RMR/Q; canteras de agregados y de enrocado.\\
+\textbf{Entregables:} informe con parámetros de diseño, capacidad portante, recomendaciones de
+estabilización y mapa de peligros.\\
+\textbf{Plazo:} 90 días.
+
+\subsection{TdR 4 -- Instrumento de gestión ambiental}
+\textbf{Objetivo:} obtener la certificación ambiental según el D.S. 014-2019-EM y su modificatoria.\\
+\textbf{Actividades:} clasificación ante la DGAAE del MINEM; línea base física, biológica (incluida la
+ictiofauna del río Sandia) y socioeconómica; consulta de compatibilidad con SERNANP; participación
+ciudadana; evaluación de impactos; plan de manejo, de monitoreo, de contingencias y de cierre.\\
+\textbf{Entregables:} instrumento ambiental aprobado.\\
+\textbf{Plazo:} 180 días (incluye evaluación por la autoridad).
+
+\subsection{TdR 5 -- Evaluación arqueológica (CIRAS)}
+\textbf{Objetivo:} obtener el CIRAS y, de ser necesario, ejecutar el plan de monitoreo arqueológico.\\
+\textbf{Actividades:} prospección superficial de las áreas de obra; registro de evidencias (el valle tiene
+andenerías prehispánicas); expediente técnico según la guía aprobada por R.V.M. 356-2024-VMPCIC/MC.\\
+\textbf{Entregables:} CIRAS y plan de monitoreo arqueológico.\\
+\textbf{Plazo:} 60 días.
+
+\subsection{TdR 6 -- Estudio de pre-operatividad (COES)}
+\textbf{Objetivo:} demostrar que la conexión de la central no afecta la operación del SEIN.\\
+\textbf{Actividades:} flujos de potencia, cortocircuito (con la red real), estabilidad transitoria,
+coordinación de protecciones y requisitos de telecontrol, según el procedimiento COES aplicable; definición
+del punto de conexión con Electro Puno.\\
+\textbf{Entregables:} estudio aprobado por el COES.\\
+\textbf{Plazo:} 120 días.
+\end{document}

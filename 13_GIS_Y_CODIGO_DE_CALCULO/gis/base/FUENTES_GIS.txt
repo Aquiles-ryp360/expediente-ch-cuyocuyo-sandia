@@ -1,0 +1,16 @@
+CAPAS BASE DEL PLANO DE UBICACIÓN (descargadas el 16/10/2026)
+
+peru_departamentos.geojson, peru_provincias.geojson, puno_distritos.geojson
+  Límites político-administrativos (base INEI), repositorio juaneladio/peru-geojson:
+  https://github.com/juaneladio/peru-geojson
+ne_sudamerica_paises.geojson, ne_lagos_titicaca.geojson
+  Natural Earth 1:10m (dominio público): https://www.naturalearthdata.com  (vía nvkelso/natural-earth-vector)
+capitales_distritales_puno_INEI.csv
+  Capitales distritales con latitud, longitud y altitud (INEI), repositorio jmcastagnetto/ubigeo-peru-aumentado:
+  https://github.com/jmcastagnetto/ubigeo-peru-aumentado
+anp_*.gpkg
+  Áreas naturales protegidas (SERNANP) redistribuidas por PaulESantos/perugeopkg (CC BY-SA 4.0):
+  https://github.com/PaulESantos/perugeopkg
+
+Las ubicaciones de las obras son de gabinete: se interpolaron las cotas a lo largo del valle entre las
+capitales distritales de Cuyocuyo (3425 m s.n.m.) y Sandia (2206 m s.n.m.). Verificar con DEM y topografía.

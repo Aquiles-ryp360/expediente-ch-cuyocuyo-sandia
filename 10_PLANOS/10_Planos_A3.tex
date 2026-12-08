@@ -1,0 +1,243 @@
+% =====================================================================
+%  VOL. 10 — PLANOS (láminas A3 con marco y cajetín)
+%  PCH Cuyocuyo–Sandia — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
+% =====================================================================
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[a3paper,landscape,margin=0mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric,decorations.pathmorphing,patterns}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores3.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores4.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores_mapa.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\definecolor{AzulUNO}{HTML}{0B3D91}
+\definecolor{AzulDOS}{HTML}{1E88E5}
+\definecolor{AzulFondo}{HTML}{EAF3FF}
+\definecolor{Verde}{HTML}{2E7D32}
+\definecolor{Ambar}{HTML}{FF8F00}
+\definecolor{Rojo}{HTML}{C62828}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\newcommand{\Proyecto}{PEQUEÑA CENTRAL HIDROELÉCTRICA CUYOCUYO--SANDIA (\PeMW~MW)}
+\newcommand{\Alumno}{DILMAR HUMBERTO SIGUAYRO COILA}
+\newcommand{\Docente}{GREGORIO MEZA MAROCHO}
+\newcommand{\Fecha}{OCTUBRE 2026}
+
+% ---------------------------------------------------------------------
+% \Lamina{código}{título}{escala}{contenido (390x220 mm)}{notas}
+% ---------------------------------------------------------------------
+\newsavebox{\LamBox}
+\newcommand{\Lamina}[5]{%
+\sbox{\LamBox}{#4}%  (se compone fuera del tikzpicture: evita heredar anclajes en TikZ anidados)
+\null
+\begin{tikzpicture}[remember picture, overlay]
+  \coordinate (SW) at ($(current page.south west)+(15mm,10mm)$);
+  \coordinate (NE) at ($(current page.north east)+(-10mm,-10mm)$);
+  \draw[line width=1.3pt] (SW) rectangle (NE);
+  \draw[line width=0.4pt] ($(SW)+(1.5mm,1.5mm)$) rectangle ($(NE)+(-1.5mm,-1.5mm)$);
+  % referencias de cuadrícula
+  \foreach \i in {1,...,8} {\node[font=\tiny] at ($(SW)+(\i*49mm-24mm,277mm-0.8mm)$) {\i};}
+  \foreach \l [count=\j] in {A,B,C,D,E} {\node[font=\tiny] at ($(SW)+(0.75mm,277mm-\j*55mm+27mm)$) {\l};}
+  % área de dibujo
+  \node[anchor=north west, inner sep=0] at ($(SW)+(2.5mm,275.5mm-1.5mm)$) {\usebox{\LamBox}};
+  % ----------------- cajetín
+  \coordinate (C0) at ($(SW)+(185mm,1.5mm)$);   % esquina inferior izquierda del cajetín
+  \def\cw{208.5mm}
+  \fill[white] (C0) rectangle ++(\cw,52mm);
+  \draw[line width=0.9pt] (C0) rectangle ++(\cw,52mm);
+  % fila 1: institución (alto 15 mm)
+  \draw[line width=0.5pt] ($(C0)+(0,37mm)$) -- ++(\cw,0);
+  \fill[AzulFondo] ($(C0)+(0.3mm,37.3mm)$) rectangle ($(C0)+(\cw-0.3mm,51.7mm)$);
+  \node[anchor=west] at ($(C0)+(2mm,44.5mm)$) {\includegraphics[height=12.5mm]{../comun/img/escudo_una.png}};
+  \node[anchor=east] at ($(C0)+(\cw-2mm,44.5mm)$) {\includegraphics[height=12.5mm]{../comun/img/logo_epime.png}};
+  \node[align=center, font=\small] at ($(C0)+(0.5*\cw,44.5mm)$) {\textbf{UNIVERSIDAD NACIONAL DEL ALTIPLANO -- PUNO}\\[-0.3mm]
+     {\scriptsize Facultad de Ingeniería Mecánica Eléctrica, Electrónica y Sistemas}\\[-0.6mm]
+     {\scriptsize Escuela Profesional de Ingeniería Mecánica Eléctrica}};
+  % fila 2: proyecto (alto 8 mm)
+  \draw[line width=0.4pt] ($(C0)+(0,29mm)$) -- ++(\cw,0);
+  \node[anchor=west, font=\tiny] at ($(C0)+(1.5mm,35mm)$) {PROYECTO:};
+  \node[anchor=west, font=\footnotesize\bfseries] at ($(C0)+(1.5mm,31.4mm)$) {EXPEDIENTE TÉCNICO: \Proyecto};
+  % fila 3: plano (alto 11 mm)
+  \draw[line width=0.4pt] ($(C0)+(0,18mm)$) -- ++(\cw,0);
+  \node[anchor=west, font=\tiny] at ($(C0)+(1.5mm,27mm)$) {PLANO:};
+  \node[anchor=west, font=\small\bfseries, text=AzulUNO, text width=164mm, align=left] at ($(C0)+(1.5mm,22.6mm)$) {\hyphenpenalty=10000\exhyphenpenalty=10000 #2};
+  % filas 4-5: datos (2 x 9 mm) + lámina
+  \draw[line width=0.4pt] ($(C0)+(0,9mm)$) -- ++(168mm,0);
+  \draw[line width=0.4pt] ($(C0)+(70mm,0)$) -- ++(0,18mm);
+  \draw[line width=0.4pt] ($(C0)+(122mm,0)$) -- ++(0,18mm);
+  \draw[line width=0.6pt] ($(C0)+(168mm,0)$) -- ++(0,29mm);
+  \node[anchor=north west, font=\tiny] at ($(C0)+(1mm,17.6mm)$) {ALUMNO:};
+  \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(1mm,12.2mm)$) {\Alumno};
+  \node[anchor=north west, font=\tiny] at ($(C0)+(71mm,17.6mm)$) {DOCENTE:};
+  \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(71mm,12.2mm)$) {\Docente};
+  \node[anchor=north west, font=\tiny] at ($(C0)+(123mm,17.6mm)$) {ESCALA:};
+  \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(123mm,12.2mm)$) {#3};
+  \node[anchor=north west, font=\tiny] at ($(C0)+(1mm,8.6mm)$) {CURSO / SEMESTRE:};
+  \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(1mm,3.4mm)$) {CENTRALES HIDROELÉCTRICAS -- IX};
+  \node[anchor=north west, font=\tiny] at ($(C0)+(71mm,8.6mm)$) {UBICACIÓN:};
+  \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(71mm,3.4mm)$) {CUYOCUYO -- SANDIA -- PUNO};
+  \node[anchor=north west, font=\tiny] at ($(C0)+(123mm,8.6mm)$) {FECHA:};
+  \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(123mm,3.4mm)$) {\Fecha};
+  \fill[AzulUNO] ($(C0)+(168.3mm,0.3mm)$) rectangle ($(C0)+(\cw-0.3mm,28.7mm)$);
+  \node[font=\tiny, text=white] at ($(C0)+(188.25mm,25.5mm)$) {LÁMINA};
+  \node[font=\huge\bfseries, text=white] at ($(C0)+(188.25mm,15mm)$) {#1};
+  \node[font=\tiny, text=white] at ($(C0)+(188.25mm,4mm)$) {Vol. 10 -- Planos};
+  % ----------------- notas
+  \draw[line width=0.6pt] ($(SW)+(1.5mm,1.5mm)$) rectangle ($(SW)+(183.5mm,53.5mm)$);
+  \node[anchor=north west, text width=178mm, font=\scriptsize, align=left] at ($(SW)+(3.5mm,52mm)$)
+      {\textbf{NOTAS}\par\vspace{0.6mm}#5};
+\end{tikzpicture}
+\newpage}
+
+\newcommand{\NotasGen}{Expediente académico. Coordenadas UTM WGS84 zona 19 S; cotas en m s.n.m.; dimensiones en mm salvo indicación.
+Datos hidrológicos referenciales (regionalización); cotas y trazos de gabinete, a validar con topografía y geotecnia.}
+
+\begin{document}
+
+% =====================================================================
+\Lamina{L-00}{ÍNDICE DE LÁMINAS Y DATOS GENERALES DEL PROYECTO}{S/E}{%
+\begin{minipage}[t][220mm][t]{390mm}\vspace*{6mm}\hspace*{6mm}%
+\begin{minipage}[t]{200mm}
+{\LARGE\bfseries\color{AzulUNO} ÍNDICE DE LÁMINAS}\par\vspace{4mm}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{>{\bfseries}p{18mm}p{120mm}p{40mm}}
+\toprule
+Lámina & Título & Escala\\
+\midrule
+L-00 & Índice de láminas y datos generales & S/E\\
+PU-01 & Plano de ubicación y localización & Indicada\\
+PG-01 & Planta general de obras, trazo de la LT 60 kV y perfil longitudinal & Indicada\\
+PH-01 & Obras hidráulicas: secciones típicas & 1:100 / 1:50 / 1:250\\
+PT-01 & Turbina Pelton: rodete (vista frontal, corte y modelo 3D) & 1:10\\
+PT-02 & Turbina Pelton: cuchara (vista y cortes) & 1:4\\
+PT-03 & Turbina Pelton: inyector, tobera y aguja & 1:10 / 1:4\\
+PT-04 & Turbina Pelton: diagramas de diseño y selección & S/E\\
+PM-01 & Casa de máquinas: disposición general (planta y corte) & 1:200\\
+PE-01 & Diagrama unifilar y sistema eléctrico & S/E\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hspace{12mm}%
+\begin{minipage}[t]{150mm}
+{\LARGE\bfseries\color{AzulUNO} DATOS GENERALES}\par\vspace{4mm}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{p{72mm}p{68mm}}
+\toprule
+Caudal de diseño / medio del río & \QdV{} / \QmedV~m$^3$/s\\
+Salto bruto / neto & \HbV{} / \HnV~m\\
+Potencia instalada & \PeV~kW\\
+Energía media anual & \EanualGWh~GWh\\
+Turbinas & 2 Pelton, \zsel~iny., \nsel~rpm\\
+Generadores & 2 $\times$ \SgenNom~kVA, \Vgen~kV\\
+Transformador & \STrafo~MVA, \Vgen/\Vlin~kV\\
+Tubería forzada & $\varnothing$\DV~m, L = \Ltub~m\\
+Línea de transmisión & 60 kV, \Lltreal~km, \nEstr~estructuras\\
+Inversión total (con IGV) & S/ \presTOT~millones\\
+\bottomrule
+\end{tabular}\par\vspace{8mm}
+\includegraphics[width=140mm]{t_rodete_3d.png}
+\end{minipage}
+\end{minipage}}{\NotasGen\par Láminas generadas con el código del Vol.~13 (\texttt{mapas.py}, \texttt{planos\_turbina.py}, \texttt{planos\_obras.py}); se actualizan al recalcular el proyecto.}
+
+% =====================================================================
+\Lamina{PU-01}{PLANO DE UBICACIÓN Y LOCALIZACIÓN}{INDICADA}{\includegraphics[width=390mm,height=220mm]{map_ubicacion_A3.pdf}}%
+{\NotasGen\par Límites político-administrativos: base INEI (repositorio peru-geojson). Capitales distritales con coordenadas INEI.
+Áreas naturales protegidas: SERNANP. La central está a \dANPbs~km del PN Bahuaja--Sonene; la zona de amortiguamiento debe
+verificarse en el GeoVisor del SERNANP. El eje del río es aproximado.}
+
+% =====================================================================
+\Lamina{PG-01}{PLANTA GENERAL DE OBRAS, TRAZO DE LA LT 60 kV Y PERFIL LONGITUDINAL}{INDICADA}{\includegraphics[width=390mm,height=220mm]{map_planta_A3.pdf}}%
+{\NotasGen\par Canal con pendiente 0.001 y progresivas cada 500 m. Tubería forzada de acero ASTM A36 en 4 tramos de espesor.
+LT 60 kV: \nEstr~estructuras (vano medio \vanoMed~m); planilla completa en el Vol.~06.}
+
+% =====================================================================
+\Lamina{PH-01}{OBRAS HIDRÁULICAS: SECCIONES TÍPICAS (BARRAJE, CANAL, DESARENADOR, CÁMARA DE CARGA)}{1:100 / 1:50 / 1:250}{\includegraphics[width=390mm,height=220mm]{pl_secciones.pdf}}%
+{\NotasGen\par Dimensiones según el Vol.~05 (cálculos justificativos). Avenida de diseño $Q_{100}$ = \QcienV~m$^3$/s.
+Concreto f'c 210--280 kg/cm$^2$, acero fy 4200 kg/cm$^2$.}
+
+% =====================================================================
+\Lamina{PT-01}{TURBINA PELTON: RODETE -- VISTA FRONTAL, CORTE A-A Y MODELO 3D}{1:10}{\includegraphics[width=390mm,height=220mm]{pl_rodete.pdf}}%
+{\NotasGen\par Diseño hidráulico según el Vol.~05-B: $c_1 = 0.98\sqrt{2gH_n}$ = \Tcuno~m/s, $k_u$ = 0.46, $D_p$ = \Dpsel~m, \Tzb~cucharas.
+Rodete de fundición integral en acero inoxidable martensítico CA6NM; equilibrado dinámico grado G2.5 (ISO 21940).}
+
+% =====================================================================
+\Lamina{PT-02}{TURBINA PELTON: CUCHARA -- VISTA FRONTAL Y CORTES}{1:4}{\includegraphics[width=390mm,height=220mm]{pl_cuchara.pdf}}%
+{\NotasGen\par Proporciones respecto al diámetro del chorro $d_0$ = \Tdcero~mm. Superficie interior pulida; el perfil definitivo
+lo fija el fabricante mediante CFD y ensayo de modelo (IEC 60193).}
+
+% =====================================================================
+\Lamina{PT-03}{TURBINA PELTON: INYECTOR, TOBERA, AGUJA, DEFLECTOR Y SERVOMOTOR}{1:10 / DETALLE 1:4}{\includegraphics[width=390mm,height=220mm]{pl_inyector.pdf}}%
+{\NotasGen\par La aguja se muestra abierta (carrera máxima \Tsmax~mm) y cerrada en trazos. El deflector desvía el chorro en
+\Ttdefl~s ante rechazo de carga, mientras la aguja cierra lentamente en \Ttcierre~s para limitar el golpe de ariete.}
+
+% =====================================================================
+\Lamina{PT-04}{TURBINA PELTON: DIAGRAMAS DE DISEÑO Y SELECCIÓN DE LA TURBOMÁQUINA}{S/E}{%
+\begin{minipage}[t][220mm][t]{390mm}
+\centering\vspace{1mm}
+\begin{tabular}{@{}c@{\hspace{4mm}}c@{\hspace{4mm}}c@{}}
+\includegraphics[height=64mm]{abaco_turbinas.pdf} & \includegraphics[width=125mm,height=64mm,keepaspectratio]{t_triangulos.pdf} & \includegraphics[width=118mm,height=64mm,keepaspectratio]{t_eta_ku.pdf}\\[-1mm]
+{\footnotesize\bfseries (a) Ábaco de selección} & {\footnotesize\bfseries (b) Triángulos de velocidad} & {\footnotesize\bfseries (c) Rendimiento vs. $k_u = u/c_1$}\\[3mm]
+\includegraphics[width=125mm,height=66mm,keepaspectratio]{t_curvas_n.pdf} & \includegraphics[width=125mm,height=66mm,keepaspectratio]{t_colina.pdf} & \includegraphics[width=118mm,height=66mm,keepaspectratio]{t_eficiencia_carga.pdf}\\[-1mm]
+{\footnotesize\bfseries (d) Curvas características $P$, $M$ vs. $n$} & {\footnotesize\bfseries (e) Diagrama de colina (estimado)} & {\footnotesize\bfseries (f) Rendimiento vs. carga}\\
+\end{tabular}\par\vspace{5mm}
+\fcolorbox{AzulUNO}{AzulFondo}{\parbox{370mm}{\small\centering
+$n_s=\dfrac{n\sqrt{P}}{H_n^{5/4}}=$ \nssel \quad($n_{s,j}$ = \nsjsel) \qquad
+$c_1=0.98\sqrt{2gH_n}=$ \Tcuno~m/s \qquad $u=0.46\,c_1$ \qquad $D_p=\dfrac{60u}{\pi n}=$ \Dpsel~m \qquad
+$\eta_h=2\varphi^2k_u(1-k_u)(1+\psi\cos\beta_2)$ \qquad $\eta_t\approx$ 89\,\%}}
+\end{minipage}}%
+{\NotasGen\par Diagramas generados con la teoría de turbomáquinas (Euler, semejanza y velocidad específica) del Vol.~05-B.
+El diagrama de colina es una estimación teórica; el definitivo lo entrega el fabricante a partir del ensayo de modelo.}
+
+% =====================================================================
+\Lamina{PM-01}{CASA DE MÁQUINAS: DISPOSICIÓN GENERAL DE EQUIPOS (PLANTA Y CORTE A-A)}{1:200}{\includegraphics[width=390mm,height=220mm]{pl_casa_maquinas.pdf}}%
+{\NotasGen\par Grupos de eje horizontal: turbina Pelton de 2 inyectores + generador síncrono de \SgenNom~kVA (D = \GDg~m, L = \GLg~m).
+Puente grúa de 20 t para la pieza más pesada ($\approx$\Gmrotor~t). Volante de inercia según el Vol.~05-B.}
+
+% =====================================================================
+\Lamina{PE-01}{DIAGRAMA UNIFILAR Y SISTEMA ELÉCTRICO DE LA CENTRAL}{S/E}{%
+\begin{minipage}[t][220mm][t]{390mm}\vspace*{4mm}
+\hspace*{8mm}\begin{minipage}[t]{235mm}\vspace{0pt}\centering
+\adjustbox{width=232mm, max totalheight=205mm}{\input{../comun/unifilar_tikz.tex}}
+\end{minipage}\hspace{6mm}%
+\begin{minipage}[t]{132mm}\vspace{0pt}\small
+{\large\bfseries\color{AzulUNO} EQUIPOS PRINCIPALES}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{38mm}p{84mm}}
+\toprule
+Generadores & 2 $\times$ \SgenNom~kVA, \Vgen~kV, fp \fpV, \nsel~rpm\\
+Celdas MT & Metal-clad 12 kV, 25 kA (I$''_k$ = \Iccsseis~kA)\\
+Transformador & \STrafo~MVA, \Vgen/\Vlin~kV, YNd11, ONAN, $u_{cc}$ = \ucc\,\%\\
+Patio 60 kV & Interruptor SF$_6$ 72.5 kV / 31.5 kA (I$''_k$ = \Iccsesenta~kA)\\
+Línea & 60 kV, AAAC 120 mm$^2$, \Lltreal~km, $\Delta V$ = \dvlt\,\%\\
+SS.AA. & \Sssstd~kVA, \Vgen/0.38--0.22 kV; 110 Vcc, \Ahstd~Ah\\
+Puesta a tierra & Malla \Lx$\times$\Ly~m, $R_g$ = \Rg~$\Omega$\\
+\bottomrule
+\end{tabular}\par\vspace{5mm}
+{\large\bfseries\color{AzulUNO} PROTECCIONES (ANSI)}\par\vspace{2mm}
+\begin{tabular}{p{38mm}p{84mm}}
+\toprule
+Generador & 87G, 51V, 40, 32, 46, 59/27, 81O/U, 64G, 24\\
+Transformador & 87T, 50/51, 51N, 63 (Buchholz), 49\\
+Línea & 21, 67N, 50/51, 79\\
+Sincronización & 25 + sincronizador automático\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{minipage}}%
+{\NotasGen\par Diagrama conceptual. Ajustes de protección, coordinación y flujo de carga en el estudio de pre-operatividad
+del COES. Medición comercial clase 0.2S en el punto de entrega.}
+
+\end{document}

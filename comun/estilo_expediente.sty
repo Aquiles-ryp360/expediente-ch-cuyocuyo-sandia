@@ -1,0 +1,161 @@
+% =====================================================================
+%  estilo_expediente.sty — formato común de todos los volúmenes
+%  Expediente Técnico PCH Cuyocuyo–Sandia (basado en la plantilla del curso)
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estilo_expediente}
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}   % fuentes vectoriales (Latin Modern)
+\RequirePackage[spanish,es-noshorthands]{babel}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{graphicx}
+\RequirePackage[table]{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{titlesec}
+\RequirePackage{geometry}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathmorphing,patterns}
+\RequirePackage{eso-pic}
+\RequirePackage{fancyhdr}
+\RequirePackage{float}
+\RequirePackage{siunitx}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{longtable}
+\RequirePackage{lastpage}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{xurl}
+
+\sisetup{output-decimal-marker = {.}, per-mode = symbol}
+\geometry{a4paper, margin=2.5cm, headheight=28pt}
+\setlength{\parskip}{1ex}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% ------------------ COLORES ------------------
+\definecolor{azulAltiplano}{RGB}{0,60,130}
+\definecolor{azulFondo}{RGB}{0,80,150}
+\definecolor{fondoCaja}{RGB}{230,240,255}
+\definecolor{AzulUNO}{HTML}{0B3D91}
+\definecolor{AzulDOS}{HTML}{1E88E5}
+\definecolor{AzulFondo}{HTML}{EAF3FF}
+\definecolor{Verde}{HTML}{2E7D32}
+\definecolor{Ambar}{HTML}{FF8F00}
+\definecolor{Rojo}{HTML}{C62828}
+
+% ------------------ CAJAS ------------------
+\tcbset{enhanced, breakable, colframe=black, colback=white, boxrule=0.7pt,
+  arc=1.5mm, left=2mm,right=2mm,top=1.2mm,bottom=1.2mm}
+\newtcolorbox{Caja}[1][]{colback=AzulUNO!6, colframe=AzulUNO!85!black,
+  coltitle=white, colbacktitle=AzulUNO!85!black, title={#1}, fonttitle=\bfseries}
+\newtcolorbox{CajaVerde}[1][]{colback=Verde!6, colframe=Verde!85!black,
+  coltitle=white, colbacktitle=Verde!85!black, title={#1}, fonttitle=\bfseries}
+\newtcolorbox{LimitacionesBox}[1][Limitaciones / Restricciones]{colback=Rojo!6,
+  colframe=Rojo!85!black, coltitle=white, colbacktitle=Rojo!85!black, title={#1}, fonttitle=\bfseries}
+\newtcolorbox{idea}[1][]{title=\textbf{Criterio de diseño}, colback=white, colframe=black,
+  fonttitle=\bfseries, attach boxed title to top left={yshift=-2mm,xshift=2mm},
+  boxed title style={boxrule=0.6pt,colback=white}, #1}
+\newtcolorbox{nota}[1][]{title=\textbf{Nota}, colback=white, colframe=black,
+  fonttitle=\bfseries, attach boxed title to top left={yshift=-2mm,xshift=2mm},
+  boxed title style={boxrule=0.6pt,colback=white}, #1}
+
+% ------------------ DATOS DEL PROYECTO ------------------
+\newcommand{\Autor}{DILMAR HUMBERTO SIGUAYRO COILA}
+\newcommand{\AutorCorto}{Dilmar Humberto Siguayro Coila}
+\newcommand{\Curso}{CENTRALES HIDROELÉCTRICAS}
+\newcommand{\Semestre}{IX semestre}
+\newcommand{\Docente}{GREGORIO MEZA MAROCHO}
+\newcommand{\Proyecto}{Pequeña Central Hidroeléctrica Cuyocuyo--Sandia}
+\newcommand{\Fecha}{Octubre de 2026}
+\newcommand{\mtres}{m$^3$/s}
+\newcommand{\Volumen}{}
+\newcommand{\VolNum}{}
+
+% ------------------ ENCABEZADO Y PIE ------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{azulAltiplano} UNA Puno -- EPIME\\ \footnotesize Expediente técnico PCH Cuyocuyo--Sandia}
+\rhead{\small\color{azulAltiplano} \AutorCorto\\ \footnotesize \Curso\ -- \Semestre}
+\lfoot{\footnotesize\color{gray} Vol.~\VolNum: \Volumen}
+\rfoot{\footnotesize\color{gray} Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ------------------ MARCA DE AGUA ------------------
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[opacity=0.07, scale=3, rotate=45, text width=10cm, align=center]
+      at (current page.center) {\textsf{CENTRALES HIDROELÉCTRICAS}};
+  \end{tikzpicture}}
+
+% ------------------ TÍTULOS ------------------
+\setlength{\emergencystretch}{2.5em}
+\titleformat{\section}{\Large\bfseries\color{azulAltiplano}\filright}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{azulFondo}\filright}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\bfseries\color{AzulUNO}\filright}{\thesubsubsection}{1em}{}
+
+% ------------------ CARÁTULA ------------------
+% \Caratula{VOLUMEN XX}{TÍTULO DEL VOLUMEN}
+\newcommand{\Caratula}[2]{%
+\begin{titlepage}
+  \centering
+  \vspace*{-2cm}
+  \begin{tcolorbox}[width=\textwidth, colback=fondoCaja, colframe=white, boxrule=0pt,
+      sharp corners=south, breakable=false, left=1mm, right=1mm]
+    \begin{minipage}[c]{0.17\textwidth}\centering
+      \includegraphics[height=2.6cm]{../comun/img/escudo_una.png}\end{minipage}%
+    \begin{minipage}[c]{0.66\textwidth}\centering
+      {\normalsize \textbf{UNIVERSIDAD NACIONAL DEL ALTIPLANO}}\\[0.15cm]
+      {\small Facultad de Ingeniería Mecánica Eléctrica, Electrónica y Sistemas}\\[0.05cm]
+      {\small Escuela Profesional de Ingeniería Mecánica Eléctrica}
+    \end{minipage}%
+    \begin{minipage}[c]{0.17\textwidth}\centering
+      \includegraphics[height=2.6cm]{../comun/img/logo_epime.png}\end{minipage}
+  \end{tcolorbox}
+
+  \vspace{0.5cm}
+  {\Large\bfseries EXPEDIENTE TÉCNICO}\\[0.15cm]
+  {\large\bfseries\color{azulAltiplano} \MakeUppercase{\Proyecto}\\[0.05cm]
+   (\PeMW~MW) -- RÍO SANDIA, PUNO}
+
+  \vspace{0.5cm}
+  \resizebox{0.86\textwidth}{!}{\input{../comun/esquema_tikz.tex}}
+
+  \vspace{0.6cm}
+  \begin{tcolorbox}[width=0.86\textwidth, colback=AzulUNO, colframe=AzulUNO, breakable=false, halign=center]
+    \hyphenpenalty=10000\exhyphenpenalty=10000{\color{white}\Large\bfseries #1}\\[0.1cm]
+    {\color{white}\Large\bfseries #2}
+  \end{tcolorbox}
+
+  \vspace{0.5cm}
+  \begin{tabular}{@{}rl@{}}
+    \textbf{Curso:} & \Curso\\
+    \textbf{Docente:} & \Docente\\
+    \textbf{Estudiante:} & \Autor\\
+    \textbf{Semestre:} & \Semestre\\
+  \end{tabular}
+
+  \vfill
+  {\bfseries Puno -- Perú\\ \Fecha}
+\end{titlepage}}
+
+% ------------------ CAJA DE CARÁCTER ACADÉMICO ------------------
+\newcommand{\AvisoSerie}{%
+\begin{LimitacionesBox}[Alcance y datos de entrada]
+Expediente de carácter \textbf{académico} (curso de Centrales Hidroeléctricas). La serie de caudales es
+\textbf{referencial}, generada por regionalización lluvia--escorrentía, porque aún no se dispone de la serie
+oficial ANA/SENAMHI en la captación; cotas y coordenadas son de gabinete. Todos los valores numéricos se
+generan con el código del Vol.~13 y se actualizan automáticamente al reemplazar los datos de entrada.
+\end{LimitacionesBox}}
+
+% Inserta tablas generadas dentro de tabular/longtable (permite \rowcolor en la primera fila)
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother

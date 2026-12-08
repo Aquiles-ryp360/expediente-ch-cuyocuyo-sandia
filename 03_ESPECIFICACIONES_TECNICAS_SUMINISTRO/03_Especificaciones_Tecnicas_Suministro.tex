@@ -1,0 +1,276 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Especificaciones técnicas de suministro}
+\renewcommand{\VolNum}{03}
+
+% Tabla de datos técnicos garantizados: Descripción | Unidad | Requerido | Ofertado
+\newenvironment{DTG}[1]{%
+\begin{center}\small
+\begin{longtable}{@{}p{5.4cm}cp{5.6cm}p{2.3cm}@{}}
+\caption{#1}\\
+\toprule
+\textbf{Descripción} & \textbf{Unidad} & \textbf{Requerido} & \textbf{Ofertado}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Descripción} & \textbf{Unidad} & \textbf{Requerido} & \textbf{Ofertado}\\
+\midrule
+\endhead}{\bottomrule\end{longtable}\end{center}}
+
+\begin{document}
+\Caratula{VOLUMEN 03}{ESPECIFICACIONES TÉCNICAS DE SUMINISTRO}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{GENERALIDADES}
+\subsection{Alcance}
+Estas especificaciones fijan los requisitos mínimos de diseño, fabricación, pruebas en fábrica, embalaje y
+transporte de los equipos y materiales electromecánicos de la \Proyecto. El montaje se especifica en el
+Vol.~04. En cada tabla de \emph{datos técnicos garantizados}, la columna ``Ofertado'' la llena el postor y
+tiene carácter contractual.
+
+\subsection{Condiciones de servicio}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Altitud de instalación & Casa de máquinas \ZcmV~m s.n.m.; bocatoma \ZcapV~m s.n.m.\\
+Temperatura ambiente & $-$2~°C a 28~°C (referencial)\\
+Humedad relativa & Hasta 95\%\\
+Precipitación & Intensa entre diciembre y marzo\\
+Calidad del agua & Con sedimentos en avenidas; partículas $>$\dpart~mm retenidas en el desarenador\\
+Sismicidad & Según Norma E.030 (zona sísmica a verificar para Sandia)\\
+Sistema eléctrico & 60~Hz; \Vgen~kV (generación), \Vlin~kV (transmisión), 380/220~V (SSAA), 110~Vcc\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{idea}
+Por la altitud (casi 3000~m), el aislamiento externo de los equipos eléctricos se corrige según
+IEC 60071-2: el fabricante debe garantizar los niveles de aislamiento \emph{a la altitud de instalación}.
+La potencia de motores y transformadores se verifica con la corrección por altitud de IEC 60034 /
+IEC 60076.
+\end{idea}
+
+\subsection{Normas aplicables}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Turbinas & IEC 60041 (ensayos de recepción en campo), IEC 60193 (modelo), IEC 60609 (cavitación/erosión)\\
+Generadores & IEC 60034-1, -4, -16 (excitación)\\
+Reguladores & IEC 61362\\
+Transformadores & IEC 60076-1 a -11\\
+Aparamenta MT/AT & IEC 62271-100, -102, -200\\
+Cables & IEC 60502-2; NTP-IEC 60228\\
+Tubería y acero & ASTM A36, ASTM A572, AWS D1.1, ASME Sec. IX\\
+Pintura & SSPC-SP10, ISO 12944\\
+Protecciones y control & IEC 60255, IEC 61850\\
+Nacionales & CNE Suministro 2011, CNE Utilización, RNE\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{TURBINAS PELTON}
+\subsection{Descripción}
+Dos turbinas Pelton de eje horizontal y \zsel~inyectores cada una, acopladas directamente al generador.
+Cada inyector tiene aguja con servomotor oleohidráulico y deflector de chorro. Cada turbina incluye
+rodete, carcasa, distribuidor (bifurcación), cojinetes y sistema de frenado por contrachorro.
+
+\begin{DTG}{Datos técnicos garantizados -- Turbina Pelton (por unidad)}
+Tipo & -- & Pelton eje horizontal & \\
+Número de unidades & u & 2 & \\
+Número de inyectores & u & \zsel & \\
+Caudal nominal & m$^3$/s & \QdUnidad & \\
+Salto neto nominal & m & \HnV & \\
+Potencia en el eje a $Q$ y $H_n$ nominales & kW & $\geq$ \PtUnid & \\
+Velocidad nominal & rpm & \nsel & \\
+Velocidad de embalamiento & rpm & $\leq$ \nemb & \\
+Eficiencia a 100\% de carga & \% & $\geq$ 89 & \\
+Eficiencia a 50\% de carga (2 iny.) & \% & $\geq$ 87 & \\
+Eficiencia a 25\% de carga (1 iny.) & \% & $\geq$ 84 & \\
+Diámetro Pelton (referencial) & m & \Dpsel & \\
+Número de cucharas (referencial) & u & \ncuch & \\
+Material del rodete & -- & Acero inox. 13Cr-4Ni (ASTM A743 CA6NM), una sola pieza & \\
+Material de agujas y toberas & -- & Acero inox. con recubrimiento duro & \\
+Sobrepresión máxima garantizada & m & $\leq$ \dHmich & \\
+Tiempo de cierre de agujas & s & $\geq$ \Tcierre & \\
+Tiempo de actuación del deflector & s & 1.5 -- 2.5 & \\
+Caudal mínimo de operación & \% $Q_n$ & $\leq$ 10 & \\
+\end{DTG}
+
+\subsection{Requisitos}
+\begin{itemize}[leftmargin=*]
+\item El rodete se fabricará por fundición o forja con mecanizado CNC; se exige ensayo no destructivo
+(líquidos penetrantes y ultrasonido) en el 100\% de las cucharas.
+\item Las curvas de colina (eficiencia vs. caudal) se presentarán con la oferta y se verificarán en campo
+según IEC 60041 (método termodinámico o volumétrico).
+\item Los cojinetes tendrán sensores de temperatura (RTD Pt100) y de vibración.
+\end{itemize}
+
+% =====================================================================
+\section{VÁLVULAS DE GUARDIA}
+\begin{DTG}{Datos técnicos garantizados -- Válvula de guardia (por unidad)}
+Tipo & -- & Esférica (preferente) o mariposa de doble excentricidad & \\
+Diámetro nominal & mm & Según diseño del distribuidor & \\
+Presión de diseño & MPa & $\geq$ \pmax{} $\times$ 1.25 & \\
+Accionamiento apertura / cierre & -- & Oleohidráulico / contrapeso (falla segura) & \\
+Bypass de llenado & -- & Incluido, con válvula motorizada & \\
+Tiempo de cierre de emergencia & s & 30 -- 90 (ajustable) & \\
+\end{DTG}
+
+% =====================================================================
+\section{REGULADORES DE VELOCIDAD}
+\begin{DTG}{Datos técnicos garantizados -- Regulador de velocidad}
+Tipo & -- & Digital PID, redundante & \\
+Modos de control & -- & Velocidad, potencia, apertura, nivel de cámara de carga & \\
+Estatismo permanente & \% & Ajustable 0 -- 10 & \\
+Banda muerta & \% & $\leq$ 0.02 & \\
+Unidad oleohidráulica & -- & Bombas 2$\times$100\%, acumulador & \\
+Comunicación & -- & IEC 61850 / Modbus TCP & \\
+Inercia mínima del grupo $GD^2$ & t·m$^2$ & $\geq$ \GDdos & \\
+\end{DTG}
+
+% =====================================================================
+\section{GENERADORES SÍNCRONOS}
+\begin{DTG}{Datos técnicos garantizados -- Generador (por unidad)}
+Tipo & -- & Síncrono trifásico, eje horizontal, polos salientes & \\
+Potencia aparente nominal & kVA & \SgenNom & \\
+Factor de potencia & -- & \fpV{} (inductivo) & \\
+Tensión nominal & kV & \Vgen{} $\pm$5\% & \\
+Corriente nominal & A & \Igen & \\
+Frecuencia & Hz & 60 & \\
+Velocidad / número de polos & rpm / u & \nsel{} / \polos & \\
+Velocidad de embalamiento soportada & rpm & $\geq$ \nemb{} (2 min) & \\
+Reactancia subtransitoria $x''_d$ & p.u. & 0.15 -- 0.20 & \\
+Eficiencia a plena carga & \% & $\geq$ 96 & \\
+Clase de aislamiento / calentamiento & -- & F / B & \\
+Grado de protección & -- & IP23 o superior & \\
+Momento de inercia $GD^2$ & t·m$^2$ & $\geq$ \GDdos{} (con volante si se requiere) & \\
+Excitación & -- & Estática con transformador de excitación, o brushless & \\
+Sensores & -- & RTD en devanados y cojinetes, vibración & \\
+\end{DTG}
+
+% =====================================================================
+\section{TUBERÍA FORZADA Y EQUIPOS HIDROMECÁNICOS}
+\begin{DTG}{Datos técnicos garantizados -- Tubería forzada}
+Diámetro interior & m & \DV & \\
+Longitud & m & \Ltub & \\
+Material & -- & Acero ASTM A36 (o A572 Gr.~50) & \\
+Espesores por tramo & mm & \espLista{} (según Vol.~05) & \\
+Peso total estimado & t & \Wtub & \\
+Soldadura & -- & AWS D1.1, procedimiento WPS/PQR calificado & \\
+Control de soldaduras & -- & RT/UT 100\% en longitudinales; 10\% en circunferenciales & \\
+Protección interior & -- & SSPC-SP10 + epóxico apto para agua, 400~$\mu$m & \\
+Protección exterior & -- & SSPC-SP10 + zinc + epóxico + poliuretano, 250~$\mu$m & \\
+Juntas de dilatación & u & Una aguas abajo de cada anclaje & \\
+Prueba hidrostática en fábrica & -- & 1.5 veces la presión de diseño del tramo & \\
+\end{DTG}
+
+\begin{DTG}{Compuertas, rejillas y limpiarrejas}
+Compuerta de limpia de bocatoma & -- & Radial, accionamiento motorizado y manual & \\
+Compuerta de captación & -- & Deslizante, ancho \bventc~m & \\
+Rejilla gruesa (bocatoma) & mm & Barras \sbar, luz \bbar & \\
+Compuertas de purga de desarenador & u & 2 (una por nave), deslizantes & \\
+Rejilla fina (cámara de carga) & mm & Barras \sfino, luz \bfino; área \Arf~m$^2$ & \\
+Limpiarrejas automático & -- & Tipo rastrillo, control por diferencial de nivel & \\
+Compuerta de cierre de cámara de carga & -- & Deslizante, motorizada & \\
+\end{DTG}
+
+% =====================================================================
+\section{TRANSFORMADOR DE POTENCIA}
+\begin{DTG}{Datos técnicos garantizados -- Transformador elevador}
+Potencia nominal & MVA & \STrafo{} (ONAN) & \\
+Relación de transformación & kV & \Vlin{} $\pm$2$\times$2.5\% / \Vgen & \\
+Grupo de conexión & -- & YNd11 & \\
+Tensión de cortocircuito & \% & \ucc & \\
+Regulación & -- & Conmutador en vacío & \\
+Nivel de aislamiento AT (corregido por altitud) & kV & BIL 325 & \\
+Pérdidas en vacío / en carga & kW & Indicar (evaluadas en la oferta) & \\
+Accesorios & -- & Relé Buchholz (63), imagen térmica (49), nivel de aceite, válvula de alivio & \\
+Aceite & -- & Mineral inhibido IEC 60296 & \\
+\end{DTG}
+
+% =====================================================================
+\section{CELDAS DE MEDIA TENSIÓN (\Vgen~kV)}
+\begin{DTG}{Datos técnicos garantizados -- Celdas metal-clad}
+Tipo & -- & Metal-clad, uso interior, IEC 62271-200 & \\
+Tensión asignada & kV & 12 & \\
+Corriente asignada de barras & A & $\geq$ 1250 & \\
+Corriente de cortocircuito (1 s) & kA & 25 (calculado \Iccsseis) & \\
+Interruptores & -- & Vacío, extraíbles & \\
+Celdas & u & 2 generador, 1 transformador, 1 SSAA, 1 medición/TT & \\
+Clasificación de arco interno & -- & IAC AFLR & \\
+\end{DTG}
+
+% =====================================================================
+\section{PATIO DE LLAVES Y LÍNEA DE \Vlin~kV}
+\begin{DTG}{Equipos de patio de llaves}
+Interruptor de potencia & -- & SF$_6$, 72.5~kV, 1250~A, 31.5~kA & \\
+Seccionadores & -- & Tripolares con cuchilla de puesta a tierra, 72.5~kV & \\
+Transformadores de corriente & -- & Multinúcleo, 5P20 protección, 0.2S medición & \\
+Transformadores de tensión & -- & Inductivos, $\frac{60}{\sqrt3}/\frac{0.11}{\sqrt3}$~kV & \\
+Pararrayos & -- & ZnO, 60~kV, 10~kA, clase 2 & \\
+\end{DTG}
+\begin{DTG}{Línea de transmisión}
+Tensión & kV & \Vlin & \\
+Longitud (referencial) & km & \LltV & \\
+Conductor & -- & AAAC 120~mm$^2$ & \\
+Estructuras & -- & Postes de concreto o torres de celosía (según trazo) & \\
+Aisladores & -- & Poliméricos, distancia de fuga $\geq$ 25~mm/kV corregida por altitud & \\
+Cable de guarda & -- & OPGW (comunicaciones) & \\
+\end{DTG}
+
+% =====================================================================
+\section{SERVICIOS AUXILIARES}
+\begin{DTG}{Servicios auxiliares}
+Transformador SSAA & kVA & \Sssstd, \Vgen/0.38--0.22~kV, Dyn5 & \\
+Grupo electrógeno de emergencia & kVA & $\geq$ 100, arranque automático & \\
+Banco de baterías & Ah & \Ahstd{} a 110~Vcc, Ni-Cd o plomo-ácido VRLA & \\
+Cargador-rectificador & -- & 2$\times$100\%, 110~Vcc & \\
+Tableros de distribución CA/CC & -- & Con interruptores termomagnéticos y monitoreo & \\
+\end{DTG}
+
+% =====================================================================
+\section{CONTROL, PROTECCIÓN Y MEDICIÓN}
+\begin{DTG}{Sistema de control y protecciones}
+SCADA & -- & Servidor redundante, HMI, historiador, IEC 61850 & \\
+Enlace con COES & -- & ICCP / IEC 60870-5-104 & \\
+Protección de generador & -- & 87G, 51V, 40, 32, 46, 59/27, 81O/U, 64G, 24 & \\
+Protección de transformador & -- & 87T, 50/51, 51N, 63, 49 & \\
+Protección de línea & -- & 21, 67N, 50/51, 79 & \\
+Medición comercial & -- & Medidores clase 0.2S, principal y respaldo & \\
+Sincronización & -- & Sincronizador automático + 25 de verificación & \\
+\end{DTG}
+
+% =====================================================================
+\section{CABLES, PUESTA A TIERRA Y PUENTE GRÚA}
+\begin{DTG}{Otros suministros}
+Cable de potencia generador--celdas & -- & N2XSY 8.7/15~kV, 1$\times$400~mm$^2$ por fase & \\
+Cables de control & -- & Apantallados, NYY / LSOH & \\
+Conductor de malla de tierra & -- & Cu desnudo 70~mm$^2$ & \\
+Varillas de puesta a tierra & u & \nrod{} de Cu 5/8''$\times$\Lrod~m & \\
+Soldadura & -- & Exotérmica & \\
+Puente grúa & t & 20, birriel, con mando de botonera y radio & \\
+\end{DTG}
+
+% =====================================================================
+\section{PRUEBAS, DOCUMENTACIÓN Y GARANTÍAS}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Pruebas en fábrica (FAT)} con participación de la supervisión: dimensionales, equilibrado del
+rodete, ensayos de tipo y de rutina del generador y del transformador, prueba hidrostática de la tubería y
+de las válvulas, y FAT del sistema de control.
+\item \textbf{Documentación:} planos de fabricación, memorias de cálculo, manuales de operación y
+mantenimiento en español, certificados de materiales y protocolos de pruebas.
+\item \textbf{Embalaje y transporte:} apto para transporte terrestre por vía de montaña. Las piezas no
+deben superar los gálibos de la carretera Juliaca--Sandia (verificar puentes y curvas).
+\item \textbf{Garantías:} 24 meses desde la puesta en servicio. Penalidades por incumplir la eficiencia y
+la potencia garantizadas.
+\item \textbf{Repuestos:} un juego de agujas y toberas, un juego de cojinetes, sellos, empaquetaduras,
+tarjetas electrónicas críticas y un rodete de repuesto (recomendado por la erosión por sedimentos).
+\end{itemize}
+\end{document}

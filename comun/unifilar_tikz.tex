@@ -1,0 +1,51 @@
+% Diagrama unifilar conceptual (no definitivo) — geometría explícita, todo alineado en ejes verticales
+\begin{tikzpicture}[font=\scriptsize, line cap=round,
+  brk/.style={rectangle,draw,thick,fill=white,minimum size=3.4mm,inner sep=0},
+  txt/.style={align=left,font=\scriptsize}]
+  \def\xT{3.0}\def\xS{4.7}\def\yB{2.6}
+  % ---------------- generadores (neutro a tierra por resistencia)
+  \foreach \x/\n in {0/1,6/2} {
+    \draw[thick] (\x,0.55) -- (\x,\yB);
+    \draw[thick,fill=white] (\x,0) circle (0.55); \node at (\x,0) {\Large G\n};
+    \node[brk] (bG\n) at (\x,1.55) {};
+    \node[txt,anchor=west] at (\x+0.28,1.55) {52-G\n};
+    \draw[thick] (\x,-0.55) -- (\x,-0.85);
+    \draw[thick,fill=white] (\x-0.09,-0.85) rectangle (\x+0.09,-1.25);
+    \draw[thick] (\x,-1.25) -- (\x,-1.45);
+    \draw[thick] (\x-0.18,-1.45) -- (\x+0.18,-1.45) (\x-0.11,-1.52) -- (\x+0.11,-1.52) (\x-0.05,-1.59) -- (\x+0.05,-1.59);
+  }
+  \node[txt,anchor=east] at (-0.75,0) {Síncrono 3$\phi$, 60 Hz\\ \SgenNom~kVA, \Vgen~kV\\ fp \fpV, \nsel~rpm\\ \polos~polos};
+  \node[txt,anchor=west] at (6.75,0) {Ídem G1};
+  \node[txt,anchor=west,font=\tiny] at (0.2,-1.05) {R. neutro};
+  % ---------------- barra de generación
+  \draw[line width=2.2pt] (-1.2,\yB) -- (7.4,\yB) node[right,font=\scriptsize\bfseries] {Barra \Vgen~kV};
+  % ---------------- servicios auxiliares
+  \draw[thick] (\xS,\yB) -- (\xS,1.75);
+  \node[brk] at (\xS,2.15) {};
+  \draw[thick] (\xS,1.45) circle (0.3);
+  \draw[thick] (\xS,1.0) circle (0.3);
+  \draw[thick,-{Latex}] (\xS,0.7) -- (\xS,0.2);
+  \node[txt,anchor=east] at (\xS-0.4,1.22) {SS.AA.\\ \Vgen/0.38--0.22 kV};
+  % ---------------- transformador principal y salida de línea
+  \draw[thick] (\xT,\yB) -- (\xT,3.88);
+  \node[brk] at (\xT,3.2) {};
+  \node[txt,anchor=east] at (\xT-0.28,3.2) {52-T};
+  \draw[thick] (\xT,4.30) circle (0.42);
+  \draw[thick] (\xT,4.90) circle (0.42);
+  \node[txt,anchor=west] at (\xT+0.6,4.6) {Transformador elevador\\ \STrafo~MVA, \Vgen/\Vlin~kV\\ YNd11, ONAN};
+  \draw[thick] (\xT,5.32) -- (\xT,6.6);
+  % pararrayos 60 kV
+  \draw[thick] (\xT,5.62) -- (\xT-0.9,5.62) -- (\xT-0.9,5.45);
+  \draw[thick,fill=white] (\xT-0.98,5.45) rectangle (\xT-0.82,5.05);
+  \draw[thick] (\xT-0.9,5.05) -- (\xT-0.9,4.92);
+  \draw[thick] (\xT-1.08,4.92) -- (\xT-0.72,4.92) (\xT-1.01,4.85) -- (\xT-0.79,4.85) (\xT-0.95,4.78) -- (\xT-0.85,4.78);
+  \node[txt,anchor=east] at (\xT-1.05,5.25) {Pararrayos\\ \Vlin~kV};
+  % transformador de corriente y medición
+  \draw[thick] (\xT,5.92) circle (0.12);
+  \node[brk] at (\xT,6.3) {};
+  \node[txt,anchor=east] at (\xT-0.28,6.3) {52-L};
+  \draw[densely dashed] (\xT+0.12,5.92) -- (\xT+1.5,5.92);
+  \node[txt,draw,dashed,inner sep=1.6mm,anchor=west] at (\xT+1.5,5.92) {Medición comercial 0.2S\\ y relés de protección};
+  \draw[thick,-{Latex}] (\xT,6.6) -- (\xT,7.35) node[above,align=center,font=\scriptsize\bfseries]
+     {Línea \Vlin~kV hacia el punto de conexión\\(SET a definir con Electro Puno / COES)};
+\end{tikzpicture}
