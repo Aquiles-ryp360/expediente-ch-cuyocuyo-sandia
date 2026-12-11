@@ -1,0 +1,13 @@
+{
+"type": "FeatureCollection",
+"name": "fase2_peligros_ingemmet",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "nombre": "Deslizamiento activo Ayo", "nivel": "alto", "fuente": "INGEMMET A7805 (set-2026): deslizamiento rotacional y derrumbe, activo, peligro alto" }, "geometry": { "type": "Point", "coordinates": [ -69.4762, -14.3697 ] } },
+{ "type": "Feature", "properties": { "nombre": "Deslizamiento Tucosenco", "nivel": "medio", "fuente": "SAN-05: antiguo deslizamiento que represó el río; se reactiva por sectores" }, "geometry": { "type": "Point", "coordinates": [ -69.49298, -14.39049 ] } },
+{ "type": "Feature", "properties": { "nombre": "Zona crítica km 13.7-17.5", "nivel": "medio", "fuente": "Boletín C 77, n.° 1911: flujo de detritos y erosión de ladera; activo" }, "geometry": { "type": "Point", "coordinates": [ -69.47591, -14.38826 ] } },
+{ "type": "Feature", "properties": { "nombre": "Derrumbe Llajtapata", "nivel": "bajo", "fuente": "SAN-04" }, "geometry": { "type": "Point", "coordinates": [ -69.47815, -14.40198 ] } },
+{ "type": "Feature", "properties": { "nombre": "Derrumbe Iguapa", "nivel": "bajo", "fuente": "SAN-06" }, "geometry": { "type": "Point", "coordinates": [ -69.47792, -14.3781 ] } },
+{ "type": "Feature", "properties": { "nombre": "Derrumbe Chiguisia", "nivel": "bajo", "fuente": "SAN-08" }, "geometry": { "type": "Point", "coordinates": [ -69.47981, -14.3599 ] } }
+]
+}

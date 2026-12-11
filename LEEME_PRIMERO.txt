@@ -1,3 +1,6 @@
+NOTA (dic-2026): el proyecto cambió de sitio al río Inambari (PCH Inambari–Limbani). Leer AVANCE.md y PLANTEAMIENTO.md primero.
+Los PDF de esta carpeta son de la versión anterior hasta recompilar (falta texlive-langspanish).
+
 EXPEDIENTE TÉCNICO — PEQUEÑA CENTRAL HIDROELÉCTRICA CUYOCUYO–SANDIA (río Sandia, Puno)
 Universidad Nacional del Altiplano — EPIME — Curso: Centrales Hidroeléctricas — IX semestre
 Estudiante: DILMAR HUMBERTO SIGUAYRO COILA

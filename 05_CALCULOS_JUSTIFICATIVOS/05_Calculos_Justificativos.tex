@@ -1,6 +1,7 @@
 \documentclass[12pt]{article}
 \usepackage{../comun/estilo_expediente}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
 \graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
 \renewcommand{\Volumen}{Cálculos justificativos}
@@ -45,34 +46,54 @@ Seguridad eléctrica & CNE Suministro 2011 (R.M. 214-2011-MEM/DM); CNE Utilizaci
 \toprule
 \textbf{Parámetro} & \textbf{Valor} & \textbf{Origen}\\
 \midrule
-Cota de captación $Z_1$ & \ZcapV~m s.n.m. & Gabinete (DEM)\\
-Cota de eje de inyectores $Z_2$ & \ZcmV~m s.n.m. & Gabinete (DEM)\\
-Área de cuenca hasta captación & 410~km$^2$ & Gabinete\\
-Longitud de canal / tubería forzada & \Lcanal~m / \Ltub~m & Trazo preliminar\\
+Cresta del barraje $Z_1$ & \ZcapV~m s.n.m. & DEM GLO-30 (lecho + barraje)\\
+Piso de casa de máquinas $Z_2$ & \ZcmV~m s.n.m. & DEM GLO-30 (lecho + revancha)\\
+Área de cuenca hasta captación & \AcuencaV~km$^2$ & Delimitación sobre DEM (Vol.~13)\\
+Longitud de canal / tubería forzada & \Lcanal~m / \Ltub~m & Trazo sobre DEM 30~m, margen derecha\\
 Gravedad / densidad del agua & 9.81~m/s$^2$ / 1000~kg/m$^3$ & --\\
-Viscosidad cinemática (10~°C) & $1.31\times10^{-6}$~m$^2$/s & --\\
+Viscosidad cinemática (15~°C) & $1.31\times10^{-6}$~m$^2$/s & --\\
 Frecuencia del sistema & 60~Hz & SEIN\\
 Precio de referencia de la energía & \precioV~US\$/MWh & Tercera subasta RER (2013)\\
-Tasa de descuento / vida útil & \tasaV\% / \vidaV~años & Criterio LCE\\
+Tasa de descuento / vida útil & \tasaV\% / \vidaV~años & Art.~79 LCE / criterio\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 % =====================================================================
 \section{CÁLCULOS HIDROLÓGICOS}\label{sec:hidro}
-\subsection{Caudal medio por regionalización}
-\[
-\bar Q=\frac{C\,P\,A}{31.536\times10^6}=\frac{0.50(0.950)(410\times10^6)}{31.536\times10^6}=\boxed{6.18\ \text{m}^3/\text{s}}
-\]
-Con este caudal medio se construyó una serie referencial de caudales \textbf{diarios}
-(\anioIni--\anioFin, \nDias~días), con régimen mensual de vertiente oriental, variabilidad interanual,
-fluctuación diaria autocorrelacionada y crecidas en época de lluvias (código en el Vol.~13). Usar datos
-diarios, y no promedios mensuales, evita sobrestimar el caudal aprovechable en estiaje.
+\subsection{Información disponible y método}
+El río Inambari no tiene estación hidrométrica en la captación ni aguas arriba. La serie de caudales se
+\textbf{modeló} en tres pasos (código en el Vol.~13, \texttt{hidrologia\_fase2.py} e \texttt{hidrologia\_inambari.py}):
+\begin{enumerate}[nosep]
+\item \textbf{Cuenca.} Se delimitó sobre el DEM Copernicus GLO-30. Tiene $A=\AcuencaV$~km$^2$, altitud media de
+\zMedCuenca~m s.n.m., cauce principal de \LcauceKm~km y lluvia areal PISCO de \PmediaV~mm/año.
+\item \textbf{Caudal mensual 1981--2016.} Se ponderó por área la escorrentía de las subcuencas del producto
+\emph{PISCO\_HyM\_GR2M} v1.1 del SENAMHI que drenan a la captación, con lámina media de \RUgr~mm/año.
+\item \textbf{Forma diaria.} Se aplicó la relación día/mes de una serie GR4J modelada en la cuenca vecina del
+río Sandia (fase 2), que conserva el volumen de cada mes.
+\end{enumerate}
+GR2M no se calibró en esta cuenca. Su comparación con ríos aforados del altiplano (Ramis, Huancané, Ilave y Coata;
+Roche et al.) indica que puede sobrestimar en las cabeceras secas. Por eso se adoptan tres escenarios:
+\begin{table}[H]
+\centering\small
+\caption{Escenarios hidrológicos}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+\textbf{Escenario} & \textbf{$K$} & \textbf{$\bar Q$ (m$^3$/s)} & \textbf{Uso}\\
+\midrule
+Conservador & \Kcons & \QmedCons & Sensibilidad (cota inferior)\\
+\rowcolor{AzulFondo}Medio & \Kmed & \QmedMed & \textbf{Diseño}\\
+GR2M (SENAMHI) & 1.00 & \QmedGR & Sensibilidad (cota superior)\\
+\bottomrule
+\end{tabular}
+\end{table}
+El escenario medio da \QespMed~l/s/km$^2$, valor intermedio entre las cuencas altoandinas secas (4--6) y las
+cuencas de ceja de selva (más de 15).
 
 \subsection{Caudales medios mensuales}
 \begin{table}[H]
 \centering\small
-\caption{Caudales en la captación (m$^3$/s) -- serie referencial}
+\caption{Caudales en la captación (m$^3$/s), escenario medio \anioIni--\anioFin}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 \textbf{Mes} & \textbf{Medio} & \textbf{Mín. mensual} & \textbf{Máx. mensual} & \textbf{$Q_{eco}$} & \textbf{Disponible}\\
@@ -84,13 +105,21 @@ diarios, y no promedios mensuales, evita sobrestimar el caudal aprovechable en e
 \includegraphics[width=0.9\linewidth]{hidrograma.pdf}
 \caption{Hidrograma medio mensual, banda diaria p10--p90, caudal ecológico y caudal de diseño.}
 \end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{inambari_hidrologia.png}
+\caption{Escenarios hidrológicos: régimen mensual, curva de duración y caudales anuales.}
+\end{figure}
 
 \subsection{Caudal ecológico}
-Criterio provisional, hasta que la ANA lo fije con su metodología vigente:
+Según la R.J. 267-2019-ANA (art.~4 y Anexo~I, numeral 4.2), el caudal ecológico se determina \emph{mes a mes}.
+El método hidrológico toma como referencia el 15~\% del caudal medio mensual:
 \[
-Q_{eco,mes}=0.10\,\bar Q_{mes}\;\Rightarrow\;Q_{eco}=\QecoMin\ \text{a}\ \QecoMax\ \text{m}^3/\text{s},
+Q_{eco,mes}=0.15\,\bar Q_{mes}\;\Rightarrow\;Q_{eco}=\QecoMin\ \text{a}\ \QecoMax\ \text{m}^3/\text{s},
 \qquad Q_{disp}=Q_{río}-Q_{eco}
 \]
+Si el proyecto se clasifica como EIA-sd o EIA-d, la norma exige el método de simulación de hábitat
+(art.~6.1~b). En ese caso el 15~\% es solo un valor inicial y la AAA aprueba el definitivo. El proyecto incluye
+medición diaria aguas abajo de la captación y aguas arriba de la descarga (Anexo~I, numeral 8).
 
 \subsection{Curva de duración de caudales}
 \[
@@ -112,21 +141,26 @@ p_i=\frac{i}{N+1}\times100\%,\qquad N=\nDias\ \text{días}
 \end{table}
 
 \subsection{Caudales máximos de avenida}
-Las obras en el cauce (barraje, muros de encauzamiento, poza disipadora) se diseñan con la avenida de
-100~años. Se ajustó la distribución de Gumbel a los máximos diarios anuales y se convirtió a caudal
-instantáneo con el factor de Fuller.
+Se usaron tres métodos y se adoptó el mayor:
+\begin{enumerate}[nosep]
+\item \textbf{Hidrograma unitario triangular SCS.}
+\begin{itemize}[nosep]
+\item Tormenta de 24~h con distribución tipo~II.
+\item Lluvia máxima areal PISCO ajustada con Gumbel, multiplicada por 1.13 para pasar de día fijo a 24~h.
+\item Número de curva CN~=~\CNv; tiempo de concentración $t_c=\tcH$~h (California, $L=\LcauceKm$~km).
+\item Resultado: $Q_{100}=\QcienHU$~\mtres.
+\end{itemize}
+\item \textbf{Transposición regional.} Máximos diarios aforados del Coata y del Huancané (Roche et al.), con exponente
+de área 0.65 y factor de Fuller. Resultado: $Q_{100}=\QcienReg$~\mtres.
+\item \textbf{Gumbel sobre la serie diaria modelada, más Fuller.} Solo es indicativo, porque GR2M suaviza los picos.
+\end{enumerate}
 \[
-\alpha=\frac{\sqrt6\,s}{\pi}=\gumAlpha,\qquad u=\bar x-0.5772\,\alpha=\gumU
-\]
-\[
-Q_T=u+\alpha\,y_T,\quad y_T=-\ln\!\left[-\ln\!\left(1-\tfrac1T\right)\right]
-\]
-\[
-\text{Fuller: }\ \frac{Q_{inst}}{Q_{diario}}=1+\frac{2.66}{A^{0.3}}=1+\frac{2.66}{410^{0.3}}=\fuller
+\alpha=\frac{\sqrt6\,s}{\pi}=\gumAlpha,\qquad u=\bar x-0.5772\,\alpha=\gumU,\qquad
+Q_T=u+\alpha\,y_T,\quad \frac{Q_{inst}}{Q_{diario}}=1+\frac{2.66}{A^{0.3}}=\fuller
 \]
 \begin{table}[H]
 \centering\small
-\caption{Caudales de avenida (m$^3$/s), $\bar x=\gumMu$, $s=\gumSd$}
+\caption{Caudales de avenida de la serie modelada, Gumbel y Fuller (m$^3$/s), $\bar x=\gumMu$, $s=\gumSd$}
 \begin{tabular}{@{}cccc@{}}
 \toprule
 \textbf{$T$ (años)} & \textbf{$y_T$} & \textbf{$Q$ máx. diario} & \textbf{$Q$ instantáneo}\\
@@ -138,21 +172,34 @@ Q_T=u+\alpha\,y_T,\quad y_T=-\ln\!\left[-\ln\!\left(1-\tfrac1T\right)\right]
 $Q_{100}=\QcienV$~\mtres{} (diseño de bocatoma) \qquad $Q_{500}=\QquinV$~\mtres{} (verificación).
 \end{Caja}
 \begin{nota}
-Con una serie sintética las avenidas son solo un orden de magnitud. En el valle de Sandia son frecuentes
-los huaicos; el caudal de diseño definitivo debe obtenerse de registros de máximas, de precipitación máxima
-en 24~h (SENAMHI) con modelo lluvia--escorrentía, y de huellas de crecidas medidas en campo.
+Los tres métodos difieren hasta 3~veces, lo que muestra la incertidumbre de una cuenca sin registros. Antes del diseño
+definitivo se deben levantar huellas de crecidas en campo, instalar un limnígrafo y obtener la lluvia máxima de
+24~h de la estación Limbani (SENAMHI).
 \end{nota}
+
+\subsection{Sedimentos}
+No hay mediciones. Se adopta un rendimiento de 1\,500~t/km$^2$/año, dentro del rango de 500 a 5\,000 de las
+cuencas andino-amazónicas, lo que da unos \SedT~Mt/año de carga. La minería aurífera aguas arriba la aumenta y
+agrega partículas de cuarzo muy abrasivas para las cucharas Pelton. Esto lleva a adoptar:
+\begin{itemize}[nosep]
+\item un desarenador de dos naves con purga continua y partícula de diseño de \dpart~mm;
+\item recubrimiento de carburo de tungsteno (HVOF) en cucharas y agujas;
+\item un plan de muestreo de sedimentos en suspensión en el primer año de aforos.
+\end{itemize}
 
 \subsection{Caudal de diseño: optimización técnico-económica}
 Para cada caudal candidato se calcularon la potencia, la energía con la serie diaria, la inversión y el
 VAN a \vidaV~años y \tasaV\%:
+La inversión se calcula por componentes: el presupuesto original del Vol.~08 se reescala al sitio y a cada $Q_d$
+(canal por longitud y sección; tubería por peso de acero; equipos según $P^{0.7}$; línea de 138~kV de \LltV~km; mejora de la vía
+de acceso; obras civiles menores):
 \[
-I=c_{kW}\,P,\qquad c_{kW}=c_{ref}\left(\frac{P}{5000}\right)^{-0.20}\ (c_{ref}=\cref\ \text{US\$/kW})
+I(Q_d)=I_{canal}+I_{tubería}+I_{bocatoma}+I_{equipos}+I_{civil}+I_{línea}+I_{vía}
 \]
 \[
 VAN=\frac{E\,p-0.02\,I}{FRC}-I,\quad FRC=\crfV
 \]
-Se busca el máximo VAN dentro del rango técnico $Q_{60}$--$Q_{20}$ (\QdLo--\QdHi~\mtres).
+Se busca el máximo VAN dentro del rango técnico $Q_{60}$--$Q_{20}$ (\QdLo--\QdHi~\mtres), con la potencia limitada a \PmaxRER~MW para mantener la calificación RER (D.L.~1002, art.~3).
 
 \begin{table}[H]
 \centering\small
@@ -175,8 +222,8 @@ Se busca el máximo VAN dentro del rango técnico $Q_{60}$--$Q_{20}$ (\QdLo--\Qd
 Caudal de captación (con 10\% para purga): $Q_{cap}=1.10\,Q_d=\QcapV$~\mtres.
 \end{Caja}
 \begin{nota}
-El costo unitario de inversión es un supuesto paramétrico para fines académicos; el VAN definitivo se
-calculará con los metrados y el presupuesto (Vols. 07 y 08).
+El modelo de inversión por componentes sirve para optimizar $Q_d$. El VAN definitivo se calcula con los metrados
+y el presupuesto completos (Vols.~07 y 08).
 \end{nota}
 
 % =====================================================================
@@ -426,19 +473,22 @@ d_j=\sqrt{\frac{4Q_j}{\pi c_1}},\quad D_p=\frac{60u}{\pi n},\quad m=\frac{D_p}{d
 \tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_turbina.tex}
 \end{tabular}
 \end{table}
-\textbf{Criterio de elección:} grupo de eje horizontal (máximo 2 inyectores por rodete); entre las
-combinaciones que cumplen ambos criterios se elige la de \emph{mayor velocidad sincrónica} (generador y
-rodete más pequeños) y, a igual velocidad, la de más inyectores (mejor rendimiento a carga parcial). El
+\textbf{Criterio de elección:} se prefiere el eje horizontal, que admite como máximo 2 inyectores por rodete, si alguna
+combinación cumple ambos criterios. Si ninguna cumple, se pasa a eje vertical con el \emph{menor número de inyectores} que
+cumpla, y luego a la mayor velocidad sincrónica. Con $Q_u=\QdUnidad$~\mtres{} y $H_n=\HnV$~m, ninguna combinación de
+2 inyectores cumple $m\geq10$, por lo que se adopta \textbf{eje \ejeTurb} con \zsel{} inyectores. La Pelton vertical
+multichorro reparte el caudal en más chorros pequeños, tolera mejor la abrasión porque cada chorro lleva menos
+partículas, y conmuta inyectores con buen rendimiento a carga parcial. El
 diseño completo de la turbina (triángulos de velocidad, cucharas, inyector, eje, curvas y diagramas) está
 en el \textbf{Vol.~05-B}.
 
 \begin{Caja}[Turbina Pelton seleccionada (por unidad)]
-Eje horizontal, $z=\zsel$ inyectores, $n=\nsel$~rpm (\polos~polos), $n_s=\nssel$, $n_{s,j}=\nsjsel$.\\
+Eje \ejeTurb, $z=\zsel$ inyectores, $n=\nsel$~rpm (\polos~polos), $n_s=\nssel$, $n_{s,j}=\nsjsel$.\\
 Chorro $d_j=\djsel$~mm ($Q_j=\Qjet$~\mtres); rodete $D_p=\Dpsel$~m, $D_{ext}\approx\Dext$~m;
 \ncuch~cucharas de $B\times L\times T=\Bcuch\times\Lcuch\times\Tcuch$~mm; embalamiento $\approx$\nemb~rpm.
 \end{Caja}
 \textbf{Cota de instalación.} Nivel del río en la descarga para $Q_{100}$ (Manning, $b=\Bbarr$~m, $n=0.045$,
-$S=0.06$): $y=\ydesc$~m $\Rightarrow$ NAME $=\Zlecho+\ydesc=\NAMEdesc$~m s.n.m. El eje de inyectores a
+$S=\SrioPct$~\%): $y=\ydesc$~m $\Rightarrow$ NAME $=\Zlecho+\ydesc=\NAMEdesc$~m s.n.m. El piso de la casa de máquinas a
 \ZcmV~m s.n.m. queda \textbf{\revancha~m} por encima: la rueda Pelton no queda ahogada en avenidas.
 
 % =====================================================================
@@ -468,7 +518,7 @@ I_{BT}=\frac{S_T}{\sqrt3\,\Vgen\ \text{kV}}=\ITbt\ \text{A},\qquad I_{AT}=\frac{
 
 % =====================================================================
 \section{CORTOCIRCUITO (IEC 60909, método simplificado)}
-Base $S_b=100$~MVA. Potencia de cortocircuito de la red en 60~kV: \Sccred~MVA (supuesto, a confirmar con
+Base $S_b=100$~MVA. Potencia de cortocircuito de la red en la barra de \Vlin~kV de Ananea: \Sccred~MVA (supuesto, a confirmar con
 COES/Electro Puno). Línea de \LltV~km, $x=\xlkm$~$\Omega$/km; $Z_b=\Zbsesenta$~$\Omega$.
 \begin{table}[H]
 \centering\small
@@ -477,7 +527,7 @@ COES/Electro Puno). Línea de \LltV~km, $x=\xlkm$~$\Omega$/km; $Z_b=\Zbsesenta$~
 \textbf{Elemento} & \textbf{$x$ (p.u.)}\\
 \midrule
 Red equivalente $S_b/S_{cc}$ & \xred\\
-Línea 60~kV & \xlt\\
+Línea \Vlin~kV & \xlt\\
 Transformador $u_{cc}\,S_b/S_T$ & \xtr\\
 Generador ($x''_d=\xdpp$) & \xgen\ (2 en paralelo: \xgp)\\
 \bottomrule
@@ -487,7 +537,7 @@ Generador ($x''_d=\xdpp$) & \xgen\ (2 en paralelo: \xgp)\\
 Barra \Vgen~kV: $x_{eq}=\xeqsseis$~p.u.;\; $I''_k=\dfrac{\Ibsseis}{\xeqsseis}=\boxed{\Iccsseis\ \text{kA}}$
 ($S''_k=\Sccsseis$~MVA, $i_p=\ipsseis$~kA).\\[1mm]
 Barra \Vlin~kV (central): $I''_k=\boxed{\Iccsesenta\ \text{kA}}$.\\[1mm]
-$\Rightarrow$ Celdas de \Vgen~kV de 25~kA y equipos de 60~kV de 31.5~kA cubren holgadamente estos valores.
+$\Rightarrow$ Celdas de \Vgen~kV de 25~kA y equipos de 145~kV de 31.5~kA cubren holgadamente estos valores.
 \end{Caja}
 
 % =====================================================================
@@ -504,7 +554,7 @@ catálogo del fabricante; verificar con el producto ofertado.}
 
 \subsection{Línea de transmisión \Vlin~kV}
 \[
-I=\frac{P}{\sqrt3V\cos\varphi}=\Ilt\ \text{A};\quad\text{AAAC 120 mm}^2\ (\approx\ampAAAC\ \text{A})\ \checkmark
+I=\frac{P}{\sqrt3V\cos\varphi}=\Ilt\ \text{A};\quad\text{AAAC 240 mm}^2\ (\approx\ampAAAC\ \text{A})\ \checkmark
 \]
 \[
 \Delta V\%=\frac{\sqrt3\,I\,L\,(R\cos\varphi+X\sin\varphi)}{V}\times100=\boxed{\dvlt\%}<5\%\ \checkmark

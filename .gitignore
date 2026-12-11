@@ -1,0 +1,16 @@
+# Datos pesados y regenerables (ver PLANTEAMIENTO.md §6)
+13_GIS_Y_CODIGO_DE_CALCULO/datos/dem/*.tif
+13_GIS_Y_CODIGO_DE_CALCULO/datos/dem/region60.npz
+# Python
+__pycache__/
+*.pyc
+# Auxiliares de LaTeX
+*.aux
+*.log
+*.toc
+*.out
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk

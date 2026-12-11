@@ -1,0 +1,182 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores3.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores4.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores7.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Control, regulación y protecciones}
+\renewcommand{\VolNum}{05-C}
+
+\begin{document}
+\Caratula{VOLUMEN 05-C}{CONTROL, REGULACIÓN Y PROTECCIONES}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{OBJETIVO Y ALCANCE}
+Este volumen define y verifica, por cálculo y simulación, el sistema de control de la central:
+\begin{itemize}[nosep]
+\item regulación de velocidad y potencia de las turbinas Pelton;
+\item regulación de tensión (excitación);
+\item secuencias automáticas de arranque y parada;
+\item protecciones eléctricas y mecánicas;
+\item arquitectura SCADA y enlace con el COES.
+\end{itemize}
+El código es \texttt{calc/control.py} (Vol.~13). Los ajustes de protecciones son \textbf{preliminares}: el estudio de
+coordinación definitivo forma parte del estudio de pre-operatividad del COES.
+
+\subsection{Normas de referencia}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\textbf{Tema} & \textbf{Norma}\\
+\midrule
+Regulador de velocidad & IEC 61362 (especificación de sistemas de regulación); IEEE 1207 (aplicación de reguladores de turbinas hidráulicas)\\
+Control de pequeñas centrales & IEEE 1020; IEC 62006 (ensayos de recepción)\\
+Excitación & IEEE 421.1, 421.4, 421.5 (modelos)\\
+Protecciones & IEEE C37.102 (generador), C37.91 (transformador), C37.113 (líneas); IEC 60255\\
+Comunicaciones & IEC 61850 (subestación); IEC 60870-5-104 / ICCP (COES)\\
+Conexión al SEIN & Procedimientos técnicos del COES (PR-20 y los de regulación primaria y telecontrol; texto por verificar, Vol.~12)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{MODELO DINÁMICO DE LA UNIDAD}
+\subsection{Ecuaciones}
+Se usa el modelo no lineal clásico de turbina hidráulica con columna de agua rígida (IEEE, 1992), adaptado a la Pelton.
+En una Pelton el caudal depende de la apertura de las agujas $y$ y de la raíz de la carga en la tobera:
+\[
+T_w\frac{dq}{dt}=1-h,\qquad q=y\sqrt{h},\qquad P_m=q\,h\,(1-x_d)
+\]
+\[
+T_a\,\omega\frac{d\omega}{dt}=P_m-P_e-P_f,\qquad P_e=P_L\,[1+D(\omega-1)]
+\]
+donde $x_d$ es la posición del deflector (0~=~chorro sobre la rueda, 1~=~chorro desviado), $P_f$ las pérdidas mecánicas y
+$D=1$ la autorregulación de la carga. Los tiempos característicos son:
+\[
+T_w=\frac{L\,V}{g\,H_n}=\CTw\ \text{s},\qquad
+T_a=\frac{J\,\omega_0^2}{P}=\frac{\CJ\times10^3\,\omega_0^2}{P_u}=\CTa\ \text{s},\qquad \frac{T_a}{T_w}=\CTaTw
+\]
+La inercia $J=\CJ$~t·m$^2$ es la del generador más el rodete (Vol.~05-B). La relación $T_a/T_w\gg4$ indica que la
+regulación será muy estable y que no hace falta volante.
+
+\subsection{Regulador de velocidad (PID digital)}
+El regulador es un PI con estatismo permanente $b_p$ y ajuste de Hovey (1962) para operación en isla:
+\[
+b_t=2.6\frac{T_w}{T_a}=\Cbt,\qquad T_d=5\,T_w=\CTd\ \text{s},\qquad K_p=\frac1{b_t}=\CKp,\qquad K_i=\frac1{b_t T_d}=\CKi\ \text{s}^{-1}
+\]
+\begin{table}[H]
+\centering\small
+\caption{Parámetros del lazo de regulación}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Estatismo permanente $b_p$ & \Cbp~\%\\
+Constante del servomotor de agujas $T_g$ & \CTg~s\\
+Tiempo de cierre / apertura plena de agujas & \CTcierre{} / 20~s (limita el golpe de ariete, Vol.~05)\\
+Tiempo de actuación del deflector & \CTdefl~s\\
+Antiwindup & Integración condicional (las agujas saturan en 0 y 1)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{SIMULACIONES}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{c_simulaciones.pdf}
+\caption{a) Escalón de carga en isla; b) rechazo total de carga; c) regulación primaria conectada al SEIN.}
+\end{figure}
+\begin{Caja}[Resultados]
+\textbf{a) Operación en isla, +10~\% de carga:} la frecuencia baja a \CfNadir~Hz ($\Delta f$ = \CdfNadir~Hz) y se estabiliza
+en \CtEst~s en \CfFin~Hz, según el estatismo.\\[1mm]
+\textbf{b) Rechazo total de carga a plena potencia:} el deflector desvía el chorro en \CTdefl~s y la velocidad máxima es
+\CnMax~rpm (+\CnMaxPct~\%), muy por debajo del 15~\% que dispara la protección 12. Las agujas cierran en \CTcierre~s
+(sobrepresión de Michaud de \dHmich~m, Vol.~05); luego el regulador vuelve a la apertura de vacío y el grupo se estabiliza en
+la velocidad nominal.\\[1mm]
+\textbf{c) Regulación primaria:} ante una caída de 0.3~Hz en el SEIN la unidad aporta +\CdP~\% de su potencia (teórico
+$\Delta P=\Delta f/(f\,b_p)$ = \CdPteo~\%). Alcanza el 90~\% en \Ct90~s, limitado por la apertura lenta de agujas que exige
+el golpe de ariete.
+\end{Caja}
+
+% =====================================================================
+\section{REGULACIÓN DE TENSIÓN Y EXCITACIÓN}
+Cada generador tiene \textbf{excitación sin escobillas (brushless)}: excitatriz de CA con diodos giratorios, alimentada por un
+regulador automático de tensión (AVR) digital redundante, con los siguientes lazos y limitadores:
+\begin{itemize}[nosep]
+\item modos: tensión (AVR), potencia reactiva, factor de potencia y manual (FCR);
+\item limitadores de sobreexcitación (OEL), subexcitación (UEL) y V/Hz;
+\item estabilizador de sistema de potencia (PSS, tipo PSS2B de IEEE 421.5), si el estudio de estabilidad del COES lo pide;
+\item modelo IEEE 421.5 (AC8B o ST4B) para los estudios del COES.
+\end{itemize}
+Capacidad: operación continua entre fp 0.90 inductivo y 0.95 capacitivo, con $S$ = \SgenNom~kVA.
+
+% =====================================================================
+\section{SECUENCIAS AUTOMÁTICAS}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{c_secuencias.pdf}
+\caption{Diagrama de estados de la unidad.}
+\end{figure}
+\begin{itemize}[nosep]
+\item \textbf{Arranque}: el PLC verifica los permisivos (servicios auxiliares, aceite, refrigeración, frenos, nivel en la
+cámara de carga y válvula de bypass). Iguala presiones, abre la válvula esférica, abre el inyector~1 al 10~\% y lleva el grupo a
+velocidad nominal. Excita al 95~\% de la velocidad, sincroniza con la función 25 y toma carga en rampa.
+\item \textbf{Conmutación de inyectores}: según el caudal disponible, la unidad opera con 1, 2 o \zsel{} inyectores
+(Vol.~05-B). En estiaje opera una sola unidad.
+\item \textbf{Parada normal}: descarga en rampa, apertura del interruptor 52G, cierre de agujas y frenado por contrachorro.
+\item \textbf{Parada rápida} (disparo eléctrico, relé 86E): deflector inmediato y cierre de agujas en \CTcierre~s.
+\item \textbf{Parada de emergencia} (disparo mecánico, relé 86M): sobrevelocidad de 125~\%, falla de cojinetes o de aceite.
+Actúan el deflector, el cierre de la válvula esférica por contrapeso y el contrachorro.
+\item \textbf{Obras de toma}: un PLC propio controla las compuertas de captación y de limpia, la purga del desarenador, el nivel
+de la cámara de carga y el \textbf{caudal ecológico}, con medición diaria según la R.J. 267-2019-ANA.
+\end{itemize}
+
+% =====================================================================
+\section{PROTECCIONES}
+\subsection{Transformadores de medida}
+TC de generador \CTg/1~A ($I_n$ = \CIg~A); TT de generador $\CVTRg/\sqrt3\,/\,0.11/\sqrt3$~kV.
+TC de línea \CTl/1~A ($I_n$ = \CIlt~A en \Vlin~kV); TT de línea $\CVTRl/\sqrt3\,/\,0.11/\sqrt3$~kV.
+Impedancia de la línea: $Z_L=(\CZlR+j\,\CZlX)$~$\Omega$, $|Z_L|$ = \CZl~$\Omega$ (AAAC 240~mm$^2$, \Lltreal~km).
+La impedancia base del generador es $Z_b$ = \CZbg~$\Omega$.
+
+\subsection{Ajustes preliminares}
+\begin{center}\small
+\begin{longtable}{@{}p{1.4cm}p{4.2cm}p{6.2cm}p{3.0cm}@{}}
+\caption{Funciones de protección y ajustes preliminares}\\
+\toprule
+\textbf{ANSI} & \textbf{Función} & \textbf{Ajuste} & \textbf{Temporización}\\
+\midrule\endfirsthead
+\toprule
+\textbf{ANSI} & \textbf{Función} & \textbf{Ajuste} & \textbf{Temporización}\\
+\midrule\endhead
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_c_protecciones.tex}
+\end{longtable}
+\end{center}
+\begin{nota}
+Las reactancias del generador ($x_d$, $x'_d$, $x''_d$) son valores típicos de catálogo y se reemplazarán por las del fabricante.
+Los umbrales de frecuencia y tensión deben coincidir con los procedimientos del COES vigentes y con el estudio de rechazo de
+carga del área.
+\end{nota}
+
+% =====================================================================
+\section{ARQUITECTURA SCADA Y COMUNICACIONES}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{c_scada.pdf}
+\caption{Arquitectura del sistema de control.}
+\end{figure}
+La comunicación con el COES usa ICCP o IEC 60870-5-104 por el cable OPGW de la línea, con respaldo satelital. El tiempo se
+sincroniza por GPS. La ciberseguridad sigue el esquema de zonas y conductos de IEC 62443, con firewall entre el SCADA y las
+redes externas.
+
+\section{CONCLUSIONES}
+\begin{enumerate}[nosep]
+\item La unidad tiene una gran reserva de estabilidad ($T_a/T_w$ = \CTaTw). El regulador PI de Hovey da una respuesta en isla
+bien amortiguada, sin volante de inercia.
+\item El deflector limita la sobrevelocidad por rechazo total a +\CnMaxPct~\% sin cerrar bruscamente las agujas: la presión en
+la tubería no supera la de diseño.
+\item Con un estatismo de \Cbp~\% la central cumple la regulación primaria esperada. Los tiempos de respuesta deben contrastarse
+con el procedimiento COES aplicable (requisito NOR-ELEC-03 del Vol.~12).
+\end{enumerate}
+\end{document}

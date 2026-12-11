@@ -1,6 +1,6 @@
 % =====================================================================
 %  VOL. 10 — PLANOS (láminas A3 con marco y cajetín)
-%  PCH Cuyocuyo–Sandia — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
+%  PCH Inambari–Limbani — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
 % =====================================================================
 \documentclass{article}
 \usepackage[utf8]{inputenc}
@@ -18,6 +18,8 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores6.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores3.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores4.tex}
@@ -104,7 +106,7 @@
 \newpage}
 
 \newcommand{\NotasGen}{Expediente académico. Coordenadas UTM WGS84 zona 19 S; cotas en m s.n.m.; dimensiones en mm salvo indicación.
-Datos hidrológicos referenciales (regionalización); cotas y trazos de gabinete, a validar con topografía y geotecnia.}
+Caudales modelados (GR2M SENAMHI, sin aforos); cotas y trazos sobre DEM Copernicus de 30~m, a validar con topografía y geotecnia.}
 
 \begin{document}
 
@@ -120,11 +122,11 @@ Lámina & Título & Escala\\
 \midrule
 L-00 & Índice de láminas y datos generales & S/E\\
 PU-01 & Plano de ubicación y localización & Indicada\\
-PG-01 & Planta general de obras, trazo de la LT 60 kV y perfil longitudinal & Indicada\\
+PG-01 & Planta general de obras, trazo de la LT 138 kV y perfil longitudinal & Indicada\\
 PH-01 & Obras hidráulicas: secciones típicas & 1:100 / 1:50 / 1:250\\
-PT-01 & Turbina Pelton: rodete (vista frontal, corte y modelo 3D) & 1:10\\
-PT-02 & Turbina Pelton: cuchara (vista y cortes) & 1:4\\
-PT-03 & Turbina Pelton: inyector, tobera y aguja & 1:10 / 1:4\\
+PT-01 & Turbina Pelton: rodete (vista frontal, corte y modelo 3D) & \EscRod\\
+PT-02 & Turbina Pelton: cuchara (vista y cortes) & \EscCuch\\
+PT-03 & Turbina Pelton: inyector, tobera y aguja & \EscIny\\
 PT-04 & Turbina Pelton: diagramas de diseño y selección & S/E\\
 PM-01 & Casa de máquinas: disposición general (planta y corte) & 1:200\\
 PE-01 & Diagrama unifilar y sistema eléctrico & S/E\\
@@ -144,7 +146,7 @@ Turbinas & 2 Pelton, \zsel~iny., \nsel~rpm\\
 Generadores & 2 $\times$ \SgenNom~kVA, \Vgen~kV\\
 Transformador & \STrafo~MVA, \Vgen/\Vlin~kV\\
 Tubería forzada & $\varnothing$\DV~m, L = \Ltub~m\\
-Línea de transmisión & 60 kV, \Lltreal~km, \nEstr~estructuras\\
+Línea de transmisión & 138 kV, \Lltreal~km, \nEstr~estructuras\\
 Inversión total (con IGV) & S/ \presTOT~millones\\
 \bottomrule
 \end{tabular}\par\vspace{8mm}
@@ -159,9 +161,9 @@ Inversión total (con IGV) & S/ \presTOT~millones\\
 verificarse en el GeoVisor del SERNANP. El eje del río es aproximado.}
 
 % =====================================================================
-\Lamina{PG-01}{PLANTA GENERAL DE OBRAS, TRAZO DE LA LT 60 kV Y PERFIL LONGITUDINAL}{INDICADA}{\includegraphics[width=390mm,height=220mm]{map_planta_A3.pdf}}%
+\Lamina{PG-01}{PLANTA GENERAL DE OBRAS, TRAZO DE LA LT 138 kV Y PERFIL LONGITUDINAL}{INDICADA}{\includegraphics[width=390mm,height=220mm]{map_planta_A3.pdf}}%
 {\NotasGen\par Canal con pendiente 0.001 y progresivas cada 500 m. Tubería forzada de acero ASTM A36 en 4 tramos de espesor.
-LT 60 kV: \nEstr~estructuras (vano medio \vanoMed~m); planilla completa en el Vol.~06.}
+LT 138 kV: \nEstr~estructuras (vano medio \vanoMed~m); planilla completa en el Vol.~06.}
 
 % =====================================================================
 \Lamina{PH-01}{OBRAS HIDRÁULICAS: SECCIONES TÍPICAS (BARRAJE, CANAL, DESARENADOR, CÁMARA DE CARGA)}{1:100 / 1:50 / 1:250}{\includegraphics[width=390mm,height=220mm]{pl_secciones.pdf}}%
@@ -169,17 +171,17 @@ LT 60 kV: \nEstr~estructuras (vano medio \vanoMed~m); planilla completa en el Vo
 Concreto f'c 210--280 kg/cm$^2$, acero fy 4200 kg/cm$^2$.}
 
 % =====================================================================
-\Lamina{PT-01}{TURBINA PELTON: RODETE -- VISTA FRONTAL, CORTE A-A Y MODELO 3D}{1:10}{\includegraphics[width=390mm,height=220mm]{pl_rodete.pdf}}%
+\Lamina{PT-01}{TURBINA PELTON: RODETE -- VISTA FRONTAL, CORTE A-A Y MODELO 3D}{\EscRod}{\includegraphics[width=390mm,height=220mm]{pl_rodete.pdf}}%
 {\NotasGen\par Diseño hidráulico según el Vol.~05-B: $c_1 = 0.98\sqrt{2gH_n}$ = \Tcuno~m/s, $k_u$ = 0.46, $D_p$ = \Dpsel~m, \Tzb~cucharas.
 Rodete de fundición integral en acero inoxidable martensítico CA6NM; equilibrado dinámico grado G2.5 (ISO 21940).}
 
 % =====================================================================
-\Lamina{PT-02}{TURBINA PELTON: CUCHARA -- VISTA FRONTAL Y CORTES}{1:4}{\includegraphics[width=390mm,height=220mm]{pl_cuchara.pdf}}%
+\Lamina{PT-02}{TURBINA PELTON: CUCHARA -- VISTA FRONTAL Y CORTES}{\EscCuch}{\includegraphics[width=390mm,height=220mm]{pl_cuchara.pdf}}%
 {\NotasGen\par Proporciones respecto al diámetro del chorro $d_0$ = \Tdcero~mm. Superficie interior pulida; el perfil definitivo
 lo fija el fabricante mediante CFD y ensayo de modelo (IEC 60193).}
 
 % =====================================================================
-\Lamina{PT-03}{TURBINA PELTON: INYECTOR, TOBERA, AGUJA, DEFLECTOR Y SERVOMOTOR}{1:10 / DETALLE 1:4}{\includegraphics[width=390mm,height=220mm]{pl_inyector.pdf}}%
+\Lamina{PT-03}{TURBINA PELTON: INYECTOR, TOBERA, AGUJA, DEFLECTOR Y SERVOMOTOR}{\EscIny}{\includegraphics[width=390mm,height=220mm]{pl_inyector.pdf}}%
 {\NotasGen\par La aguja se muestra abierta (carrera máxima \Tsmax~mm) y cerrada en trazos. El deflector desvía el chorro en
 \Ttdefl~s ante rechazo de carga, mientras la aguja cierra lentamente en \Ttcierre~s para limitar el golpe de ariete.}
 
@@ -203,7 +205,7 @@ El diagrama de colina es una estimación teórica; el definitivo lo entrega el f
 
 % =====================================================================
 \Lamina{PM-01}{CASA DE MÁQUINAS: DISPOSICIÓN GENERAL DE EQUIPOS (PLANTA Y CORTE A-A)}{1:200}{\includegraphics[width=390mm,height=220mm]{pl_casa_maquinas.pdf}}%
-{\NotasGen\par Grupos de eje horizontal: turbina Pelton de 2 inyectores + generador síncrono de \SgenNom~kVA (D = \GDg~m, L = \GLg~m).
+{\NotasGen\par Grupos de eje vertical: turbina Pelton de \zsel{} inyectores + generador síncrono de \SgenNom~kVA (D = \GDg~m, L = \GLg~m).
 Puente grúa de 20 t para la pieza más pesada ($\approx$\Gmrotor~t). Volante de inercia según el Vol.~05-B.}
 
 % =====================================================================
@@ -220,8 +222,8 @@ Puente grúa de 20 t para la pieza más pesada ($\approx$\Gmrotor~t). Volante de
 Generadores & 2 $\times$ \SgenNom~kVA, \Vgen~kV, fp \fpV, \nsel~rpm\\
 Celdas MT & Metal-clad 12 kV, 25 kA (I$''_k$ = \Iccsseis~kA)\\
 Transformador & \STrafo~MVA, \Vgen/\Vlin~kV, YNd11, ONAN, $u_{cc}$ = \ucc\,\%\\
-Patio 60 kV & Interruptor SF$_6$ 72.5 kV / 31.5 kA (I$''_k$ = \Iccsesenta~kA)\\
-Línea & 60 kV, AAAC 120 mm$^2$, \Lltreal~km, $\Delta V$ = \dvlt\,\%\\
+Patio 138 kV & Interruptor SF$_6$ 145 kV / 31.5 kA (I$''_k$ = \Iccsesenta~kA)\\
+Línea & 138 kV, AAAC 240 mm$^2$, \Lltreal~km, $\Delta V$ = \dvlt\,\%\\
 SS.AA. & \Sssstd~kVA, \Vgen/0.38--0.22 kV; 110 Vcc, \Ahstd~Ah\\
 Puesta a tierra & Malla \Lx$\times$\Ly~m, $R_g$ = \Rg~$\Omega$\\
 \bottomrule

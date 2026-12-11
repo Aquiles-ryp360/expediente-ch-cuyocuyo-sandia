@@ -1,6 +1,6 @@
 """
 PLANOS DE DISEÑO DE LA TURBINA PELTON (dibujos a escala para láminas A3)
-PCH Cuyocuyo–Sandia — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
+PCH Inambari–Limbani — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
 
 Lee : resultados/turbina.json (generado por turbina_pelton.py), resultados/resultados.json
 Salida (figuras/):
@@ -46,6 +46,12 @@ D_hub = 1.8 * deje
 
 
 # ---------------------------------------------------------------- utilidades de dibujo
+# factores de escala de las láminas (referencia: rodete de Dp = 1 261 mm dibujado a 1:10 y cuchara a 1:4)
+_r = Dp / 1261.0
+KR = 1.0 if _r <= 1.05 else (1.5 if _r <= 1.55 else 2.0)        # 1:10, 1:15 o 1:20
+KC = 1.0 if _r <= 1.05 else (1.25 if _r <= 1.3 else (1.5 if _r <= 1.55 else 2.0))   # 1:4, 1:5, 1:6 o 1:8
+
+
 def ejes_escala(fig, x_mm, y_mm, w_mm, h_mm, xmin, ymin, esc):
     """Ejes cuyo contenido queda a escala 1:esc en el papel (unidades de datos = mm reales)."""
     ax = fig.add_axes([x_mm / W_MM, y_mm / H_MM, w_mm / W_MM, h_mm / H_MM])
@@ -226,9 +232,9 @@ def render_3d(fname="t_rodete_3d.png", elev=22, azim=-40, chorros=True):
 
 # ================================================================= PT-01 RODETE
 def lamina_rodete():
-    esc = 10.0
+    esc = 10.0 * KR; k = KR                     # escala normalizada según el tamaño del rodete
     fig = plt.figure(figsize=(W_MM * MM, H_MM * MM))
-    ax = ejes_escala(fig, 6, 8, 206, 206, -1180, -1060, esc)
+    ax = ejes_escala(fig, 6, 8, 206, 206, -1180 * k, -1060 * k, esc)
     th = np.linspace(0, 2 * np.pi, 400)
     Rc = r1 + 330
     ax.plot(Rc * np.cos(th), Rc * np.sin(th), color=GR, lw=0.6, ls="--")
@@ -245,16 +251,18 @@ def lamina_rodete():
         ax.add_patch(Polygon(P, closed=True, fc="#c9d3dd", ec="k", lw=0.6, zorder=3))
         ax.plot(lab[:, 0], lab[:, 1], color="#55606b", lw=0.4, zorder=4)
     ax.plot(Rp * np.cos(th), Rp * np.sin(th), ls=CL, lw=0.5, color=ROJ, zorder=5)
-    linea_centro(ax, (-1150, 0), (870, 0)); linea_centro(ax, (0, -1040), (0, 990))
+    linea_centro(ax, (-1150 * KR, 0), (870 * KR, 0)); linea_centro(ax, (0, -1040 * KR), (0, 990 * KR))
     # chorros e inyectores
-    for (p0, p1_, nom) in [((-1060, -Rp), (60, -Rp), "1"), ((-Rp, 880), (-Rp, -60), "2")]:
-        p0, p1_ = np.array(p0, float), np.array(p1_, float)
+    zj = int(T["z"]); Lch = 1.30 * Rp
+    for kj in range(zj):                                    # chorros tangentes al círculo Pelton, repartidos uniformemente
+        a = -math.pi / 2 + 2 * math.pi * kj / zj; tp_ = np.array([Rp * math.cos(a), Rp * math.sin(a)]); tg = np.array([math.sin(a), -math.cos(a)])
+        p1_ = tp_ + tg * 60; p0 = tp_ - tg * Lch; nom = str(kj + 1)
         u = (p1_ - p0) / np.hypot(*(p1_ - p0)); n = np.array([-u[1], u[0]])
         ax.add_patch(Polygon([p0 + n * d0 / 2, p1_ + n * d0 / 2, p1_ - n * d0 / 2, p0 - n * d0 / 2], fc=AGUA, ec="#1e6fb0",
                              lw=0.5, alpha=0.85, zorder=6))
         base = p0 - u * 120
         ax.add_patch(Polygon([base + n * 150, p0 + n * dt / 2, p0 - n * dt / 2, base - n * 150], fc="#8d99a6", ec="k", lw=0.6, zorder=7))
-        ax.text(*(p0 + u * 160 + n * (-130 if nom == "1" else 140)), f"Chorro {nom}", fontsize=6.2, color="#1e6fb0",
+        ax.text(*(p0 + u * 160 + n * (-130)), f"Chorro {nom}", fontsize=6.2, color="#1e6fb0",
                 ha="center", rotation=0, zorder=8)
         ax.text(*(base + n * 185), f"Inyector {nom}", fontsize=6.2, ha="center", zorder=8)
     # sentido de giro (cuadrante inferior derecho)
@@ -268,18 +276,18 @@ def lamina_rodete():
     diam(ax, (0, 0), Rp, 58, f"Ø{Dp:.0f} (Dp, círculo Pelton)", esc)
     diam(ax, (0, 0), r1, 76, f"Ø{Dext:.0f} (exterior)", esc, ext=10)
     diam(ax, (0, 0), r0, 32, f"Ø{Ddisc:.0f} (disco)", esc, ext=30)
-    cota(ax, (-1000, -Rp + d0 / 2), (-1000, -Rp - d0 / 2), -6, f"Ø{d0:.0f}", esc)
-    ax.text(-80, -1050, "VISTA FRONTAL (axial) — ESC. 1:10", fontsize=8.5, weight="bold", ha="center", va="bottom")
-    ax.text(-1160, 520, f"{zb} cucharas a {360/zb:.2f}°\nGiro antihorario\nvisto desde el\nlado del generador", fontsize=6.4, ha="left", va="top")
-    for yy, va in ((975, "top"), (-985, "bottom")):
-        ax.text(840, yy, "A", fontsize=10, weight="bold", ha="center", va=va, color=ROJ)
-    linea_centro(ax, (840, -930), (840, 920), lw=0.9, color=ROJ)
+    cota(ax, (-1000 * k, -Rp + d0 / 2), (-1000 * k, -Rp - d0 / 2), -6, f"Ø{d0:.0f}", esc)
+    ax.text(-80 * k, -1050 * k, f"VISTA FRONTAL (axial) — ESC. 1:{esc:g}", fontsize=8.5, weight="bold", ha="center", va="bottom")
+    ax.text(-1160 * k, 520 * k, f"{zb} cucharas a {360/zb:.2f}°\nGiro antihorario\nvisto desde el\nlado del generador", fontsize=6.4, ha="left", va="top")
+    for yy, va in ((975 * k, "top"), (-985 * k, "bottom")):
+        ax.text(840 * k, yy, "A", fontsize=10, weight="bold", ha="center", va=va, color=ROJ)
+    linea_centro(ax, (840 * k, -930 * k), (840 * k, 920 * k), lw=0.9, color=ROJ)
 
     # --- corte A-A (meridional)
-    ax2 = ejes_escala(fig, 214, 16, 92, 198, -560, -990, esc)
+    ax2 = ejes_escala(fig, 214, 16, 92, 198, -560 * k, -990 * k, esc)
     xh = 1.2 * edisc
-    ax2.add_patch(Polygon([(-560, -deje / 2), (xh + 60, -deje / 2), (xh + 60, deje / 2), (-560, deje / 2)], fc="#dfe4ea", ec="k", lw=0.6))
-    linea_centro(ax2, (-560, 0), (xh + 170, 0))
+    ax2.add_patch(Polygon([(-560 * k, -deje / 2), (xh + 60, -deje / 2), (xh + 60, deje / 2), (-560 * k, deje / 2)], fc="#dfe4ea", ec="k", lw=0.6))
+    linea_centro(ax2, (-560 * k, 0), (xh + 170, 0))
     ax2.add_patch(Rectangle((xh, -0.62 * deje), 70, 1.24 * deje, fc="#c8ced6", ec="k", lw=0.6))
     for sg in (1, -1):
         hub = [(-xh, sg * deje / 2), (xh, sg * deje / 2), (xh, sg * D_hub / 2), (edisc / 2, sg * D_hub / 2),
@@ -303,9 +311,9 @@ def lamina_rodete():
     cota(ax2, (-B / 2, r1), (B / 2, r1), 7, f"B = {B:.0f}", esc)
     cota(ax2, (-edisc / 2, -D_hub / 2 - 60), (edisc / 2, -D_hub / 2 - 60), 0, f"{edisc:.0f}", esc)
     cota(ax2, (B / 2 + 10, 0), (B / 2 + 10, Rp), 12, f"Dp/2 = {Rp:.0f}", esc)
-    cota(ax2, (-540, -deje / 2), (-540, deje / 2), -4, f"Ø{deje:.0f}", esc)
-    ax2.text(-80, -970, "CORTE A-A — ESC. 1:10", fontsize=8.5, weight="bold", ha="center", va="bottom")
-    ax2.text(-520, deje / 2 + 20, "Eje AISI 4140", fontsize=5.8)
+    cota(ax2, (-540 * k, -deje / 2), (-540 * k, deje / 2), -4, f"Ø{deje:.0f}", esc)
+    ax2.text(-80 * k, -970 * k, f"CORTE A-A — ESC. 1:{esc:g}", fontsize=8.5, weight="bold", ha="center", va="bottom")
+    ax2.text(-520 * k, deje / 2 + 20, "Eje AISI 4140", fontsize=5.8)
     ax2.text(xh + 10, -0.62 * deje - 30, "Tuerca\nde fijación", fontsize=5.6, va="top")
     ax2.text(-B / 2 - 20, r0 + 0.45 * L, "Cuchara", fontsize=5.8, ha="right")
     ax2.text(-edisc / 2 - 20, 0.5 * (D_hub / 2 + r0), "Disco", fontsize=5.8, ha="right")
@@ -313,7 +321,7 @@ def lamina_rodete():
     img = plt.imread(FIG / "t_rodete_3d.png")
     axi = fig.add_axes([306 / W_MM, 100 / H_MM, 82 / W_MM, 112 / H_MM]); axi.imshow(img); axi.axis("off")
     axi.set_title("VISTA ISOMÉTRICA (modelo 3D)", fontsize=7, weight="bold", pad=1)
-    filas = [["Tipo", "Pelton eje horizontal"], ["Nº de chorros / cucharas", f"{T['z']} / {zb}"],
+    filas = [["Tipo", f"Pelton eje {'vertical' if int(T['z']) > 2 else 'horizontal'}"], ["Nº de chorros / cucharas", f"{T['z']} / {zb}"],
              ["Diámetro Pelton Dp", f"{Dp:.0f} mm"], ["Diámetro exterior", f"{Dext:.0f} mm"],
              ["Diámetro del chorro d0", f"{d0:.1f} mm"], ["Relación Dp/d0", f"{Dp/d0:.2f}"],
              ["Velocidad nominal", f"{T['n']:.1f} rpm"], ["Embalamiento", f"{T['n_emb']:.0f} rpm"],
@@ -332,10 +340,10 @@ def perfil_ancho(y):
 
 
 def lamina_cuchara():
-    esc = 4.0
+    esc = 4.0 * KC; k = KC
     fig = plt.figure(figsize=(W_MM * MM, H_MM * MM))
     # ---------------- vista frontal (desde el chorro)
-    ax = ejes_escala(fig, 8, 26, 140, 186, -280, -250, esc)
+    ax = ejes_escala(fig, 8, 26, 140, 186, -280 * k, -250 * k, esc)
     y = np.linspace(0, L, 120)
     w = perfil_ancho(y)
     # escotadura en la punta
@@ -377,7 +385,7 @@ def lamina_cuchara():
     cota(ax, (-B / 2 - 5, 0), (-B / 2 - 5, L), -9, f"L = {L:.0f}", esc)
     cota(ax, (-a_esc / 2, L), (a_esc / 2, L), 4, f"a = {a_esc:.0f}", esc)
     cota(ax, (B / 2 + 5, yb), (B / 2 + 5, L), 8, f"e = {e_esc:.0f}", esc)
-    ax.text(0, -0.46 * L, "VISTA FRONTAL (desde el chorro) — ESC. 1:4", fontsize=8, weight="bold", ha="center")
+    ax.text(0, -0.46 * L, f"VISTA FRONTAL (desde el chorro) — ESC. 1:{esc:g}", fontsize=8, weight="bold", ha="center")
     ax.annotate("Arista central\n(divisor)", xy=(0, 0.35 * L), xytext=(-0.62 * B, 0.20 * L), fontsize=5.8,
                 arrowprops=dict(arrowstyle="-", lw=0.5))
     ax.annotate("Escotadura", xy=(0, yb + 6), xytext=(0.30 * B, L + 18), fontsize=5.8, arrowprops=dict(arrowstyle="-", lw=0.5))
@@ -541,15 +549,15 @@ def _dibujar_inyector(ax, esc, detalle=False):
 
 def lamina_inyector():
     fig = plt.figure(figsize=(W_MM * MM, H_MM * MM))
-    esc = 10.0
-    ax = ejes_escala(fig, 6, 30, 206, 182, -1400, -660, esc)
+    esc = 10.0 * KR; k = KR
+    ax = ejes_escala(fig, 6, 30, 206, 182, -1400 * k, -660 * k, esc)
     g_ = _dibujar_inyector(ax, esc)
-    ax.text(-480, -650, "CORTE LONGITUDINAL DEL INYECTOR — ESC. 1:10", fontsize=8.5, weight="bold", ha="center", va="bottom")
+    ax.text(-480 * k, -650 * k, f"CORTE LONGITUDINAL DEL INYECTOR — ESC. 1:{esc:g}", fontsize=8.5, weight="bold", ha="center", va="bottom")
     # detalle C (1:4)
-    e2 = 4.0
-    axd = ejes_escala(fig, 214, 108, 172, 104, -470, -200, e2)
+    e2 = 4.0 * KC
+    axd = ejes_escala(fig, 214, 108, 172, 104, -470 * KC, -200 * KC, e2)
     g = _dibujar_inyector(axd, e2, detalle=True)
-    linea_centro(axd, (-470, 0), (g["xj1"] + 20, 0))
+    linea_centro(axd, (-470 * KC, 0), (g["xj1"] + 20, 0))
     cota(axd, (0, -dt / 2), (0, dt / 2), 10, f"Ø{dt:.1f} (boca)", e2)
     cota(axd, (200, -d0 / 2), (200, d0 / 2), 6, f"Ø{d0:.1f} (chorro)", e2)
     cota(axd, (g["x_base"], -dag / 2), (g["x_base"], dag / 2), -7, f"Ø{dag:.0f}", e2)
@@ -590,4 +598,6 @@ if __name__ == "__main__":
     lamina_rodete()
     lamina_cuchara()
     lamina_inyector()
+    (BASE / "resultados" / "valores6.tex").write_text("% Generado por calc/planos_turbina.py\n"
+        f"\\newcommand{{\\EscRod}}{{1:{10*KR:g}}}\n\\newcommand{{\\EscCuch}}{{1:{4*KC:g} / 1:4}}\n\\newcommand{{\\EscIny}}{{1:{10*KR:g} / DETALLE 1:{4*KC:g}}}\n")
     print("ok: t_rodete_3d.png, pl_rodete.pdf, pl_cuchara.pdf, pl_inyector.pdf")

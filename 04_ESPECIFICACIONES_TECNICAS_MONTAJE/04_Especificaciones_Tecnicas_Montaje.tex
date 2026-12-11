@@ -1,6 +1,7 @@
 \documentclass[12pt]{article}
 \usepackage{../comun/estilo_expediente}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
 \graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
 \renewcommand{\Volumen}{Especificaciones técnicas de montaje}
@@ -40,8 +41,10 @@ fabricantes de la turbina y el generador.
 % =====================================================================
 \section{TRANSPORTE, RECEPCIÓN Y ALMACENAMIENTO}
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Estudio de ruta} Juliaca--Putina--Cuyocuyo--Sandia: gálibos, capacidad de puentes y radios
-de curva para las piezas más pesadas (estator, transformador de \STrafo~MVA, virolas de tubería).
+\item \textbf{Estudio de ruta} Juliaca--Ananea--Limbani--PU-503 (\accJuliaca~km): gálibos, capacidad de puentes y radios de curva
+para las piezas más pesadas (estator, rotor, transformador de \STrafo~MVA, virolas de tubería). El mejoramiento de los \accTrocha~km
+de la PU-503 a afirmado (Vol.~07, partida 01.06) debe estar terminado antes del primer transporte pesado; las piezas se limitan
+a unas 25~t.
 \item \textbf{Época:} el transporte de piezas pesadas se programará entre mayo y octubre, fuera de la
 temporada de huaicos.
 \item \textbf{Recepción:} inspección visual y verificación contra la lista de embarque. En el transformador
@@ -98,14 +101,15 @@ con flujo (prueba de cierre de emergencia durante la puesta en servicio).
 
 % =====================================================================
 \section{MONTAJE DE LOS GRUPOS TURBINA -- GENERADOR}
-\subsection{Secuencia típica (eje horizontal)}
+\subsection{Secuencia típica (eje vertical)}
 \begin{enumerate}[leftmargin=*]
-\item Nivelación y fijación de placas de anclaje y pernos de fundación; concreto de segunda etapa (grout)
-sin retracción.
-\item Montaje de la carcasa de la turbina y del distribuidor (bifurcación hacia los \zsel~inyectores).
-\item Montaje de los cojinetes y del eje; colocación del rodete Pelton (\Dpsel~m).
-\item Montaje del estator y del rotor del generador (\polos~polos) con el puente grúa de 20~t.
-\item Alineamiento turbina--generador.
+\item Embebido del distribuidor anular (\zsel~derivaciones) y de la cámara de descarga en el concreto de primera etapa; prueba
+hidrostática del distribuidor antes del concreto de segunda etapa (grout) sin retracción.
+\item Montaje del anillo de la carcasa y de los \zsel~inyectores, con alineación de cada chorro al plano medio del rodete.
+\item Montaje del cojinete guía de turbina, del eje y del rodete Pelton (\Dpsel~m) desde arriba, con el puente grúa.
+\item Montaje de la cruceta inferior, del estator (en sitio o en módulos) y del rotor del generador (\polos~polos); colocación
+de la cruceta superior con el cojinete de empuje.
+\item Verticalidad y alineamiento turbina--generador (método de giro de la línea de ejes).
 \item Montaje de inyectores, agujas, deflectores y servomotores; calibración de carreras.
 \item Montaje de la unidad oleohidráulica, tuberías de aceite y sistema de refrigeración.
 \item Instrumentación: RTD, sensores de vibración, velocidad (tacómetro y relé de sobrevelocidad) y presión.
@@ -119,6 +123,7 @@ sin retracción.
 \textbf{Parámetro} & \textbf{Tolerancia}\\
 \midrule
 Nivelación de placas base & $\leq$ 0.05~mm/m\\
+Verticalidad de la línea de ejes & $\leq$ 0.02~mm/m\\
 Alineamiento de ejes (desplazamiento radial) & $\leq$ 0.05~mm\\
 Alineamiento de ejes (angular) & $\leq$ 0.03~mm/100~mm\\
 Excentricidad del chorro respecto al plano de cucharas & $\leq$ 1~mm\\

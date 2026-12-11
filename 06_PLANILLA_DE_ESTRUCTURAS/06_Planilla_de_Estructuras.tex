@@ -1,6 +1,7 @@
 \documentclass[12pt]{article}
 \usepackage{../comun/estilo_expediente}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
 \graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
 \renewcommand{\Volumen}{Planilla de estructuras}
@@ -13,13 +14,13 @@
 
 \section{GENERALIDADES}
 Este volumen presenta dos planillas: la de \textbf{estructuras de la línea de transmisión de \Vlin~kV}
-(casa de máquinas -- subestación de conexión) y la de \textbf{apoyos y anclajes de la tubería forzada}.
+(casa de máquinas -- SET Ananea, \Lltreal~km) y la de \textbf{apoyos y anclajes de la tubería forzada}.
 Cada planilla indica la ubicación, el tipo y el armado de cada estructura, y sirve de base para los metrados
 (Vol.~07) y para el replanteo en obra.
 
 \begin{LimitacionesBox}[Trazo de gabinete]
-Las ubicaciones se obtuvieron de un trazo de gabinete. Las cotas de terreno son referenciales. La
-planilla definitiva se elabora con el levantamiento topográfico del eje (perfil y planimetría) y el
+El trazo sigue la vía de acceso (PU-503, PU-106, PE-34K y otras) para facilitar la construcción y el mantenimiento. Las
+ubicaciones y cotas provienen del DEM Copernicus de 60~m. La planilla definitiva se elabora con el levantamiento topográfico del eje (perfil y planimetría) y el
 \emph{plantillado} de estructuras sobre el perfil, verificando distancias de seguridad del CNE Suministro
 2011. Las mismas ubicaciones están en formato KML/GeoJSON en el Vol.~13.
 \end{LimitacionesBox}
@@ -38,12 +39,12 @@ planilla definitiva se elabora con el levantamiento topográfico del eje (perfil
 \toprule
 Tensión nominal & \Vlin~kV, 60~Hz, simple terna\\
 Longitud del trazo & \Lltreal~km\\
-Conductor & AAAC 120~mm$^2$\\
+Conductor & AAAC 240~mm$^2$\\
 Cable de guarda & OPGW\\
 Vano medio & \vanoMed~m\\
 Número de estructuras & \nEstr: \nTR{} terminales, \nAA{} ángulo-anclaje, \nAL{} ángulo-suspensión, \nAR{} anclaje-retención y \nS{} de suspensión\\
-Retenidas & \nRet\\
-Postes & Concreto armado centrifugado de 15~m (suspensión) y 18~m (anclaje y terminal)\\
+Estructuras & Torres de celosía de acero galvanizado: 24~m útiles (suspensión) y 27~m (anclaje y terminal), con 4 patas y cimentación de concreto\\
+Altitud máxima del trazo & $\approx$4\,800~m s.n.m. (abra entre Limbani y Ananea)\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -55,11 +56,11 @@ Postes & Concreto armado centrifugado de 15~m (suspensión) y 18~m (anclaje y te
 \toprule
 \textbf{Código} & \textbf{Tipo} & \textbf{Uso}\\
 \midrule
-S-60 & Suspensión & Alineamiento; cadenas de suspensión; crucetas de concreto o metálicas\\
-AL-60 & Ángulo-suspensión & Deflexiones menores a 5°\\
-AA-60 & Ángulo-anclaje & Deflexiones mayores a 5°; cadenas de anclaje y 2 retenidas\\
-AR-60 & Anclaje-retención & Cada $\approx$3~km en alineamiento, para limitar la falla en cascada\\
-TR-60 & Terminal & Inicio (pórtico de la central) y llegada a la subestación\\
+S-138 & Suspensión & Alineamiento; cadenas de suspensión en I\\
+AL-138 & Ángulo-suspensión & Deflexiones menores a 5°; cadenas en V\\
+AA-138 & Ángulo-anclaje & Deflexiones mayores a 5°; cadenas de anclaje dobles\\
+AR-138 & Anclaje-retención & Cada $\approx$3~km en alineamiento, para limitar la falla en cascada\\
+TR-138 & Terminal & Inicio (pórtico de la central) y llegada a la SET Ananea\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -75,7 +76,7 @@ f=\frac{w\,a^2}{8\,T}
 \]
 \begin{table}[H]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Hipótesis de cálculo mecánico (AAAC 120~mm$^2$; datos de catálogo referenciales)}
+\caption{Hipótesis de cálculo mecánico (AAAC 240~mm$^2$; datos de catálogo referenciales)}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 \textbf{Hipótesis} & \textbf{$t$ (°C)} & \textbf{$w$ (N/m)} & \textbf{$T$ (kN)} & \textbf{\% $T_r$} & \textbf{Flecha (m)} & \textbf{C.S.}\\
@@ -86,9 +87,10 @@ f=\frac{w\,a^2}{8\,T}
 \begin{Caja}[Verificación]
 Coeficiente de seguridad mínimo en máximo esfuerzo: \CSmax{} $>$ 2.5 \checkmark.\quad Flecha máxima
 (50~°C): \flechaMax~m.\\
-Altura útil mínima del poste: $h=h_{seg}+f_{máx}+1.0=\hlibre+\flechaMax+1.0=\hpostemin$~m
-$\Rightarrow$ postes de 15~m (útil $\approx$13.4~m) en vanos normales y de 18~m en vanos largos o
-cruces (verificar en el plantillado).
+Altura útil mínima del punto de suspensión: $h=h_{seg}+f_{máx}+1.5=\hlibre+\flechaMax+1.5=\hpostemin$~m
+$\Rightarrow$ torres de 24~m útiles en vanos normales y de 27~m en vanos largos o cruces. La distancia al terreno
+$h_{seg}=\hlibre$~m debe verificarse con la Tabla 232-1 del CNE Suministro (requisito NOR-ELEC-04).
+Sobre 4\,000~m s.n.m. se agregará la hipótesis de hielo del CNE para la zona de carga correspondiente.
 \end{Caja}
 
 \subsection{Planilla de estructuras}

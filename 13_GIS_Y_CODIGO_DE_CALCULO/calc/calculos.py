@@ -1,5 +1,6 @@
 """
-CÁLCULOS JUSTIFICATIVOS — Pequeña Central Hidroeléctrica Cuyocuyo–Sandia (Puno)
+CÁLCULOS JUSTIFICATIVOS — Pequeña Central Hidroeléctrica Inambari–Limbani (Puno)
+Datos del sitio: datos/sitio.json (generado por calc/sitio_config.py). Serie: calc/hidrologia_inambari.py
 Curso: Centrales Hidroeléctricas — UNA Puno, EPIME
 
 Entrada : datos/caudales_diarios.csv  (fecha, Q_m3s)
@@ -9,6 +10,7 @@ Para actualizar el expediente con información oficial: reemplazar el CSV, ajust
 los DATOS DEL SITIO y SUPUESTOS de este archivo, ejecutar `python calc/calculos.py`
 y recompilar los volúmenes LaTeX.
 """
+import json
 import math
 from pathlib import Path
 
@@ -32,16 +34,19 @@ g, rho, nu = 9.81, 1000.0, 1.31e-6
 MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov", "Dic"]
 
 # ================================ DATOS DEL SITIO ===================================
+CFG = json.load(open(BASE / "datos" / "sitio.json"))
 S = dict(
-    lat_cap=-14.4478, lon_cap=-69.5265, lat_cm=-14.4114, lon_cm=-69.5090,   # interpolación de cotas entre capitales (INEI)
-    Z_cap=3240.0, Z_cm=2940.0, Z_lecho_desc=2932.0,
-    B_rio=18.0, S_rio=0.06, n_rio=0.045,           # sección del río (bocatoma y descarga)
-    L_canal=3200.0, S_canal=0.001, n_man=0.014,
-    h_desar=0.30, L_tub=1150.0, eps=0.06e-3,
+    lat_cap=CFG["lat_cap"], lon_cap=CFG["lon_cap"], lat_cm=CFG["lat_cm"], lon_cm=CFG["lon_cm"],      # DEM GLO-30 (fase 3)
+    Z_cap=CFG["Z_lecho_cap"] + 2.0, Z_cm=CFG["Z_lecho_cm"] + 6.0, Z_lecho_desc=CFG["Z_lecho_cm"],    # cresta del barraje / piso de casa de máquinas
+    B_rio=CFG["B_rio"], S_rio=CFG["S_rio"], n_rio=CFG["n_rio"],     # sección del río (bocatoma y descarga)
+    L_canal=CFG["L_canal"], S_canal=0.001, n_man=0.014,
+    h_desar=0.30, L_tub=CFG["L_tub_dem"], eps=0.06e-3,
     K=dict(entrada=0.50, rejilla=0.20, codos=4 * 0.20, valvula=0.30, bifurcacion=0.50, reduccion=0.10),
-    eta_t=0.89, eta_g=0.96, eta_m=0.99, n_unid=2, f=60.0, fp=0.90, V_gen=6.6e3, V_lin=60.0e3,
-    L_lt=10.5,                                       # km a la SET (trazo de gabinete, ver geo_comun.py)
+    eta_t=0.89, eta_g=0.97, eta_m=0.99, n_unid=2, f=60.0, fp=0.90, V_gen=13.8e3, V_lin=CFG["V_lin_kV"] * 1e3,
+    L_lt=CFG["L_lt_km"],                             # km a la SET Ananea por la vía (calc/sitio_config.py)
+    A_km2=CFG["A_km2"], Q100=CFG["Q100"], Q500=CFG["Q500"], P_max=CFG["P_max_RER_kW"], f_eco=0.15,
 )
+HID = json.load(open(BASE / "resultados" / "hidrologia_inambari.json"))
 # ================================ SUPUESTOS ECONÓMICOS ==============================
 E_ = dict(precio=56.5, tasa=0.12, vida=30, om=0.02, c_ref=2800.0, P_ref=5000.0, b_esc=0.20,
           c_acero=4.0)  # US$/MWh, -, años, %inv, US$/kW a P_ref kW, exp. escala, US$/kg instalado
@@ -72,7 +77,17 @@ crf = E_["tasa"] * (1 + E_["tasa"]) ** E_["vida"] / ((1 + E_["tasa"]) ** E_["vid
 put("HbV", Hb, 1); put("ZcapV", S["Z_cap"], 1); put("ZcmV", S["Z_cm"], 1)
 put("precioV", E_["precio"], 1); put("tasaV", E_["tasa"] * 100, 0); put("vidaV", E_["vida"], 0)
 put("crfV", crf, 4); put("cacero", E_["c_acero"], 1); put("cref", E_["c_ref"], 0)
-put("LltV", S["L_lt"], 0)
+put("LltV", S["L_lt"], 1)
+# datos del sitio para los textos (datos/sitio.json y resultados/hidrologia_inambari.json)
+put("NomCorto", CFG["nombre"]); put("RioNom", CFG["rio"]); put("AcuencaV", CFG["A_km2"], 0); put("PmediaV", CFG["P_media_mm"], 0)
+put("zMedCuenca", CFG["z_media_cuenca"], 0); put("LriO", CFG["L_rio"], 0); put("SrioPct", CFG["S_rio"] * 100, 1)
+put("accJuliaca", CFG["acceso"]["desde_Juliaca_km"], 0); put("accLimbani", CFG["acceso"]["desde_Limbani_km"], 0)
+put("accTrocha", CFG["acceso"]["trocha_PU503_km"], 0); put("accCosto", CFG["acceso"]["mejora_US_por_km"] / 1e3, 0)
+put("QmedCons", HID["escenarios"]["conservador"]["Qmed"]); put("QmedGR", HID["escenarios"]["gr2m"]["Qmed"]); put("QmedMed", HID["escenarios"]["medio"]["Qmed"])
+put("QespMed", HID["escenarios"]["medio"]["l_s_km2"], 1); put("RUgr", HID["RU_GR2M_mm"], 0); put("Kcons", 0.587, 3); put("Kmed", 0.79, 2)
+put("QcienHU", float(HID["avenida_HU"]["100"]), 0); put("QcienReg", float(HID["avenida_regional"]["100"]), 0); put("tcH", HID["tc_h"], 2)
+put("LcauceKm", HID["L_cauce_km"], 1); put("CNv", HID["CN"], 0); put("SedT", HID["sedimentos"]["carga_t_anio"] / 1e6, 2)
+put("SccRed", CFG["Scc_red_MVA"], 0)
 
 tr = Transformer.from_crs("EPSG:4326", "EPSG:32719", always_xy=True)
 for k, (lo, la) in dict(cap=(S["lon_cap"], S["lat_cap"]), cm=(S["lon_cm"], S["lat_cm"])).items():
@@ -91,7 +106,7 @@ Qm = df.Q_m3s.mean(); put("QmedV", Qm)
 mens = df.groupby(["anio", "mes"]).Q_m3s.mean().reset_index()
 est = mens.groupby("mes").Q_m3s.agg(["mean", "min", "max"])
 p10 = df.groupby("mes").Q_m3s.quantile(0.10); p90 = df.groupby("mes").Q_m3s.quantile(0.90)
-Qeco_mes = 0.10 * est["mean"]
+Qeco_mes = S["f_eco"] * est["mean"]                     # R.J. 267-2019-ANA, Anexo I 4.2 (15 % referencial)
 df["Qeco"] = df.mes.map(Qeco_mes)
 df["Qdisp"] = (df.Q_m3s - df.Qeco).clip(lower=0)
 put("QecoMin", Qeco_mes.min()); put("QecoMax", Qeco_mes.max())
@@ -118,7 +133,7 @@ tabla("mensual", [f"{MESES[m-1]} & {est.loc[m,'mean']:.2f} & {est.loc[m,'min']:.
                       f"\\textbf{{{df.Qdisp.mean():.2f}}} \\\\"])
 
 # Avenidas: Gumbel sobre máximos anuales diarios + Fuller (instantáneo)
-A_km2 = 410.0
+A_km2 = S["A_km2"]
 qmax = df.groupby("anio").Q_m3s.max().values
 mu, sd = qmax.mean(), qmax.std(ddof=1)
 alpha = math.sqrt(6) * sd / math.pi; u_g = mu - 0.5772 * alpha
@@ -131,7 +146,10 @@ for T in [10, 25, 50, 100, 500]:
     qd_ = u_g + alpha * yT; qi = qd_ * fuller; Qtr[T] = qi
     fil.append(f"{T} & {yT:.3f} & {qd_:.1f} & {qi:.1f} \\\\")
 tabla("avenidas", fil)
-Q100 = Qtr[100]; put("QcienV", Q100, 1); put("QquinV", Qtr[500], 1); put("QcincuentaTR", Qtr[50], 1)
+Q100_gum = Qtr[100]; put("QcienGum", Q100_gum, 1)
+# se adopta el mayor entre Gumbel-Fuller (serie diaria) y el hidrograma unitario SCS / transposición (hidrologia_inambari.py)
+Q100 = max(Q100_gum, S["Q100"]); Q500 = max(Qtr[500], S["Q500"])
+put("QcienV", Q100, 1); put("QquinV", Q500, 1); put("QcincuentaTR", Qtr[50], 1)
 
 
 # ================================ FUNCIONES HIDRÁULICAS =============================
@@ -165,28 +183,40 @@ def energia(Qd, kloss, detalle=False):
 
 
 # ================================ 2. CAUDAL DE DISEÑO (optimización) ===============
+# Modelo de inversión por componentes (mismo de la fase 3: Vol. 08 original reescalado al sitio; US$ sin IGV).
+R0 = json.load(open(RES / "fase2_base_presupuesto.json"))
+def inversion_componentes(Qd_, Pkw, D_):
+    Hs = S["Z_cap"] - S["Z_cm"]; L_t = S["L_tub"]
+    canal = R0["04"] / 3200 * S["L_canal"] * (Qd_ / 3) ** .5 * 1.5            # ladera > 70 %: factor 1.5
+    e_m = max((D_ * 1000 + 508) / 400, 6, 1000 * rho * g * Hs * .6 * 1.15 * D_ / (2 * 150e6 * .9) + 2) / 1000
+    tub = math.pi * D_ * e_m * L_t * 7850 * 1.1 * E_["c_acero"] / 1e6 + R0["06"] * L_t / 1150
+    boc = R0["02"] * (S["Q100"] / 112.4) ** .5; eq = (R0["08x"] + R0["09"]) * (Pkw / 7195) ** .7
+    civ = R0["01"] * 1.2 + (R0["03"] + R0["05"]) * (Qd_ / 3) ** .7 * 1.3 + R0["07"] * (Pkw / 7195) ** .4 + R0["11"]
+    lt = R0["10fijo"] * 1.5 + R0["10km"] * 1.8 * S["L_lt"]                    # 138 kV: ~1.8 veces el costo por km de 60 kV (SUPUESTO)
+    via = CFG["acceso"]["trocha_PU503_km"] * CFG["acceso"]["mejora_US_por_km"] / 1e6
+    return (canal + tub + boc + eq + civ + lt + via) * 1.06 * 1e6               # + supervisión y expediente (6 %)
 eta_g = S["eta_t"] * S["eta_g"] * S["eta_m"]
 curva = []
-for Qd_ in np.round(np.arange(1.5, 12.01, 0.25), 2):
+for Qd_ in np.round(np.arange(1.5, 25.01, 0.25), 2):
     D_ = math.sqrt(4 * Qd_ / (math.pi * 3.5))
     _, _, _, hf_, hm_, _ = friccion(Qd_, D_)
     Pn = rho * g * Qd_ * (H_ini - hf_ - hm_) * eta_g / 1e3
     Ea = energia(Qd_, (hf_ + hm_) / Qd_ ** 2)
-    ckw = E_["c_ref"] * (Pn / E_["P_ref"]) ** (-E_["b_esc"])
-    Inv = ckw * Pn
+    Inv = inversion_componentes(Qd_, Pn, D_)
+    ckw = Inv / Pn
     VAN = (Ea * E_["precio"] - E_["om"] * Inv) / crf - Inv
     curva.append((Qd_, Pn, Ea, Ea / (Pn / 1e3 * 8760), ckw, Inv, VAN))
 curva = pd.DataFrame(curva, columns=["Qd", "P", "E", "FP", "ckw", "Inv", "VAN"])
 lo, hi = qp(df.Qdisp, 60), qp(df.Qdisp, 20)
-cand = curva[(curva.Qd >= lo) & (curva.Qd <= hi)]
+cand = curva[(curva.Qd >= lo) & (curva.Qd <= hi) & (curva.P <= S["P_max"])]   # límite RER (D.L. 1002): 20 MW
 Qd_opt = float(cand.loc[cand.VAN.idxmax(), "Qd"])
 Qd = Qd_opt
 pexc = float(np.mean(df.Qdisp.values >= Qd) * 100)
 put("QdV", Qd); put("QdUnidad", Qd / 2, 3); put("Qdexc", pexc, 0)
-put("VANopt", cand.VAN.max() / 1e6, 2); put("QdLo", lo); put("QdHi", hi)
+put("VANopt", cand.VAN.max() / 1e6, 2); put("QdLo", lo); put("QdHi", hi); put("PmaxRER", S["P_max"] / 1e3, 0)
 tabla("optim_qd", [("\\rowcolor{AzulFondo}" if abs(r.Qd - Qd) < 1e-6 else "") +
                    f"{r.Qd:.2f} & {r.P:,.0f} & {r.E/1e3:.1f} & {r.FP*100:.1f} & {r.ckw:,.0f} & {r.Inv/1e6:.2f} & {r.VAN/1e6:.2f} \\\\".replace(",", "\\,")
-                   for _, r in curva[(curva.Qd >= 2.0) & (curva.Qd <= 9.0) & ((curva.Qd * 4) % 2 == 0)].iterrows()])
+                   for _, r in curva[(curva.Qd >= 4.0) & (curva.Qd <= 16.0) & ((curva.Qd * 4) % 4 == 0)].iterrows()])
 Q_cap = 1.10 * Qd; Qc = 1.05 * Qd
 put("QcapV", Q_cap, 3); put("QcanalV", Qc, 3)
 
@@ -202,7 +232,8 @@ put("Bbarr", B, 1); put("Ccreager", C_cr); put("Hd", Hd, 3); put("Pbarr", P_barr
 put("hvent", h_vent); put("bvent", b_vent, 3); put("bventc", b_vent_c)
 # poza disipadora (USBR)
 q_u = Q100 / B; E0 = P_barr + Hd
-y1 = brentq(lambda y: y + (q_u / y) ** 2 / (2 * g) - E0, 0.01, Hd)
+yc_b = (q_u ** 2 / g) ** (1 / 3)                         # tirante crítico: cota superior de la rama supercrítica
+y1 = brentq(lambda y: y + (q_u / y) ** 2 / (2 * g) - E0, 0.01, yc_b)
 v1 = q_u / y1; Fr1 = v1 / math.sqrt(g * y1)
 y2 = y1 / 2 * (math.sqrt(1 + 8 * Fr1 ** 2) - 1); Lpoza = 5 * (y2 - y1)
 put("qunit", q_u, 3); put("Ecero", E0, 3); put("yuno", y1, 3); put("vuno", v1); put("Fruno", Fr1)
@@ -268,7 +299,7 @@ def peso(D, tramos):
 
 
 opt_D = []
-for D_ in np.round(np.arange(0.90, 1.651, 0.05), 2):
+for D_ in np.round(np.arange(1.00, 2.801, 0.05), 2):
     _, _, _, hf_, hm_, _ = friccion(Qd, D_)
     tr_, _, _, _ = espesores(D_, Qd)
     W = peso(D_, tr_)
@@ -281,7 +312,7 @@ opt_D = pd.DataFrame(opt_D, columns=["D", "hL", "W", "ctub", "cperd", "ctot"])
 D = float(opt_D.loc[opt_D.ctot.idxmin(), "D"])
 tabla("optim_d", [("\\rowcolor{AzulFondo}" if abs(r.D - D) < 1e-6 else "") +
                   f"{r.D:.2f} & {r.hL:.2f} & {r.W:.1f} & {r.ctub:.1f} & {r.cperd:.1f} & {r.ctot:.1f} \\\\"
-                  for _, r in opt_D.iterrows() if 1.0 <= r.D <= 1.6])
+                  for _, r in opt_D.iterrows() if abs(r.D - D) <= 0.30 + 1e-9])
 Vt, Re, f_sj, hf, hm, hv = friccion(Qd, D)
 Hn = H_ini - hf - hm
 D_teo = math.sqrt(4 * Qd / (math.pi * 3.5))
@@ -356,18 +387,21 @@ put("IngresoV", Ingreso / 1e6, 2)
 Pt_u = rho * g * (Qd / 2) * Hn * S["eta_t"] / 1e3; P_cv = Pt_u * 1.36
 c1 = 0.98 * math.sqrt(2 * g * Hn); u = 0.46 * c1
 cand = []
-for polos in [6, 8, 10, 12, 14, 16, 18]:
+for polos in [6, 8, 10, 12, 14, 16, 18, 20, 24]:
     nn = 120 * S["f"] / polos; ns = nn * math.sqrt(P_cv) / Hn ** 1.25
-    for z in [1, 2, 4, 6]:
+    for z in [1, 2, 3, 4, 5, 6]:
         dj = math.sqrt(4 * (Qd / 2 / z) / (math.pi * c1)); Dp = 60 * u / (math.pi * nn)
         cand.append(dict(polos=polos, n=nn, z=z, ns=ns, nsj=ns / math.sqrt(z), dj=dj, Dp=Dp, m=Dp / dj))
 cand = pd.DataFrame(cand)
-ok = cand[(cand.z <= 2) & (cand.nsj.between(12, 28)) & (cand.m.between(10, 30))]   # eje horizontal: máx. 2 inyectores
-sel = ok.sort_values(["n", "z"], ascending=[False, False]).iloc[0]                     # mayor velocidad; a igual n, más inyectores
+ok = cand[(cand.nsj.between(12, 28)) & (cand.m.between(10, 30))]
+# preferencia: eje horizontal (z <= 2) si cumple; si no, eje vertical con el menor número de inyectores; luego mayor velocidad
+ok = ok.assign(vert=(ok.z > 2).astype(int))
+sel = ok.sort_values(["vert", "z", "n"], ascending=[True, True, False]).iloc[0]
+EJE = "vertical" if sel.z > 2 else "horizontal"; put("ejeTurb", EJE)
 tabla("turbina", [("\\rowcolor{AzulFondo}" if (r.polos == sel.polos and r.z == sel.z) else "") +
                   f"{int(r.polos)} & {r.n:.0f} & {int(r.z)} & {r.ns:.1f} & {r.nsj:.1f} & {r.dj*1000:.0f} & {r.Dp:.3f} & {r.m:.1f} & "
                   + ("\\textbf{Elegida}" if (r.polos == sel.polos and r.z == sel.z) else ("Cumple" if (12 <= r.nsj <= 28 and 10 <= r.m <= 30) else "No")) + " \\\\"
-                  for _, r in cand[cand.polos.isin([10, 12, 14, 16, 18]) & cand.z.isin([1, 2, 4])].iterrows()])
+                  for _, r in cand[cand.polos.isin([12, 14, 16, 18, 20]) & cand.z.isin([2, 4, 5, 6])].iterrows()])
 dj = sel.dj; Dp = sel.Dp
 Bc, Lc, Tc_, ncuch = 3.2 * dj, 2.8 * dj, 0.95 * dj, math.ceil(0.5 * Dp / dj + 15)
 Da = Dp + 2 * (0.6 * Lc)
@@ -384,7 +418,7 @@ put("ydesc", y_desc, 2); put("NAMEdesc", NAME_desc, 2); put("Zlecho", S["Z_lecho
 put("revancha", S["Z_cm"] - NAME_desc, 2)
 
 # ================================ 9. GENERADOR ======================================
-Pe_u = Pe / 2; Sg = Pe_u / S["fp"]; Sg_nom = math.ceil(Sg / 250) * 250
+Pe_u = Pe / 2; Sg = Pe_u / S["fp"]; Sg_nom = math.ceil(1.10 * Sg / 500) * 500          # 10 % de margen (criterio CT-ELE-01)
 Ig = Sg_nom * 1e3 / (math.sqrt(3) * S["V_gen"])
 Tw = S["L_tub"] * Vt / (g * Hn)
 omega = 2 * math.pi * sel.n / 60
@@ -396,15 +430,15 @@ put("Tw", Tw, 2); put("Tareq", Ta_req, 2); put("omegaV", omega, 2); put("Jreq", 
 put("Stot", 2 * Sg_nom, 0)
 
 # ================================ 10. TRANSFORMADOR =================================
-std = [2500, 3150, 4000, 5000, 6300, 7500, 8000, 10000, 12500, 16000]
+std = [2500, 3150, 4000, 5000, 6300, 7500, 8000, 10000, 12500, 16000, 20000, 25000, 31500]
 S_T = next(s for s in std if s >= 2 * Sg_nom)
 I_T1 = S_T * 1e3 / (math.sqrt(3) * S["V_gen"]); I_T2 = S_T * 1e3 / (math.sqrt(3) * S["V_lin"])
 put("STrafo", S_T / 1e3, 1); put("ITbt", I_T1, 0); put("ITat", I_T2, 0); put("Vlin", S["V_lin"] / 1e3, 1)
 put("Ilin", I_T2, 0)
 
 # ================================ 11. CORTOCIRCUITO =================================
-Sb = 100e6; Scc_red = 300e6
-xd2, ut, x_lt, r_lt = 0.18, 0.08, 0.45, 0.276
+Sb = 100e6; Scc_red = CFG["Scc_red_MVA"] * 1e6
+xd2, ut, x_lt, r_lt = 0.18, 0.10, 0.48, 0.140      # AAAC 240 mm2 a 138 kV (catálogo referencial)
 Zb60 = S["V_lin"] ** 2 / Sb
 x_red = Sb / Scc_red; x_l = x_lt * S["L_lt"] / Zb60; x_t = ut * Sb / S_T / 1e3
 x_g = xd2 * Sb / (Sg_nom * 1e3)
@@ -436,7 +470,7 @@ sinp = math.sin(math.acos(S["fp"]))
 dv_lt = math.sqrt(3) * I_lt * S["L_lt"] * (r_lt * S["fp"] + x_lt * sinp) / S["V_lin"] * 100
 Perd_lt = 3 * I_lt ** 2 * r_lt * S["L_lt"] / 1e3
 put("Ilt", I_lt, 1); put("dvlt", dv_lt, 2); put("Perdlt", Perd_lt, 1); put("Perdltpct", Perd_lt / Pe * 100, 2)
-put("ampAAAC", 340, 0)
+put("ampAAAC", 520, 0)
 
 # ================================ 13. PUESTA A TIERRA (IEEE 80) =====================
 rho_s, rho_g, h_s = 3000.0, 200.0, 0.10
@@ -510,6 +544,7 @@ dem = pd.DataFrame(dem_rows, columns=["a", "pob", "cl", "E", "MD"])
 put("demEini", dem.E.iloc[0], 2); put("demEfin", dem.E.iloc[-1], 2); put("demMDfin", dem.MD.iloc[-1], 2)
 put("demMDini", dem.MD.iloc[0], 2); put("excedente", (E_an / 1e3 - dem.E.iloc[-1]), 1)
 put("pobSandia", pob17, 0)
+put("ratioMin", E_an / 1e3 / dem.E.iloc[-1], 0); put("ratioMax", E_an / 1e3 / dem.E.iloc[0], 0)
 
 
 # ================================ 15b. INGRESOS (sensibilidad) =======================
@@ -560,18 +595,25 @@ ax.legend(fontsize=8, frameon=False); fig.tight_layout(); fig.savefig(FIG / "opt
 
 Lh = math.sqrt(S["L_tub"] ** 2 - (Z_cc - S["Z_cm"]) ** 2)
 x_cc = S["L_canal"] + 120; x_cm = x_cc + Lh
+# terreno real a lo largo de la conducción (DEM Copernicus GLO-30, trazo de calc/detalle_sitios.py)
+import geopandas as gpd, rasterio
+from rasterio.merge import merge as _merge
+_g = gpd.read_file(BASE / "gis" / "rio_eje.geojson"); _ln = list(_g.geometry.iloc[1].coords) + list(_g.geometry.iloc[2].coords)[1:]
+_tif = [rasterio.open(f) for f in sorted((BASE / "datos" / "dem").glob("Copernicus_GLO30_S1*_W0*.tif"))]
+_xs = [c[0] for c in _ln]; _ys = [c[1] for c in _ln]; _z, _T = _merge(_tif, bounds=(min(_xs) - .01, min(_ys) - .01, max(_xs) + .01, max(_ys) + .01))
+_d = np.r_[0, np.cumsum([math.hypot((x2 - x1) * 107800, (y2 - y1) * 110640) for (x1, y1), (x2, y2) in zip(_ln, _ln[1:])])]
+_s = np.linspace(0, _d[-1], 400); _px = np.interp(_s, _d, _xs); _py = np.interp(_s, _d, _ys)
+_zt = np.array([_z[0][int((y - _T.f) / _T.e), int((x - _T.c) / _T.a)] for x, y in zip(_px, _py)])
+_sc = _s * (x_cm / _d[-1])                                   # reescala a progresivas del esquema hidráulico
 fig, ax = plt.subplots(figsize=(7.2, 3.6))
 xs = [0, 120, x_cc, x_cm, x_cm + 80]; zs = [S["Z_cap"], S["Z_cap"] - 0.15, Z_cc, S["Z_cm"], S["Z_cm"] - 3]
-xt = np.linspace(-50, x_cm + 150, 200)
-ter = np.interp(xt, [-50, 0, 1500, x_cc, x_cc + Lh * 0.5, x_cm, x_cm + 150], [3255, 3248, 3252, 3246, 3090, 2945, 2935]) + 4 * np.sin(xt / 180)
-ax.fill_between(xt, 2900, ter, color="#d6c7a1", alpha=0.45, label="Terreno (esquemático)")
-ax.plot(xt, np.interp(xt, [-50, x_cm + 150], [3241, 2930]), color=AZ2, lw=1, ls=":", label="Cauce río Sandia")
+ax.fill_between(_sc, S["Z_cm"] - 60, _zt, color="#d6c7a1", alpha=0.45, label="Terreno sobre el trazo (DEM 30 m)")
 ax.plot(xs[:3], zs[:3], color=AZ, lw=2.2, label="Canal"); ax.plot(xs[2:4], zs[2:4], color=ROJ, lw=2.6, label="Tubería forzada")
 ax.plot(xs[3:], zs[3:], color=VER, lw=2, label="Descarga")
-for xx, zz, t in [(0, S["Z_cap"], "Captación"), (x_cc, Z_cc, "Cámara de carga"), (x_cm, S["Z_cm"], "Casa de máquinas")]:
+for xx, zz, t_ in [(0, S["Z_cap"], "Captación"), (x_cc, Z_cc, "Cámara de carga"), (x_cm, S["Z_cm"], "Casa de máquinas")]:
     ax.plot(xx, zz, "s", color="k", ms=5)
-    ax.annotate(f"{t}\n{zz:.1f}", (xx, zz), xytext=(xx - 380 if t.startswith("Casa") else xx + 40, zz + 20), fontsize=7.5)
-ax.set_xlabel("Progresiva (m)"); ax.set_ylabel("Cota (m s.n.m.)"); ax.set_ylim(2900, 3300); ax.legend(fontsize=7, frameon=False, loc="lower left")
+    ax.annotate(f"{t_}\n{zz:.1f}", (xx, zz), xytext=(xx - 600 if t_.startswith("Casa") else xx + 40, zz + 25), fontsize=7.5)
+ax.set_xlabel("Progresiva (m)"); ax.set_ylabel("Cota (m s.n.m.)"); ax.set_ylim(S["Z_cm"] - 60, max(_zt.max(), S["Z_cap"]) + 40); ax.legend(fontsize=7, frameon=False, loc="lower left")
 fig.tight_layout(); fig.savefig(FIG / "perfil_longitudinal.pdf"); plt.close(fig)
 put("Lhtub", Lh, 0); put("Lconduccion", x_cm, 0)
 
@@ -618,7 +660,7 @@ with open(RES / "valores.tex", "w") as fh:
 
 print(f"Qd={Qd} ({pexc:.0f}%)  D={D}  Hn={Hn:.2f}  Pe={Pe:.0f} kW  E={E_an:.0f} MWh  FP={FP*100:.1f}%")
 print(f"turbina n={sel.n} z={sel.z} m={sel.m:.1f}; Q100={Q100:.1f}; Hd={Hd:.2f}; bvent={b_vent_c}")
-print(f"esp={[t['e'] for t in tramos]} dH={dH:.1f} W={Wtub/1000:.1f} t; Icc6.6={Icc66/1e3:.2f} kA Icc60={Icc60/1e3:.2f}")
+print(f"esp={[t['e'] for t in tramos]} dH={dH:.1f} W={Wtub/1000:.1f} t; Icc_gen={Icc66/1e3:.2f} kA Icc_AT={Icc60/1e3:.2f} kA")
 print(f"Rg={Rg:.2f} Em={Em_:.0f}/{E_toque:.0f} Es={Es_:.0f}/{E_paso:.0f}; SSAA {P_ss:.0f} kW -> {S_ss_std} kVA; dvLT={dv_lt:.2f}%")
 print(f"demanda {dem.E.iloc[0]:.2f}->{dem.E.iloc[-1]:.2f} GWh; MD {dem.MD.iloc[-1]:.2f} MW; Ta req {Ta_req:.2f}s J={J_req/1e3:.1f} t m2")
 
