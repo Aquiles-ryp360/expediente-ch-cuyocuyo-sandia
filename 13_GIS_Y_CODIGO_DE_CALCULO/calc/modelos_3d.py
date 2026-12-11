@@ -4,7 +4,7 @@ MODELOS 3D PARAMÉTRICOS (CadQuery / OpenCascade) — turbina Pelton y grupo de 
 Todas las dimensiones salen de resultados/turbina.json (Vol. 05-B) y resultados/valores4.tex (generador).
 Salida (carpeta 16_MODELOS_3D/):
   step/  modelos a escala real (mm) para CAD/CAE
-  stl/   modelos a escala de impresión 3D (ver ESCALAS) y validados como sólidos cerrados (trimesh)
+  stl/   solo la maqueta del grupo vertical; las piezas imprimibles salen de calc/stl_imprimibles.py
   png/   vistas de control
 Uso: ~/.venvs/pch/bin/python calc/modelos_3d.py
 """
@@ -111,7 +111,8 @@ def grupo_vertical(rod, iny):
 
 def exportar(nombre, sol, esc):
     cq.exporters.export(cq.Workplane().add(sol), str(OUT / "step" / f"{nombre}.step"))
-    cq.exporters.export(cq.Workplane().add(sol.scale(1.0 / esc)), str(OUT / "stl" / f"{nombre}_esc1-{esc}.stl"), tolerance=0.05, angularTolerance=0.15)
+    if nombre == "grupo_vertical":                       # maqueta de exhibición; los STL de piezas salen de calc/stl_imprimibles.py (sólidos cerrados)
+        cq.exporters.export(cq.Workplane().add(sol.scale(1.0 / esc)), str(OUT / "stl" / f"{nombre}_esc1-{esc}.stl"), tolerance=0.05, angularTolerance=0.15)
     bb = sol.BoundingBox(); print(f"{nombre}: {bb.xlen:.0f} x {bb.ylen:.0f} x {bb.zlen:.0f} mm reales -> {bb.xlen/esc:.0f} x {bb.ylen/esc:.0f} x {bb.zlen/esc:.0f} mm impresos (1:{esc}); volumen {sol.Volume()/1e9:.3f} m3")
 
 

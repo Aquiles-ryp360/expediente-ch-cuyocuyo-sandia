@@ -18,7 +18,7 @@
 - Generador de 12.5 MVA y 13.8 kV, dimensionado por Esson.
 - **Matriz normativa de 46 requisitos** (`normativa/`), cada uno con su artículo y verificación automática.
   Hoy hay **0 incumplimientos**: el caudal ecológico usa el 15 % de la R.J. 267-2019-ANA y se corrigió el generador sin margen.
-- **Modelos 3D** en `16_MODELOS_3D/`: STEP a escala real y STL listos para imprimir (rodete 1:12, cuchara 1:3, inyector 1:6).
+- **Modelos 3D** en `16_MODELOS_3D/`: STEP a escala real y STL verificados como sólidos cerrados (rodete 1:12, cuchara 1:3, inyector 1:15). Guía en `16_MODELOS_3D/LEEME.md`.
 - Mapas, perfiles, capturas satelitales y GIS en `13_GIS_Y_CODIGO_DE_CALCULO/figuras` y `gis/`.
 
 ## Qué falta (se puede repartir)
