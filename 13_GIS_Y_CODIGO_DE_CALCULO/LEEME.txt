@@ -12,7 +12,8 @@ calc/turbina_pelton.py            Vol. 05-B: selección y diseño de la turbina 
 calc/geo_comun.py                 Geometría común: eje referencial del río y trazo de la LT 60 kV.
 calc/mapas.py                     Planos de ubicación (PU-01) y planta general (PG-01), mapas A4.
 calc/planos_turbina.py            Láminas PT-01 (rodete + 3D), PT-02 (cuchara) y PT-03 (inyector) a escala.
-calc/planos_obras.py              Generador (método de Esson, inercia, volante), PM-01 y PH-01.
+calc/planos_obras.py              Generador (método de Esson, inercia, volante) y lámina PH-01.
+calc/planos_cad.py                Planos CAD en DXF (ezdxf): PC-01 bocatoma, PC-02 tubería con anclajes, PM-01 casa de máquinas.
 calc/estructural.py               Vol. 05-D: barraje, muros, anclajes de la tubería y casa de máquinas
                                   (estabilidad, E.030, puente grúa). Solo biblioteca estándar; escribe valores8.tex.
 resultados/                       Macros LaTeX (valores.tex ... valores4.tex, valores_mapa.tex), tablas tab_*.tex, resultados.json, Excel.
@@ -20,15 +21,16 @@ figuras/                          Gráficos y láminas (PDF/PNG) usados en los v
 gis/                              PCH_Cuyocuyo_Sandia.kml (abrir en Google Earth) y .geojson (QGIS).
 
 ORDEN DE EJECUCIÓN:
-  pip install numpy pandas scipy matplotlib pyproj openpyxl geopandas shapely pillow
+  pip install numpy pandas scipy matplotlib pyproj openpyxl geopandas shapely pillow rasterio ezdxf
   python calc/generar_serie_referencial.py   (solo si no hay serie oficial)
   python calc/calculos.py
   python calc/turbina_pelton.py
-  python calc/complementos.py
   python calc/mapas.py
   python calc/planos_turbina.py
   python calc/planos_obras.py
   python calc/estructural.py   (después de calculos, turbina_pelton y planos_obras)
+  python calc/complementos.py  (después de estructural.py: usa sus anclajes y volúmenes)
+  python calc/planos_cad.py    (DXF de PC-01, PC-02 y PM-01 en dxf/, y sus PDF en figuras/cad_*.pdf)
   -> recompilar los .tex de las carpetas 00 a 12 (incluido 10_PLANOS/10_Planos_A3.tex).
 
 FUENTES GIS: gis/base/FUENTES_GIS.txt (límites INEI vía peru-geojson, ANP SERNANP, Natural Earth).

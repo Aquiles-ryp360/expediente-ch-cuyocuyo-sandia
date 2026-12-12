@@ -506,7 +506,7 @@ put("okToque", "CUMPLE" if Em_ < E_toque else "NO CUMPLE"); put("okPaso", "CUMPL
 
 # ================================ 14. SERVICIOS AUXILIARES ==========================
 cargas = [("Bombas de lubricación y refrigeración (2 grupos)", 2, 7.5, 0.8), ("Unidad hidráulica de regulación (2)", 2, 5.5, 0.6),
-          ("Puente grúa 20 t", 1, 15.0, 0.3), ("Compuertas y válvulas motorizadas", 1, 11.0, 0.3),
+          ("Puente grúa (izaje lento)", 1, 15.0, 0.3), ("Compuertas y válvulas motorizadas", 1, 11.0, 0.3),
           ("Iluminación y tomacorrientes", 1, 12.0, 0.8), ("Ventilación y calefacción", 1, 10.0, 0.7),
           ("Cargador–rectificador de baterías", 1, 8.0, 1.0), ("Bocatoma y desarenador (compuertas, iluminación)", 1, 10.0, 0.4),
           ("Talleres y oficinas", 1, 8.0, 0.6)]

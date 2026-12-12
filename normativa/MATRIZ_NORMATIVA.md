@@ -30,13 +30,13 @@ Estado: ✅ texto oficial descargado y leído · 🟡 identificado, falta descar
 | Código | Norma | Entidad | Qué regula para este proyecto | Estado |
 |---|---|---|---|---|
 | LCE | D.L. 25844, Ley de Concesiones Eléctricas, y su Reglamento D.S. 009-93-EM (textos actualizados) | MINEM | Concesión temporal (estudios) y definitiva (generación), servidumbres | ✅ ley (art. 3, texto a jun-2020) · 🟡 reglamento |
-| DL1002 | D.L. 1002, promoción de generación con RER, y su reglamento vigente | MINEM / OSINERGMIN | Calificación RER (hidro ≤ 20 MW), subastas, prioridad de despacho | 🟡 |
+| DL1002 | D.L. 1002, promoción de generación con RER, y su reglamento vigente | MINEM / OSINERGMIN | Calificación RER (hidro ≤ 20 MW), subastas, prioridad de despacho | ✅ art. 3 leído por web (2026-12-12; sin PDF local) |
 | LEY28832 | Ley 28832, desarrollo eficiente de la generación | MINEM | Contratos, licitaciones, mercado | 🟡 |
 | COES-PR20 | Procedimiento Técnico COES PR-20: ingreso, modificación y retiro de instalaciones en el SEIN | COES | Pre-operatividad, operatividad, requisitos de conexión | 🟡 |
 | COES-OTROS | Procedimientos COES de regulación primaria de frecuencia, telecontrol y registros | COES | Gobernador, SCADA, medición | ❓ identificar números |
 | CNE-S-2011 | Código Nacional de Electricidad – Suministro 2011 (R.M. 214-2011-MEM/DM) | MINEM | Distancias de seguridad, puesta a tierra, subestaciones, líneas | 🟡 |
 | CNE-U-2006 | Código Nacional de Electricidad – Utilización (R.M. 037-2006-MEM/DM) | MINEM | Instalaciones interiores de la casa de máquinas | 🟡 |
-| NTCSE | Norma Técnica de Calidad de los Servicios Eléctricos (D.S. 020-97-EM y modificatorias) | MINEM / OSINERGMIN | Tolerancias de tensión, frecuencia, interrupciones | 🟡 |
+| NTCSE | Norma Técnica de Calidad de los Servicios Eléctricos (D.S. 020-97-EM y modificatorias) | MINEM / OSINERGMIN | Tolerancias de tensión, frecuencia, interrupciones | ✅ num. 5.1.2 leído por web (2026-12-12) |
 | RESESATAE | Reglamento de Seguridad y Salud en el Trabajo con Electricidad (R.M. 111-2013-MEM/DM) | MINEM | Seguridad en montaje y operación | 🟡 |
 
 ### Agua
@@ -52,14 +52,14 @@ Estado: ✅ texto oficial descargado y leído · 🟡 identificado, falta descar
 | Código | Norma | Entidad | Qué regula | Estado |
 |---|---|---|---|---|
 | LGA | Ley 28611, Ley General del Ambiente | MINAM | Principios, responsabilidad ambiental | 🟡 |
-| SEIA | Ley 27446 del SEIA y su Reglamento (D.S. 019-2009-MINAM) | MINAM | Certificación ambiental obligatoria | 🟡 |
-| RPAAE | Reglamento de Protección Ambiental en Actividades Eléctricas (D.S. 014-2019-EM) y modificatorias | MINEM-DGAAE | Categoría del instrumento, contenido del EIA | 🟡 (la modificatoria citada en el expediente, D.S. 011-2026-EM, ❓) |
+| SEIA | Ley 27446 del SEIA y su Reglamento (D.S. 019-2009-MINAM) | MINAM | Certificación ambiental obligatoria | ✅ art. 3 leído por web (2026-12-12, parcial) |
+| RPAAE | Reglamento de Protección Ambiental en Actividades Eléctricas (D.S. 014-2019-EM) y modificatorias | MINEM-DGAAE | Categoría del instrumento, contenido del EIA | 🟡 art. 7.1 leído; Anexo 1 sin leer (la modificatoria citada en el expediente, D.S. 011-2026-EM, ❓) |
 | LEY-ANP | Ley 26834 de Áreas Naturales Protegidas y su reglamento | SERNANP | Compatibilidad si hay superposición con ANP o zona de amortiguamiento | 🟡 |
 | LEY-FORESTAL | Ley 29763, Ley Forestal y de Fauna Silvestre, y reglamentos | SERFOR | Desbosque en trazo de canal, tubería y línea | 🟡 |
 | CULTURA-CIRA | Reglamento de Intervenciones Arqueológicas vigente; CIRA / certificado vigente | Min. Cultura | Certificado y monitoreo arqueológico | ❓ (expediente cita R.V.M. 356-2024-VMPCIC/MC) |
 | CULTURA-CUYOCUYO | R.V.M. 000016-2021-VMPCIC/MC, Paisaje Cultural Cuyocuyo | Min. Cultura | Evaluación previa de obras que impacten el paisaje (11 594.74 ha) | ✅ leído · falta el plano PP-001-2020 |
 | AGROBIO-CUYOCUYO | R.M. 0342-2019-MINAGRI, Zona de Agrobiodiversidad Andenes de Cuyocuyo (6 554.82 ha) | MIDAGRI | Compatibilidad de obras con la zona | 🟡 **nuevo** (fuente secundaria) |
-| CONSULTA-PREVIA | Ley 29785 de consulta previa y su reglamento (D.S. 001-2012-MC) | Min. Cultura / MINEM | Consulta si se afectan derechos colectivos de pueblos indígenas | 🟡 **nuevo** |
+| CONSULTA-PREVIA | Ley 29785 de consulta previa y su reglamento (D.S. 001-2012-MC) | Min. Cultura / MINEM | Consulta si se afectan derechos colectivos de pueblos indígenas | ✅ art. 2 leído por web (2026-12-12) |
 | CC | Ley 24656, Ley General de Comunidades Campesinas | — | Acuerdos y uso de tierras comunales | 🟡 **nuevo** |
 | RUIDO | ECA para ruido (D.S. 085-2003-PCM) | MINAM | Ruido de casa de máquinas | 🟡 **nuevo** |
 
@@ -67,9 +67,9 @@ Estado: ✅ texto oficial descargado y leído · 🟡 identificado, falta descar
 | Código | Norma | Qué regula | Estado |
 |---|---|---|---|
 | RNE-E020 | E.020 Cargas | Cargas de diseño | 🟡 |
-| RNE-E030 | E.030 Diseño sismorresistente | Zona sísmica, espectro | 🟡 |
+| RNE-E030 | E.030 Diseño sismorresistente | Zona sísmica, espectro | ✅ Z, U, C/R (2026) y zona de Limbani (anexo 2016) leídos por web |
 | RNE-E050 | E.050 Suelos y cimentaciones | EMS, capacidad portante | 🟡 |
-| RNE-E060 | E.060 Concreto armado | Diseño de concreto, durabilidad | 🟡 |
+| RNE-E060 | E.060 Concreto armado | Diseño de concreto, durabilidad | 🟡 solo la propuesta 2019 leída; recubrimiento sin verificar |
 | RNE-E090 | E.090 Estructuras metálicas | Puente grúa, estructuras de la LT | 🟡 |
 | RNE-A130 | A.130 Seguridad (evacuación, incendio) | Casa de máquinas | 🟡 |
 

@@ -147,3 +147,38 @@ ni líneas fuera de margen. Se corrigió `comun/estilo_expediente.sty`: el títu
 salía en blanco sobre blanco (invisible); ahora es negro. Los demás volúmenes toman la corrección al recompilarlos.
 
 **Pendiente:** agregar el 05-D al índice del Vol. 00 y a `EXPEDIENTE_COMPLETO.pdf`; resto según `PLAN_CIERRE.md`.
+
+## 2026-12-12 (2) — Compilación adelantada (rama `cierre-adelantado`)
+
+A pedido de Renzo se adelantó la compilación completa para que el equipo tenga días de revisión.
+
+**Hecho**
+- Estructural llevado a los demás volúmenes: `calc/estructural.py` exporta `metrado` (sección del barraje con dentellones
+  de 0.60 m, losa de la poza, sección de los muros, 440.4 m³ de anclajes, bloques de los grupos, nave de 34 × 15 m, grúa de 50 t)
+  en `estructural.json`; `calc/complementos.py` lo lee para metrados, planilla de anclajes y presupuesto (puente grúa de 50 t con
+  precio escalado, SUPUESTO). En `ejecutar_todo.sh` el orden pasa a ser `... estructural complementos planos_cad ...`.
+- Efecto en el presupuesto: anclajes 440 m³ (los metrados anteriores tenían 629 m³ en 5 bloques); bocatoma S/ 0.85 → 2.66 M;
+  casa de máquinas 1.49 → 1.91 M; inversión total S/ 190.49 M. VAN económico 1.83 → **0.89 M US$**, TIR 12.6 → **12.3 %**,
+  B/C 1.04 → 1.02. Con +20 % de inversión, −20 % de precio o año seco el VAN es negativo: se corrigió el texto del Vol. 08
+  ("VAN positivo en todos los escenarios" ya no es cierto) y se agregó una línea en el resumen del Vol. 00.
+- CAD (F9): `calc/planos_cad.py` (ezdxf) dibuja en metros y exporta DXF a escala más PDF: PC-01 bocatoma (1:250),
+  PC-02 perfil de la tubería con los 4 anclajes (1:1500) y PM-01 casa de máquinas vertical con grúa de 50 t (1:200).
+  Las láminas PC-01 y PC-02 se agregaron al Vol. 10; PM-01 reemplaza la lámina matplotlib (que se quitó de `planos_obras.py`).
+- Forma: tildes en subíndices (`\text{}`) en Vols. 05, 05-B y 06; fecha "Diciembre de 2026" en carátulas y láminas;
+  carátula "RÍO SANDIA" → "RÍO INAMBARI"; tablas y ecuaciones fuera de margen corregidas en Vols. 01, 05 y 05-C.
+- Normas: 6 requisitos pasan a VERIFICADO por lectura web (NOR-ELEC-02 D.L. 1002 art. 3; NOR-ELEC-07 NTCSE 5.1.2;
+  NOR-AMB-01 Ley 27446 art. 3 y RPAAE art. 7.1; NOR-SOC-01 Ley 29785 art. 2; NOR-CIV-01 zona 2 de Limbani; NOR-CIV-04
+  E.030 art. 34.2). Citas en `normativa/textos/EXTRACTOS_WEB_2026-12-12.md`; los PDF no se pudieron descargar desde el entorno.
+  Quedan 21 por leer. Criterios de NOR-ELEC-04/09 y NOR-AGUA-03 actualizados a 138 kV y río Inambari.
+- Vol. 05-D agregado al índice del Vol. 00. Recompilados todos los volúmenes (00–12, 05-B, 05-C, 05-D, 10 lista y A3):
+  sin errores, sin referencias indefinidas, sin líneas fuera de margen de más de 10 pt. `EXPEDIENTE_COMPLETO.pdf`: 159 páginas.
+- `verificar_normativa.py --md`: 54 requisitos, 0 NO CUMPLE, 0 errores (33 verificados, 21 por leer).
+
+**Archivos tocados:** `calc/{estructural,complementos,calculos,planos_obras,planos_cad}.py`, `ejecutar_todo.sh`, `LEEME.txt`,
+resultados regenerados, `dxf/*.dxf`, `figuras/cad_*.pdf`, `comun/estilo_expediente.sty`, `.tex` de los Vols. 00, 01, 05, 05-B,
+05-C, 05-D, 06, 08, 10 (lista y A3), todos los PDF, `normativa/{requisitos.yaml,MATRIZ_NORMATIVA.md,textos/}`, `PLAN_CIERRE.md`.
+
+**Pendiente (para la revisión del 13 al 17):** nombres de los 4 integrantes en carátulas; PH-01 sigue con la sección del
+barraje antigua (la vigente está en PC-01); DXF de desarenador, canal, planta general y unifilar; 21 normas; el barrido de
+sitios del Vol. 01 usa su propio modelo de costos y no recoge el aumento de la bocatoma; `sitio_config.py` y
+`hidrologia_inambari.py` no se pudieron reejecutar (falta `region60.npz`, que pide pysheds), sus salidas no cambiaron.

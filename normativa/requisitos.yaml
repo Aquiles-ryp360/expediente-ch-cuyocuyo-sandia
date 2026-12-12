@@ -1,5 +1,5 @@
 # =====================================================================================
-# REGISTRO DE REQUISITOS NORMATIVOS Y CRITERIOS DE DISEÑO — PCH Cuyocuyo–Sandia
+# REGISTRO DE REQUISITOS NORMATIVOS Y CRITERIOS DE DISEÑO — PCH Inambari–Limbani (antes Cuyocuyo–Sandia)
 # =====================================================================================
 # Un requisito = UNA exigencia concreta (atómica). Nunca "cumplir la ley X" a secas.
 # Este archivo es la memoria permanente del proyecto: si un criterio no está aquí,
@@ -54,10 +54,10 @@ requisitos:
   criterio: "Capacidad instalada <= 20 MW"
   chequeo: "R['Pe'] <= 20000"
   evidencia: "Vol. 00 ficha técnica (Pe)"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: ""
+  texto_oficial: normativa/textos/EXTRACTOS_WEB_2026-12-12.md
+  cita: "Tratándose de la energía hidráulica, cuando la capacidad instalada no sobrepasa de los 20 MW."
+  estado: VERIFICADO
+  nota: "Leído el 2026-12-12 en el texto del D.L. 1002 (congreso.gob.pe), lectura web. Confirmar que el art. 3 no tenga modificación posterior."
 
 - id: NOR-ELEC-03
   norma: COES-PR20
@@ -81,7 +81,7 @@ requisitos:
   etapa: DISENO
   aplica_a: [linea]
   requisito: Distancias verticales mínimas de seguridad de conductores sobre el terreno, vías y cruces para la tensión de la línea.
-  criterio: "Valor de tabla para 60 kV (extraer)"
+  criterio: "Valor de tabla para 138 kV (extraer)"
   chequeo: ""
   evidencia: "Vol. 06 planilla de estructuras"
   texto_oficial: ""
@@ -121,18 +121,18 @@ requisitos:
 
 - id: NOR-ELEC-07
   norma: NTCSE
-  articulo: "Calidad de producto - tensión"
+  articulo: "Num. 5.1.2 (Tolerancias de tensión)"
   tipo: REGLAMENTO
   etapa: OPERACION
   aplica_a: [generador, conexion]
   requisito: Tolerancia de tensión en el punto de entrega.
-  criterio: "±5 % (verificar valor y si difiere en sistemas rurales)"
+  criterio: "±5.0 % en todas las etapas y niveles de tensión (±7.5 % solo en redes secundarias urbano-rurales y rurales; no aplica a 13.8/138 kV)"
   chequeo: ""
   evidencia: "Vol. 05 §Conductores"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: ""
+  texto_oficial: normativa/textos/EXTRACTOS_WEB_2026-12-12.md
+  cita: "en todas las Etapas y en todos los niveles de tensión, es de hasta el ±5.0% de las tensiones nominales de tales puntos."
+  estado: VERIFICADO
+  nota: "Leído el 2026-12-12 en el D.S. 020-97-EM (gob.pe), lectura web."
 
 - id: NOR-ELEC-08
   norma: RESESATAE
@@ -156,7 +156,7 @@ requisitos:
   etapa: PERMISOS
   aplica_a: [linea, canal, tuberia, bocatoma]
   requisito: Imposición de servidumbres (acueducto, obras hidráulicas, electroducto) y franja de servidumbre de la línea.
-  criterio: "Ancho de franja para 60 kV (extraer)"
+  criterio: "Ancho de franja para 138 kV (extraer)"
   chequeo: ""
   evidencia: ""
   texto_oficial: ""
@@ -292,7 +292,7 @@ requisitos:
   etapa: OPERACION
   aplica_a: [descarga, desarenador]
   requisito: Las purgas del desarenador y la descarga no deben deteriorar la calidad del agua respecto al ECA aplicable.
-  criterio: "Categoría según clasificación ANA del río Sandia"
+  criterio: "Categoría según clasificación ANA del río Inambari"
   chequeo: ""
   evidencia: ""
   texto_oficial: ""
@@ -303,7 +303,7 @@ requisitos:
 # ------------------------------- AMBIENTAL / SOCIAL ---------------------------------
 - id: NOR-AMB-01
   norma: SEIA
-  articulo: "Obligatoriedad de certificación ambiental"
+  articulo: "Ley 27446, art. 3; RPAAE (D.S. 014-2019-EM), art. 7.1"
   tipo: LEY
   etapa: PERMISOS
   aplica_a: [proyecto]
@@ -311,10 +311,10 @@ requisitos:
   criterio: ""
   chequeo: ""
   evidencia: "Vol. 11 TdR 4"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: ""
+  texto_oficial: normativa/textos/EXTRACTOS_WEB_2026-12-12.md
+  cita: "No podrá iniciarse la ejecución de proyectos ni actividades [...]"
+  estado: VERIFICADO
+  nota: "Leído el 2026-12-12 por web (faolex): Ley 27446 art. 3 y RPAAE art. 7.1. La lectura no devolvió el art. 3 completo; contrastar con el PDF."
 
 - id: NOR-AMB-02
   norma: RPAAE
@@ -322,14 +322,14 @@ requisitos:
   tipo: REGLAMENTO
   etapa: PERMISOS
   aplica_a: [proyecto]
-  requisito: Determinar el instrumento de gestión ambiental (DIA, EIA-sd, EIA-d) que corresponde a una hidroeléctrica de ~7 MW.
+  requisito: Determinar el instrumento de gestión ambiental (DIA, EIA-sd, EIA-d) que corresponde a una hidroeléctrica de ~20 MW (2 Pelton).
   criterio: "Según anexo de categorización del reglamento vigente y su modificatoria"
   chequeo: ""
   evidencia: "Vol. 11"
   texto_oficial: ""
   cita: ""
   estado: PENDIENTE_TEXTO
-  nota: "El expediente cita D.S. 011-2026-EM como modificatoria: verificar número y contenido."
+  nota: "2026-12-12: el RPAAE (D.S. 014-2019-EM) se leyó por web hasta el Título III, pero no su Anexo 1 (clasificación anticipada); la categoría sigue sin verificar. Art. 13.6: la autoridad puede asignar otra categoría. El expediente cita D.S. 011-2026-EM como modificatoria: verificar número y contenido."
 
 - id: NOR-AMB-03
   norma: LEY-ANP
@@ -363,18 +363,18 @@ requisitos:
 
 - id: NOR-SOC-01
   norma: CONSULTA-PREVIA
-  articulo: "Ámbito de aplicación"
+  articulo: "Ley 29785, art. 2"
   tipo: LEY
   etapa: PERMISOS
   aplica_a: [proyecto]
-  requisito: Si la medida administrativa (concesión) afecta derechos colectivos de pueblos indígenas (p. ej. comunidades campesinas quechuas de Cuyocuyo), el Estado debe realizar consulta previa.
+  requisito: "Si la medida administrativa (concesión) afecta derechos colectivos de pueblos indígenas (comunidades campesinas del área de Limbani), el Estado debe realizar consulta previa."
   criterio: "Revisar la Base de Datos Oficial de Pueblos Indígenas del Ministerio de Cultura"
   chequeo: ""
   evidencia: ""
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: "No estaba en la matriz original: AGREGADO en la revisión 2026-12-10."
+  texto_oficial: normativa/textos/EXTRACTOS_WEB_2026-12-12.md
+  cita: "Es el derecho de los pueblos indígenas u originarios a ser consultados de forma previa sobre las medidas legislativas o administrativas que afecten directamente sus derechos colectivos"
+  estado: VERIFICADO
+  nota: "Texto leído el 2026-12-12 (congreso.gob.pe, lectura web). Agregado en la revisión 2026-12-10. Lo que falta es un dato, no la norma: revisar la Base de Datos Oficial de Pueblos Indígenas para el área."
 
 - id: NOR-AMB-05
   norma: LEY-FORESTAL
@@ -402,13 +402,10 @@ requisitos:
   criterio: "Limbani (Sandia, Puno): zona 2, Z = 0.25; categoría A2 (generación de electricidad), U = 1.5"
   chequeo: "V['EZ'] >= 0.25 and V['EU'] >= 1.5"
   evidencia: "Vol. 05-D §1 (calc/estructural.py)"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: "2026-12-12: zona 2 para Limbani leída en la traducción al inglés de la E.030-2018 (IISEE, Anexo 2, provincia Sandia).
-    Tabla de Z, U = 1.5 para 'instalaciones de generación y transformación de electricidad' (A2) y art. 7.3 (estructuras
-    hidráulicas) leídos en la NT E.030 2026 publicada en gob.pe; el anexo de zonificación 2026 no se pudo leer completo.
-    Falta guardar el texto oficial en normativa/textos/ y confirmar la zona en el anexo vigente."
+  texto_oficial: normativa/textos/EXTRACTOS_WEB_2026-12-12.md
+  cita: "LIMBANI ... zona 2 (Anexo N° 01, D.S. 003-2016-VIVIENDA); Tabla N° 1: zona 2 = 0,25; A2 'Instalaciones de generación y transformación de electricidad' U = 1,5 (NT E.030 2026)"
+  estado: VERIFICADO
+  nota: "2026-12-12: zona 2 para Limbani leída en el anexo de la E.030 de 2016 (y en la traducción IISEE de 2018). Z, U y C/R leídos en la NT E.030 2026 (gob.pe). El anexo de zonificación 2026 no se pudo leer hasta Puno: si cambiara la zona de Limbani, corregir EZ en calc/estructural.py."
 
 - id: NOR-CIV-02
   norma: RNE-E060
@@ -423,7 +420,7 @@ requisitos:
   texto_oficial: ""
   cita: ""
   estado: PENDIENTE_TEXTO
-  nota: ""
+  nota: "2026-12-12: solo se pudo leer la propuesta E.060 2019 (CIP): Tabla 4.3.1, clase W2 (contacto con agua, baja permeabilidad): a/mc 0,50 y f'c 28 MPa, igual a lo adoptado. El recubrimiento no se pudo leer y la versión vigente (D.S. 010-2009-VIVIENDA) no se consiguió en fuente legible; queda por verificar."
 
 - id: NOR-CIV-03
   norma: RNE-E050
@@ -737,10 +734,10 @@ requisitos:
   criterio: "C/R >= 0.11"
   chequeo: "V['ECR'] >= 0.11"
   evidencia: "Vol. 05-D §5"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: "Leído en la NT E.030 2026 (gob.pe) el 2026-12-12; falta guardar el texto en normativa/textos/."
+  texto_oficial: normativa/textos/EXTRACTOS_WEB_2026-12-12.md
+  cita: "El valor de C/R debe cumplir con: C/R ≥ 0,11"
+  estado: VERIFICADO
+  nota: "Leído en la NT E.030 2026 (gob.pe), art. 34.2, el 2026-12-12 por lectura web."
 
 - id: CT-EST-01
   norma: CRIT-PCH

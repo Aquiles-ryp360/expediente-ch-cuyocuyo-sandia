@@ -23,6 +23,7 @@
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores3.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores4.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores8.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores_mapa.tex}
 \graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
 \definecolor{AzulUNO}{HTML}{0B3D91}
@@ -37,7 +38,7 @@
 \newcommand{\Proyecto}{PEQUEÑA CENTRAL HIDROELÉCTRICA INAMBARI--LIMBANI (\PeMW~MW)}
 \newcommand{\Alumno}{DILMAR HUMBERTO SIGUAYRO COILA}
 \newcommand{\Docente}{GREGORIO MEZA MAROCHO}
-\newcommand{\Fecha}{OCTUBRE 2026}
+\newcommand{\Fecha}{DICIEMBRE 2026}
 
 % ---------------------------------------------------------------------
 % \Lamina{código}{título}{escala}{contenido (390x220 mm)}{notas}
@@ -168,7 +169,18 @@ LT 138 kV: \nEstr~estructuras (vano medio \vanoMed~m); planilla completa en el V
 % =====================================================================
 \Lamina{PH-01}{OBRAS HIDRÁULICAS: SECCIONES TÍPICAS (BARRAJE, CANAL, DESARENADOR, CÁMARA DE CARGA)}{1:100 / 1:50 / 1:250}{\includegraphics[width=390mm,height=220mm]{pl_secciones.pdf}}%
 {\NotasGen\par Dimensiones según el Vol.~05 (cálculos justificativos). Avenida de diseño $Q_{100}$ = \QcienV~m$^3$/s.
-Concreto f'c 210--280 kg/cm$^2$, acero fy 4200 kg/cm$^2$.}
+Concreto f'c 210--280 kg/cm$^2$, acero fy 4200 kg/cm$^2$. Las dimensiones estructurales del barraje (dentellones, poza y muros)
+son las del Vol.~05-D y la lámina PC-01.}
+
+% =====================================================================
+\Lamina{PC-01}{BOCATOMA: CORTE DEL BARRAJE Y PLANTA (DIMENSIONES DEL VOL. 05-D)}{1:250}{\includegraphics[width=390mm,height=220mm]{cad_pc01.pdf}}%
+{\NotasGen\par Dibujo CAD (DXF en el Vol.~13: \texttt{dxf/PC-01\_Bocatoma.dxf}). Cotas en metros, relativas al lecho del río.
+Predimensionamiento sin estudio de mecánica de suelos: los supuestos del terreno están en el Vol.~05-D.}
+
+% =====================================================================
+\Lamina{PC-02}{TUBERÍA FORZADA: PERFIL CON TRAMOS, BLOQUES DE ANCLAJE Y SILLETAS}{1:1500}{\includegraphics[width=390mm,height=220mm]{cad_pc02.pdf}}%
+{\NotasGen\par Dibujo CAD (DXF en el Vol.~13: \texttt{dxf/PC-02\_Tuberia\_anclajes.dxf}). Bloques de anclaje del Vol.~05-D
+(\EVancTot~m$^3$ en total) y planilla de silletas del Vol.~06. Perfil recto de diseño; el trazo definitivo sale de la topografía.}
 
 % =====================================================================
 \Lamina{PT-01}{TURBINA PELTON: RODETE -- VISTA FRONTAL, CORTE A-A Y MODELO 3D}{\EscRod}{\includegraphics[width=390mm,height=220mm]{pl_rodete.pdf}}%
@@ -204,9 +216,10 @@ $\eta_h=2\varphi^2k_u(1-k_u)(1+\psi\cos\beta_2)$ \qquad $\eta_t\approx$ 89\,\%}}
 El diagrama de colina es una estimación teórica; el definitivo lo entrega el fabricante a partir del ensayo de modelo.}
 
 % =====================================================================
-\Lamina{PM-01}{CASA DE MÁQUINAS: DISPOSICIÓN GENERAL DE EQUIPOS (PLANTA Y CORTE A-A)}{1:200}{\includegraphics[width=390mm,height=220mm]{pl_casa_maquinas.pdf}}%
+\Lamina{PM-01}{CASA DE MÁQUINAS: DISPOSICIÓN GENERAL DE EQUIPOS (PLANTA Y CORTE A-A)}{1:200}{\includegraphics[width=390mm,height=220mm]{cad_pm01.pdf}}%
 {\NotasGen\par Grupos de eje vertical: turbina Pelton de \zsel{} inyectores + generador síncrono de \SgenNom~kVA (D = \GDg~m, L = \GLg~m).
-Puente grúa de 20 t para la pieza más pesada ($\approx$\Gmrotor~t). Volante de inercia según el Vol.~05-B.}
+Nave de \ELcm~$\times$ \EBcm~m y puente grúa de \Ecapg~t para la pieza más pesada (rotor $\approx$\Gmrotor~t), según el Vol.~05-D.
+DXF en el Vol.~13: \texttt{dxf/PM-01\_Casa\_maquinas.dxf}.}
 
 % =====================================================================
 \Lamina{PE-01}{DIAGRAMA UNIFILAR Y SISTEMA ELÉCTRICO DE LA CENTRAL}{S/E}{%

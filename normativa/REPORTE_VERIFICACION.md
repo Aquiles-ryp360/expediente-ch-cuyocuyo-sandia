@@ -5,12 +5,12 @@ Generado por `normativa/verificar_normativa.py`. No editar a mano.
 | ID | Norma | Estado del texto | Resultado | Requisito |
 |---|---|---|---|---|
 | NOR-ELEC-01 | LCE | VERIFICADO | **MANUAL (sin chequeo automático)** | La generación con recursos hidráulicos de más de 500 kW requiere concesión definitiva. |
-| NOR-ELEC-02 | DL1002 | PENDIENTE_TEXTO | **CUMPLE** | Para calificar como RER la central hidroeléctrica no debe superar el límite de capacidad instalada. |
+| NOR-ELEC-02 | DL1002 | VERIFICADO | **CUMPLE** | Para calificar como RER la central hidroeléctrica no debe superar el límite de capacidad instalada. |
 | NOR-ELEC-03 | COES-PR20 | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Estudio de pre-operatividad aprobado por el COES antes de conectar al SEIN; luego estudio de operatividad. |
 | NOR-ELEC-04 | CNE-S-2011 | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Distancias verticales mínimas de seguridad de conductores sobre el terreno, vías y cruces para la tensión de la línea. |
 | NOR-ELEC-05 | CNE-S-2011 | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Distancias horizontales a edificaciones y separación entre conductores. |
 | NOR-ELEC-06 | CNE-S-2011 | PENDIENTE_TEXTO | **CUMPLE** | Sistema de puesta a tierra que limite tensiones de toque y paso. |
-| NOR-ELEC-07 | NTCSE | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Tolerancia de tensión en el punto de entrega. |
+| NOR-ELEC-07 | NTCSE | VERIFICADO | **MANUAL (sin chequeo automático)** | Tolerancia de tensión en el punto de entrega. |
 | NOR-ELEC-08 | RESESATAE | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Reglamento de seguridad y salud en el trabajo con electricidad aplicable a montaje y operación. |
 | NOR-ELEC-09 | LCE | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Imposición de servidumbres (acueducto, obras hidráulicas, electroducto) y franja de servidumbre de la línea. |
 | NOR-AGUA-01 | LRH | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Acreditación de disponibilidad hídrica, autorización de ejecución de obras y licencia de uso de agua. |
@@ -22,13 +22,13 @@ Generado por `normativa/verificar_normativa.py`. No editar a mano.
 | NOR-AGUA-08 | ANA-CAUDAL-ECO | VERIFICADO | **MANUAL (sin chequeo automático)** | Reporte del monitoreo del caudal ecológico a la AAA desde el inicio de operación. |
 | NOR-AMB-06 | CULTURA-CUYOCUYO | VERIFICADO | **MANUAL (sin chequeo automático)** | Cualquier obra que pueda impactar el Paisaje Cultural Cuyocuyo (Patrimonio Cultural de la Nación, distrito de Cuyocuyo) debe ser evaluada antes conforme a la normativa del sector Cultura. |
 | NOR-AGUA-03 | ECA-AGUA | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Las purgas del desarenador y la descarga no deben deteriorar la calidad del agua respecto al ECA aplicable. |
-| NOR-AMB-01 | SEIA | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Ningún proyecto sujeto al SEIA puede iniciar obras sin certificación ambiental. |
-| NOR-AMB-02 | RPAAE | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Determinar el instrumento de gestión ambiental (DIA, EIA-sd, EIA-d) que corresponde a una hidroeléctrica de ~7 MW. |
+| NOR-AMB-01 | SEIA | VERIFICADO | **MANUAL (sin chequeo automático)** | Ningún proyecto sujeto al SEIA puede iniciar obras sin certificación ambiental. |
+| NOR-AMB-02 | RPAAE | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Determinar el instrumento de gestión ambiental (DIA, EIA-sd, EIA-d) que corresponde a una hidroeléctrica de ~20 MW (2 Pelton, embalse de regulación nulo). |
 | NOR-AMB-03 | LEY-ANP | PENDIENTE_TEXTO | **CUMPLE** | Si el proyecto se superpone a un ANP o su zona de amortiguamiento, requiere compatibilidad de SERNANP. |
 | NOR-AMB-04 | CULTURA-CIRA | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Obtener CIRA (o el certificado vigente que lo reemplace) y plan de monitoreo arqueológico antes de remover suelo. |
-| NOR-SOC-01 | CONSULTA-PREVIA | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Si la medida administrativa (concesión) afecta derechos colectivos de pueblos indígenas (p. ej. comunidades campesinas quechuas de Cuyocuyo), el Estado debe realizar consulta previa. |
+| NOR-SOC-01 | CONSULTA-PREVIA | VERIFICADO | **MANUAL (sin chequeo automático)** | Si la medida administrativa (concesión) afecta derechos colectivos de pueblos indígenas (comunidades campesinas del área de Limbani), el Estado debe realizar consulta previa. |
 | NOR-AMB-05 | LEY-FORESTAL | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Si el trazo afecta cobertura boscosa, se requiere autorización de desbosque. |
-| NOR-CIV-01 | RNE-E030 | PENDIENTE_TEXTO | **CUMPLE** | Diseño sismorresistente con el factor de zona del distrito. |
+| NOR-CIV-01 | RNE-E030 | VERIFICADO | **CUMPLE** | Diseño sismorresistente con el factor de zona del distrito. |
 | NOR-CIV-02 | RNE-E060 | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Concreto armado en contacto con agua: resistencia mínima, recubrimiento y control de fisuración. |
 | NOR-CIV-03 | RNE-E050 | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | EMS obligatorio para cimentaciones. |
 | CT-HID-01 | CRIT-PCH | VERIFICADO | **CUMPLE** | Barraje y muros dimensionados para la avenida de diseño y verificados para una avenida mayor. |
@@ -50,7 +50,7 @@ Generado por `normativa/verificar_normativa.py`. No editar a mano.
 | CT-PRO-01 | IEEE-C37.102 | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | Cada generador debe tener al menos diferencial, pérdida de excitación, potencia inversa, secuencia negativa, falla a tierra del estátor 100 %, sobre/subfrecuencia, sobre/subtensión, V/Hz y sobrecorriente de respaldo. |
 | CT-TRA-01 | CRIT-PCH | VERIFICADO | **CUMPLE** | La potencia del transformador elevador no debe ser menor que la suma de las potencias nominales de los generadores. |
 | CT-TRA-02 | IEEE-C37.102 | PENDIENTE_TEXTO | **MANUAL (sin chequeo automático)** | El transformador elevador debe tener protección diferencial con restricción de armónicos, Buchholz, temperatura y sobrecorriente de respaldo. |
-| NOR-CIV-04 | RNE-E030 | PENDIENTE_TEXTO | **CUMPLE** | En el análisis estático, el cociente C/R no debe ser menor que 0.11. |
+| NOR-CIV-04 | RNE-E030 | VERIFICADO | **CUMPLE** | En el análisis estático, el cociente C/R no debe ser menor que 0.11. |
 | CT-EST-01 | CRIT-PCH | VERIFICADO | **CUMPLE** | El barraje debe ser estable al volteo y al deslizamiento, con la resultante en el núcleo y presiones admisibles, en los casos normal, avenida Q100 y sismo. |
 | CT-EST-02 | CRIT-PCH | VERIFICADO | **CUMPLE** | El recorrido de filtración ponderado bajo el barraje y la poza debe ser mayor que C_w por la máxima diferencia de carga. |
 | CT-EST-03 | CRIT-PCH | VERIFICADO | **CUMPLE** | Los muros de encauzamiento deben ser estables al volteo y al deslizamiento en los casos estático, sísmico (Mononobe-Okabe) y de desembalse rápido. |
@@ -59,6 +59,6 @@ Generado por `normativa/verificar_normativa.py`. No editar a mano.
 | CT-EST-06 | CRIT-PCH | VERIFICADO | **CUMPLE** | El bloque de cada unidad debe pesar al menos 3 veces la máquina y su frecuencia natural debe alejarse al menos 20 % de la de operación y de la de embalamiento. |
 | CT-EST-07 | CRIT-PCH | VERIFICADO | **CUMPLE** | La capacidad del puente grúa debe superar en 15 % la pieza más pesada a izar (rotor del generador). |
 
-- Estados: {'VERIFICADO': 27, 'PENDIENTE_TEXTO': 27}
+- Estados: {'VERIFICADO': 33, 'PENDIENTE_TEXTO': 21}
 - NO CUMPLE: 0 — ERRORES: 0
 - Componentes sin requisitos: ninguno

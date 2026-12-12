@@ -3,6 +3,7 @@
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores8.tex}
 \graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
 \renewcommand{\Volumen}{Cálculos justificativos}
 \renewcommand{\VolNum}{05}
@@ -42,7 +43,7 @@ Seguridad eléctrica & CNE Suministro 2011 (R.M. 214-2011-MEM/DM); CNE Utilizaci
 \subsection{Datos básicos de diseño}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{@{}lll@{}}
+\begin{tabularx}{\linewidth}{@{}lX>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Parámetro} & \textbf{Valor} & \textbf{Origen}\\
 \midrule
@@ -56,7 +57,7 @@ Frecuencia del sistema & 60~Hz & SEIN\\
 Precio de referencia de la energía & \precioV~US\$/MWh & Tercera subasta RER (2013)\\
 Tasa de descuento / vida útil & \tasaV\% / \vidaV~años & Art.~79 LCE / criterio\\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 % =====================================================================
@@ -115,7 +116,7 @@ Según la R.J. 267-2019-ANA (art.~4 y Anexo~I, numeral 4.2), el caudal ecológic
 El método hidrológico toma como referencia el 15~\% del caudal medio mensual:
 \[
 Q_{eco,mes}=0.15\,\bar Q_{mes}\;\Rightarrow\;Q_{eco}=\QecoMin\ \text{a}\ \QecoMax\ \text{m}^3/\text{s},
-\qquad Q_{disp}=Q_{río}-Q_{eco}
+\qquad Q_{disp}=Q_{\text{río}}-Q_{eco}
 \]
 Si el proyecto se clasifica como EIA-sd o EIA-d, la norma exige el método de simulación de hábitat
 (art.~6.1~b). En ese caso el 15~\% es solo un valor inicial y la AAA aprueba el definitivo. El proyecto incluye
@@ -154,10 +155,10 @@ Se usaron tres métodos y se adoptó el mayor:
 de área 0.65 y factor de Fuller. Resultado: $Q_{100}=\QcienReg$~\mtres.
 \item \textbf{Gumbel sobre la serie diaria modelada, más Fuller.} Solo es indicativo, porque GR2M suaviza los picos.
 \end{enumerate}
-\[
-\alpha=\frac{\sqrt6\,s}{\pi}=\gumAlpha,\qquad u=\bar x-0.5772\,\alpha=\gumU,\qquad
-Q_T=u+\alpha\,y_T,\quad \frac{Q_{inst}}{Q_{diario}}=1+\frac{2.66}{A^{0.3}}=\fuller
-\]
+\begin{gather*}
+\alpha=\frac{\sqrt6\,s}{\pi}=\gumAlpha,\qquad u=\bar x-0.5772\,\alpha=\gumU,\\
+Q_T=u+\alpha\,y_T,\qquad \frac{Q_{inst}}{Q_{diario}}=1+\frac{2.66}{A^{0.3}}=\fuller
+\end{gather*}
 \begin{table}[H]
 \centering\small
 \caption{Caudales de avenida de la serie modelada, Gumbel y Fuller (m$^3$/s), $\bar x=\gumMu$, $s=\gumSd$}
@@ -194,7 +195,7 @@ La inversión se calcula por componentes: el presupuesto original del Vol.~08 se
 (canal por longitud y sección; tubería por peso de acero; equipos según $P^{0.7}$; línea de 138~kV de \LltV~km; mejora de la vía
 de acceso; obras civiles menores):
 \[
-I(Q_d)=I_{canal}+I_{tubería}+I_{bocatoma}+I_{equipos}+I_{civil}+I_{línea}+I_{vía}
+I(Q_d)=I_{canal}+I_{\text{tubería}}+I_{bocatoma}+I_{equipos}+I_{civil}+I_{\text{línea}}+I_{\text{vía}}
 \]
 \[
 VAN=\frac{E\,p-0.02\,I}{FRC}-I,\quad FRC=\crfV
@@ -390,7 +391,7 @@ Acero ASTM A36 ($\sigma_y=\sigy$~MPa), esfuerzo admisible $\sigma_{adm}=0.6\sigm
 eficiencia de soldadura $k_s=\ksold$, sobreespesor por corrosión \ecorr~mm. La sobrepresión se distribuye
 linealmente desde la cámara de carga (0) hasta la válvula ($\Delta H$).
 \[
-e=\frac{p\,D}{2\,\sigma_{adm}\,k_s}+e_c,\qquad e_{mín}=\max\!\left(\frac{D+508}{400};\ 6\right)=\eminf\ \text{mm}
+e=\frac{p\,D}{2\,\sigma_{adm}\,k_s}+e_c,\qquad e_{\text{mín}}=\max\!\left(\frac{D+508}{400};\ 6\right)=\eminf\ \text{mm}
 \]
 \begin{table}[H]
 \centering\scriptsize\setlength{\tabcolsep}{4pt}
@@ -402,7 +403,7 @@ e=\frac{p\,D}{2\,\sigma_{adm}\,k_s}+e_c,\qquad e_{mín}=\max\!\left(\frac{D+508}
 \tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_espesores.tex}
 \end{tabular}
 \end{table}
-Verificación en el tramo inferior: $p_{máx}=\rho g(H_s+\Delta H)=\pmax$~MPa;\;
+Verificación en el tramo inferior: $p_{\text{máx}}=\rho g(H_s+\Delta H)=\pmax$~MPa;\;
 $e=\frac{\pmax(\DV\times10^3)}{2(\sigadm)(\ksold)}+\ecorr=\ecalcUlt$~mm $\Rightarrow$ \textbf{\eUlt~mm}.
 Peso total estimado (incluye 10\% por bridas y anillos): \textbf{\Wtub~t}.
 \begin{figure}[H]\centering
@@ -421,8 +422,9 @@ V_{concreto}\geq\frac{1.5\,F}{\mu\,\gamma_c}=\frac{1.5F}{0.5(23.5)}=\boxed{\Vanc
 \]
 \item Juntas de dilatación aguas abajo de cada anclaje.
 \end{itemize}
-Este valor es una estimación inicial. El diseño de los cuatro bloques en el perfil real de la tubería, con todas las
-fuerzas y las verificaciones de estabilidad, está en el Vol.~05-D (Cálculo estructural).
+Este valor es una estimación inicial para un solo codo. El diseño de los cuatro bloques en el perfil real de la tubería,
+con todas las fuerzas y las verificaciones de estabilidad, está en el Vol.~05-D (Cálculo estructural): suman
+\EVancTot~m\textsuperscript{3} de concreto, que es el volumen que usan la planilla (Vol.~06) y los metrados (Vol.~07).
 
 % =====================================================================
 \section{POTENCIA Y ENERGÍA}
@@ -546,7 +548,7 @@ $\Rightarrow$ Celdas de \Vgen~kV de 25~kA y equipos de 145~kV de 31.5~kA cubren 
 \section{CONDUCTORES}
 \subsection{Cables de potencia generador--celdas (\Vgen~kV)}
 \[
-I_{diseño}=1.25\,I_g=\Idiscab\ \text{A}
+I_{\text{diseño}}=1.25\,I_g=\Idiscab\ \text{A}
 \]
 \[
 \text{N2XSY 1}\times400\ \text{mm}^2\ 8.7/15\ \text{kV: } \ampcab\ \text{A}\times\fccab=\ampcorr\ \text{A}>\Idiscab\ \text{A}\ \checkmark
@@ -562,7 +564,7 @@ I=\frac{P}{\sqrt3V\cos\varphi}=\Ilt\ \text{A};\quad\text{AAAC 240 mm}^2\ (\appro
 \Delta V\%=\frac{\sqrt3\,I\,L\,(R\cos\varphi+X\sin\varphi)}{V}\times100=\boxed{\dvlt\%}<5\%\ \checkmark
 \]
 \[
-P_{pérd}=3I^2RL=\Perdlt\ \text{kW}\ (\Perdltpct\%)
+P_{\text{pérd}}=3I^2RL=\Perdlt\ \text{kW}\ (\Perdltpct\%)
 \]
 con $R=\rlkm$~$\Omega$/km y $X=\xlkm$~$\Omega$/km.
 

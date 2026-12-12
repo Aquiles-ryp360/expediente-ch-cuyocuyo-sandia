@@ -4,7 +4,6 @@ PCH Inambari–Limbani — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
 
 Lee : resultados/resultados.json, resultados/turbina.json
 Salida:
-  figuras/pl_casa_maquinas.pdf  lámina PM-01 (planta Esc. 1:125 y corte Esc. 1:125)
   figuras/pl_secciones.pdf      lámina PH-01 (secciones típicas de obras hidráulicas)
   resultados/valores4.tex       macros del dimensionamiento del generador (método de Esson)
 """
@@ -382,7 +381,7 @@ def lamina_secciones():
 
 
 if __name__ == "__main__":
-    lamina_casa()
+    # PM-01 (casa de máquinas de eje vertical) se dibuja en calc/planos_cad.py con las medidas del Vol. 05-D
     lamina_secciones()
     print(f"Generador: D={Dg} L={Lg:.3f} tau={tau:.3f} v={v_nom:.1f}/{v_emb:.1f} m/s  Jgen={J_gen/1e3:.2f} Jdisp={J_disp/1e3:.2f} "
           f"Jreq={J_req/1e3:.2f} falta={falta/1e3:.2f}  rotor={m_rotor/1e3:.1f} t  volante J={J_vol/1e3:.2f} m={m_vol/1e3:.2f} t")

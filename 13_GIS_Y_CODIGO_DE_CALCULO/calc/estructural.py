@@ -452,6 +452,17 @@ tabla("supuestos", [
     f"Concreto & Simple (barraje, anclajes) / armado & {GC_SIMPLE} / {GC_ARM} kN/m$^3$; $f'_c$={FC:.0f} MPa; $f_y$={FY:.0f} MPa \\\\",
 ])
 
+# ================================ METRADO (lo usa complementos.py) ================================
+E_DENT = 0.60                                       # espesor de los dentellones (supuesto de metrado)
+OUT["metrado"] = dict(
+    A_barraje=(c_cr + b) / 2 * H + E_DENT * (d1 + d2),   # m2 por metro de ancho del río
+    e_poza=e_poza,                                       # m (losa de la poza)
+    A_muro=(t_cor + t_base) / 2 * (Hm - hz) + Bz * hz,   # m2 por metro de muro
+    V_anclajes=sum(x["V"] for x in anc),
+    V_bloques_unidad=2 * a_blk * b_blk * h_blk,          # m3, las dos unidades
+    A_casa=L_cm * B_cm, grua_t=cap_g, e_dent=E_DENT)
+put("Edent", E_DENT)
+
 (RES / "valores8.tex").write_text("% Generado por calc/estructural.py (Vol. 05-D)\n" +
                                   "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in V.items()), encoding="utf-8")
 (RES / "estructural.json").write_text(json.dumps(OUT, indent=1, ensure_ascii=False), encoding="utf-8")

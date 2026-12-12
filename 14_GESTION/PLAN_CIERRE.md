@@ -3,18 +3,23 @@
 > Entrega al Ing. Gregorio Meza Marocho: **sábado 19 de diciembre de 2026** (fecha fijada del curso).
 > Plan armado el 12-dic-2026. Contenido congelado el **jueves 17 a las 20:00**; el viernes 18 es solo para compilar y
 > revisar, y el sábado 19 queda de margen.
+>
+> **Actualización 12-dic (compilación adelantada):** a pedido de Renzo, el expediente completo ya se compiló el 12-dic
+> (rama `cierre-adelantado`, 159 páginas) para que el equipo tenga del 13 al 17 para revisarlo. Las tareas 1, 3, 5 y 7
+> están hechas, la 2 en parte y la 4 en parte (ver la tabla). Del 13 al 17 el trabajo es **revisar**, completar lo marcado
+> como pendiente y volver a compilar solo si algo cambia.
 
 ## 1. Qué falta
 
 | # | Tarea | Depende de | Volumen | Estado |
 |---|---|---|---|---|
-| 1 | Cálculo estructural (F10): barraje, muros, anclajes, casa de máquinas | — | 05-D | 🟡 en PR, falta revisar y compilar |
-| 2 | Planos CAD en DXF (F9): bocatoma, desarenador, canal, tubería con anclajes, casa de máquinas vertical, planta general, unifilar | 1 (medidas) | 10 | ⏳ |
-| 3 | Actualizar metrados y presupuesto con las cantidades del 05-D (anclajes 440 m³ en vez de 243, muros, barraje, poza) | 1 | 07, 08 | ⏳ |
-| 4 | Leer los 27 requisitos "Por leer" y guardar los textos oficiales | — | 12 | ⏳ |
-| 5 | Forma: tildes en subíndices (`Q_{río}` → `Q_{\text{río}}`) en Vols. 05, 05-B y 06; líneas fuera de margen en 05 y 05-C; fecha "Octubre de 2026" → "Diciembre de 2026" en carátulas y láminas | — | varios | ⏳ |
+| 1 | Cálculo estructural (F10): barraje, muros, anclajes, casa de máquinas | — | 05-D | ✅ fusionado (PR #3) y compilado |
+| 2 | Planos CAD en DXF (F9): bocatoma, desarenador, canal, tubería con anclajes, casa de máquinas vertical, planta general, unifilar | 1 (medidas) | 10 | 🟡 hechas PC-01 bocatoma, PC-02 tubería con anclajes y PM-01 casa de máquinas (`calc/planos_cad.py`, DXF en `13_.../dxf/`); faltan desarenador, canal, planta general y unifilar en DXF |
+| 3 | Actualizar metrados y presupuesto con las cantidades del 05-D (anclajes 440 m³ en vez de 243, muros, barraje, poza) | 1 | 07, 08 | ✅ recalculado con `complementos.py` (VAN baja de 1.83 a 0.89 M US$) |
+| 4 | Leer los 27 requisitos "Por leer" y guardar los textos oficiales | — | 12 | 🟡 6 verificados por lectura web el 12-dic (D.L. 1002, NTCSE, SEIA, consulta previa, E.030 zona y C/R); 21 siguen por leer (ver `normativa/textos/EXTRACTOS_WEB_2026-12-12.md`) |
+| 5 | Forma: tildes en subíndices (`Q_{río}` → `Q_{\text{río}}`) en Vols. 05, 05-B y 06; líneas fuera de margen en 05 y 05-C; fecha "Octubre de 2026" → "Diciembre de 2026" en carátulas y láminas | — | varios | ✅ (también "RÍO SANDIA" → "RÍO INAMBARI" en la carátula) |
 | 6 | Carátulas con los nombres de los 4 integrantes (hoy solo figura un estudiante en `\Autor`) | decisión del equipo | todos | ⏳ |
-| 7 | Integración: Vol. 05-D en el índice del Vol. 00 y en `EXPEDIENTE_COMPLETO.pdf`, recompilar todo, revisión cruzada | 1–6 | todos | ⏳ |
+| 7 | Integración: Vol. 05-D en el índice del Vol. 00 y en `EXPEDIENTE_COMPLETO.pdf`, recompilar todo, revisión cruzada | 1–6 | todos | ✅ 12-dic; repetir el 18 si hay cambios |
 
 **Orden:** el estructural va antes que los planos, porque los planos usan sus medidas. Las normas y la forma no dependen de
 nada y se hacen en paralelo desde el primer día.
@@ -55,3 +60,14 @@ Los números salen solo de `13_GIS_Y_CODIGO_DE_CALCULO/calc/*.py` (regla de `CLA
 - Formato de los planos: DXF + PDF A3 (propuesto), o A1 con rótulo de la UNA.
 - Nombres y orden de los 4 integrantes en las carátulas.
 - Si la entrega es solo en PDF o también impresa (si es impresa, imprimir el viernes 18).
+
+## 6. Revisión del equipo (13 al 17 de diciembre)
+Con el expediente ya compilado, cada integrante revisa su parte en `EXPEDIENTE_COMPLETO.pdf` y anota errores en un PR:
+- **A (Renzo):** Vols. 00, 07 y 08. El resultado económico quedó marginal (VAN 0.89 M US$, TIR 12.3 %; negativo con +20 %
+  de inversión, −20 % de precio o año seco). Decidir si se acepta así o se revisa algún supuesto de costo.
+- **B:** lámina PH-01 (sección del barraje dibujada en matplotlib con medidas anteriores; la medida vigente está en PC-01) y
+  DXF de desarenador y canal si da el tiempo.
+- **C:** láminas PC-02 y PM-01 contra el Vol. 05-D; planta general y unifilar en DXF si da el tiempo.
+- **D:** normas que faltan: CNE-S (reglas 036, 232, 234, 235), E.060 vigente (recubrimiento), E.050, Anexo 1 del RPAAE,
+  COES PR-20, Ley Forestal. Descargar los PDF a mano (el entorno de Claude no puede bajarlos) y guardarlos en `normativa/textos/`.
+- **Todos:** nombres de los 4 integrantes en las carátulas (`\Autor` en `comun/estilo_expediente.sty`).

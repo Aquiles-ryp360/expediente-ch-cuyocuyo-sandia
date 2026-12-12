@@ -27,6 +27,9 @@ BASE = Path(__file__).resolve().parent.parent
 RES, FIG, GIS = BASE / "resultados", BASE / "figuras", BASE / "gis"
 GIS.mkdir(exist_ok=True)
 R = json.load(open(RES / "resultados.json"))
+# Vol. 05-D: geometría estructural (anclajes, barraje, muros, casa). Ejecutar calc/estructural.py ANTES de este script.
+EST = json.load(open(RES / "estructural.json", encoding="utf-8"))
+ME = EST["metrado"]
 plt.rcParams.update({"font.family": "serif", "font.size": 9.5, "axes.grid": True, "grid.alpha": 0.3,
                      "axes.spines.top": False, "axes.spines.right": False})
 AZ, AZ2, AMB, ROJ, VER, GR = "#0B3D91", "#1E88E5", "#FF8F00", "#C62828", "#2E7D32", "#6b7280"
@@ -158,7 +161,8 @@ put("hlibre", 7.7, 1); put("hpostemin", h_min, 2)
 # =====================================================================================
 L, Lh = R["L_tub"], R["Lh_tub"]
 Zcc, Zcm = R["Z_cc"], R["Z_cm"]
-n_a = max(3, math.ceil(L / 100.0)); x_anc = [round(L * k / n_a, 1) for k in range(n_a)] + [L - 5.0]   # anclaje en cada quiebre (~100 m; perfil DEM)
+x_anc = [round(a["s"], 1) for a in EST["anclajes"]]          # bloques del Vol. 05-D (inicio, quiebres y final)
+V_blk = {round(a["s"], 1): a["V"] for a in EST["anclajes"]}
 p_max = R["tramos"][-1]["p"]
 filas_t, tub = [], []
 for xa_i, xa in enumerate(x_anc):
@@ -178,9 +182,9 @@ for tp, n, x in tub:
     tr = next(t for t in R["tramos"] if t["x0"] <= x <= t["x1"] + 1e-6)
     p = 1000 * 9.81 * (Zcc - z + tr["dHx"] * x / tr["x1"]) / 1e6
     if tp == "AC":
-        vol = max(8.0, R["V_anc"] * p / p_max) if x > 0 else 25.0
+        vol = V_blk[x]
         V_anc_tot += vol
-        cod, des = f"AC-{n:02d}", ("Anclaje inicio" if x == 0 else ("Anclaje final" if n == len(x_anc) else "Anclaje en codo 15°"))
+        cod, des = f"AC-{n:02d}", ("Anclaje inicio" if x == 0 else ("Anclaje final" if n == len(x_anc) else "Anclaje intermedio"))
     else:
         vol = 1.2; cod, des = f"SI-{n:03d}", "Silleta"
     rows_tub.append(dict(cod=cod, des=des, x=x, xh=x / L * Lh, z=z, tramo=tr["i"], e=tr["e"], p=p, vol=vol))
@@ -212,9 +216,9 @@ m("01.06", "Mejoramiento de trocha vecinal PU-503 a afirmado (Limbani - obras)",
 m("01.04", "Trazo, nivelación y replanteo", "km", (Lc + L + 400) / 1000, "01 OBRAS PROVISIONALES Y PRELIMINARES")
 m("01.05", "Desvío del río y ataguías", "glb", 1, "01 OBRAS PROVISIONALES Y PRELIMINARES")
 # 02 bocatoma
-c_barr = (0.8 * P * 1.5 * P + 1.0 * 3.0) * L_b
-c_poza = 0.8 * Lp * L_b
-c_muros = 2 * (Lp + 10) * (y2 + 1.0) * 0.5
+c_barr = ME["A_barraje"] * L_b                     # cuerpo y dentellones (Vol. 05-D)
+c_poza = ME["e_poza"] * Lp * L_b                    # losa de la poza (Vol. 05-D)
+c_muros = 2 * (Lp + 10) * ME["A_muro"]              # dos muros en voladizo (Vol. 05-D)
 c_capt = 45.0
 exc_b = (L_b + 6) * (Lp + 8) * 1.8
 m("02.01", "Excavación en material suelto y roca fracturada (bocatoma)", "m3", exc_b, "02 BOCATOMA")
@@ -252,14 +256,14 @@ m("06.02", "Concreto ciclópeo f'c=175 kg/cm2 + 30 % PG en bloques de anclaje", 
 m("06.03", "Concreto f'c=210 kg/cm2 en silletas", "m3", 1.2 * len(s_pos), "06 TUBERÍA FORZADA -- OBRA CIVIL")
 m("06.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", 25 * V_anc_tot + 70 * 1.2 * len(s_pos), "06 TUBERÍA FORZADA -- OBRA CIVIL")
 # 07 casa de máquinas
-A_cm = 30 * 14
+A_cm = ME["A_casa"]                                  # nave de eje vertical (Vol. 05-D)
 c_casa = A_cm * 0.50 + 220
 m("07.01", "Excavación (casa de máquinas y canal de descarga)", "m3", A_cm * 3.5 + 40 * 4 * 3, "07 CASA DE MÁQUINAS Y DESCARGA")
-m("07.02", "Concreto f'c=280 kg/cm2 fundaciones de grupos", "m3", 2 * 45, "07 CASA DE MÁQUINAS Y DESCARGA")
+m("07.02", "Concreto f'c=280 kg/cm2 bloques de cimentación de los grupos", "m3", ME["V_bloques_unidad"], "07 CASA DE MÁQUINAS Y DESCARGA")
 m("07.03", "Concreto f'c=210 kg/cm2 losas, columnas, vigas y muros", "m3", c_casa, "07 CASA DE MÁQUINAS Y DESCARGA")
 m("07.04", "Concreto f'c=210 kg/cm2 canal de descarga", "m3", 40 * (2 * 2.0 * 0.25 + 2.6 * 0.25), "07 CASA DE MÁQUINAS Y DESCARGA")
 m("07.05", "Encofrado y desencofrado", "m2", c_casa / 0.25, "07 CASA DE MÁQUINAS Y DESCARGA")
-m("07.06", "Acero de refuerzo fy=4200 kg/cm2", "kg", 90 * (c_casa + 90), "07 CASA DE MÁQUINAS Y DESCARGA")
+m("07.06", "Acero de refuerzo fy=4200 kg/cm2", "kg", 90 * (c_casa + ME["V_bloques_unidad"]), "07 CASA DE MÁQUINAS Y DESCARGA")
 m("07.07", "Estructura metálica de techo y vigas carrileras", "kg", 22000, "07 CASA DE MÁQUINAS Y DESCARGA")
 m("07.08", "Cobertura termoacústica", "m2", A_cm * 1.10, "07 CASA DE MÁQUINAS Y DESCARGA")
 m("07.09", "Arquitectura, acabados e instalaciones sanitarias", "m2", A_cm, "07 CASA DE MÁQUINAS Y DESCARGA")
@@ -267,7 +271,7 @@ m("07.09", "Arquitectura, acabados e instalaciones sanitarias", "m2", A_cm, "07 
 m("08.01", "Tubería forzada de acero ASTM A36 (suministro, montaje, pintura)", "kg", R["Wtub"], "08 EQUIPAMIENTO HIDROMECÁNICO")
 m("08.02", "Compuertas (limpia, captación, purgas, cámara)", "u", 6, "08 EQUIPAMIENTO HIDROMECÁNICO")
 m("08.03", "Rejillas gruesa y fina, con limpiarrejas automático", "glb", 1, "08 EQUIPAMIENTO HIDROMECÁNICO")
-m("08.04", "Puente grúa 20 t", "u", 1, "08 EQUIPAMIENTO HIDROMECÁNICO")
+m("08.04", f"Puente grúa {ME['grua_t']} t", "u", 1, "08 EQUIPAMIENTO HIDROMECÁNICO")
 # 09 electromecánico
 m("09.01", "Grupo turbina Pelton -- generador (incl. válvula, regulador y excitación)", "u", 2, "09 EQUIPAMIENTO ELECTROMECÁNICO")
 m("09.02", f"Transformador de potencia {R['S_T']:.0f} MVA, 13.8/138 kV", "u", 1, "09 EQUIPAMIENTO ELECTROMECÁNICO")
@@ -303,7 +307,8 @@ PU = {"01.01": 650000, "01.02": 380, "01.03": 185000, "01.04": 3500, "01.05": 28
       "05.01": 42, "05.02": 690, "05.03": 72, "05.04": 6.8,
       "06.01": 68, "06.02": 520, "06.03": 690, "06.04": 6.8,
       "07.01": 40, "07.02": 760, "07.03": 690, "07.04": 690, "07.05": 72, "07.06": 6.8, "07.07": 14.5, "07.08": 120, "07.09": 450,
-      "08.01": 4.0 * TC, "08.02": 95000 * TC / 6 * 6 / 6, "08.03": 160000 * TC, "08.04": 180000 * TC,
+      "08.01": 4.0 * TC, "08.02": 95000 * TC / 6 * 6 / 6, "08.03": 160000 * TC, "08.04": 180000 * TC * (ME["grua_t"] / 20) ** 0.6,   # SUPUESTO: precio de 20 t escalado por capacidad^0.6
+     
       "09.01": 1450000 * TC * (R["Pe"] / 2 / 3598) ** 0.7, "09.02": 320000 * TC * (R["S_T"] / 8) ** 0.6 * 1.4, "09.03": 48000 * TC, "09.04": 210000 * TC, "09.05": 380000 * TC,
       "09.06": 160000 * TC, "09.07": 420000 * TC,
       "10.01": 950000 * TC, "10.02": 95, "10.03": 26000 * TC, "10.04": 10500 * TC, "10.05": 5200 * TC, "10.06": 520 * TC,

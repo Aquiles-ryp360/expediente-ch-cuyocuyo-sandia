@@ -67,13 +67,14 @@ regulación será muy estable y que no hace falta volante.
 
 \subsection{Regulador de velocidad (PID digital)}
 El regulador es un PI con estatismo permanente $b_p$ y ajuste de Hovey (1962) para operación en isla:
-\[
-b_t=2.6\frac{T_w}{T_a}=\Cbt,\qquad T_d=5\,T_w=\CTd\ \text{s},\qquad K_p=\frac1{b_t}=\CKp,\qquad K_i=\frac1{b_t T_d}=\CKi\ \text{s}^{-1}
-\]
+\begin{gather*}
+b_t=2.6\frac{T_w}{T_a}=\Cbt,\qquad T_d=5\,T_w=\CTd\ \text{s},\\
+K_p=\frac1{b_t}=\CKp,\qquad K_i=\frac1{b_t T_d}=\CKi\ \text{s}^{-1}
+\end{gather*}
 \begin{table}[H]
 \centering\small
 \caption{Parámetros del lazo de regulación}
-\begin{tabular}{@{}lr@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedleft\arraybackslash}X@{}}
 \toprule
 Estatismo permanente $b_p$ & \Cbp~\%\\
 Constante del servomotor de agujas $T_g$ & \CTg~s\\
@@ -81,7 +82,7 @@ Tiempo de cierre / apertura plena de agujas & \CTcierre{} / 20~s (limita el golp
 Tiempo de actuación del deflector & \CTdefl~s\\
 Antiwindup & Integración condicional (las agujas saturan en 0 y 1)\\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \section{SIMULACIONES}
@@ -143,7 +144,7 @@ La impedancia base del generador es $Z_b$ = \CZbg~$\Omega$.
 
 \subsection{Ajustes preliminares}
 \begin{center}\small
-\begin{longtable}{@{}p{1.4cm}p{4.2cm}p{6.2cm}p{3.0cm}@{}}
+\begin{longtable}{@{}p{1.4cm}p{4.0cm}p{6.0cm}p{3.0cm}@{}}
 \caption{Funciones de protección y ajustes preliminares}\\
 \toprule
 \textbf{ANSI} & \textbf{Función} & \textbf{Ajuste} & \textbf{Temporización}\\
