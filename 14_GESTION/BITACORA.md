@@ -182,3 +182,9 @@ resultados regenerados, `dxf/*.dxf`, `figuras/cad_*.pdf`, `comun/estilo_expedien
 barraje antigua (la vigente está en PC-01); DXF de desarenador, canal, planta general y unifilar; 21 normas; el barrido de
 sitios del Vol. 01 usa su propio modelo de costos y no recoge el aumento de la bocatoma; `sitio_config.py` y
 `hidrologia_inambari.py` no se pudieron reejecutar (falta `region60.npz`, que pide pysheds), sus salidas no cambiaron.
+
+## 2026-12-12 (3) — Plan de cierre para un cierre el viernes 18 (rama `plan-cierre-viernes`, sin fusionar)
+- El evento de entrega del calendario de Renzo dice que el Aula Virtual cierra el **viernes 18-dic a las 23:00**, con un solo
+  intento y 100 MB como máximo; el plan usaba el sábado 19. Versión alternativa de `PLAN_CIERRE.md`: congelar el miércoles 16
+  a las 20:00, compilar el jueves 17 y subir el viernes 18 antes de las 18:00. `EXPEDIENTE_COMPLETO.pdf` pesa 16 MB.
+- Renzo confirmó el 12-dic que el cierre es el viernes 18 a las 23:00.
