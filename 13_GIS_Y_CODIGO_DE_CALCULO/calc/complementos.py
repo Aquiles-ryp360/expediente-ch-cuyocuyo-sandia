@@ -153,8 +153,30 @@ for nom, t2, wv in hip:
 tabla("cambio_estado", fil)
 put("Trot", Tr / 1000, 1); put("EDS", EDS * 100, 0); put("pviento", p_viento, 0); put("vanoRef", a, 0)
 put("wcond", w_c, 3)
-h_min = 7.7 + float(V["flechaMax"].replace("\\,", "")) + 1.5          # distancia al terreno 7.7 m: VERIFICAR con CNE-S Tabla 232-1 (NOR-ELEC-04)
-put("hlibre", 7.7, 1); put("hpostemin", h_min, 2)
+# ---- Distancia vertical de seguridad: CNE-S 2011, Regla 232.B.1 (Tabla 232-1) + Regla 232.C.1 (NOR-ELEC-04) ----
+# Tabla 232-1, columna "conductores de suministro expuestos de 750 V a 23 kV" (valores base, m):
+CNE_BASE = {"vias_ferreas": 8.0, "carreteras": 7.0, "caminos": 6.5, "otros_terrenos": 6.5, "agua_no_navegable": 7.0, "peatonal": 5.0}
+V_MAX_LT = 145.0                 # kV, máxima tensión de operación del sistema 138 kV (232.C.1.a: >33 kV se usa la máxima)
+z_lt_max = float(plan.z.max())   # la altitud más alta de la línea gobierna 232.C.1.b
+adic_kv = 0.010 * (V_MAX_LT - 23.0)                                        # 232.C.1.a: 10 mm por kV sobre 23 kV
+adic_alt = adic_kv * 0.03 * max(0.0, z_lt_max - 1000.0) / 300.0            # 232.C.1.b: +3 % del adicional por cada 300 m sobre 1000 m
+d_cne = {k: v + adic_kv + adic_alt for k, v in CNE_BASE.items()}
+# NOTA 1 de la Tabla 232-1a: se usa el mayor entre el cálculo y la tabla (138 kV, válida hasta 3000 m)
+T232_1a = {"carreteras": 8.1, "caminos": 8.1, "otros_terrenos": 8.1, "agua_no_navegable": 7.5, "peatonal": 6.6}
+for k, v in T232_1a.items():
+    d_cne[k] = max(d_cne[k], v)
+h_seg = math.ceil(max(d_cne["carreteras"], d_cne["caminos"], d_cne["otros_terrenos"]) * 10) / 10   # el trazo cruza la PU-503
+h_min = h_seg + float(V["flechaMax"].replace("\\,", "")) + 1.5
+put("hlibre", h_seg, 1); put("hpostemin", h_min, 2)
+put("CNEadicKV", adic_kv, 2); put("CNEadicAlt", adic_alt, 2); put("zLTmax", z_lt_max, 0); put("VmaxLT", V_MAX_LT, 0)
+put("dCNEcarr", d_cne["carreteras"], 2); put("dCNEterr", d_cne["otros_terrenos"], 2); put("dCNErio", d_cne["agua_no_navegable"], 2)
+put("dCNEpeat", d_cne["peatonal"], 2); put("dCNEfer", d_cne["vias_ferreas"], 2)
+put("hTorreS", 24, 0); put("hTorreA", 27, 0)
+# Distancias a edificaciones: CNE-S Regla 234.C, Tabla 234-1 (750 V a 23 kV: horizontal 2.5 m a paredes; vertical 4.0 m sobre techos)
+# más 234.G.1 (10 mm/kV sobre 23 kV, tensión máxima) y 234.G.2 (+3 % por cada 300 m sobre 1000 m)  (NOR-ELEC-05)
+put("dCNEedifH", 2.5 + adic_kv + adic_alt, 2); put("dCNEedifV", 4.0 + adic_kv + adic_alt, 2)
+FAJA_LT = 20.0                   # CNE-S 2011, Regla 219.B, Tabla 219: 115-145 kV -> 20 m (NOR-ELEC-09)
+put("fajaLT", FAJA_LT, 0); put("fajaArea", FAJA_LT * L_lt / 1e4, 1)
 
 # =====================================================================================
 # 06-B  TUBERÍA FORZADA: planilla de anclajes y silletas

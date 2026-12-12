@@ -72,8 +72,11 @@
   boxed title style={boxrule=0.6pt,colback=white}, #1}
 
 % ------------------ DATOS DEL PROYECTO ------------------
-\newcommand{\Autor}{DILMAR HUMBERTO SIGUAYRO COILA}
-\newcommand{\AutorCorto}{Dilmar Humberto Siguayro Coila}
+\input{../comun/integrantes.tex}
+% lista de integrantes no vacíos, uno por línea (para la carátula)
+\RequirePackage{etoolbox}
+\newcommand{\IntLinea}[1]{\ifdefempty{#1}{}{\\#1}}
+\newcommand{\Autor}{\begin{tabular}[t]{@{}l@{}}\IntegranteUno\IntLinea{\IntegranteDos}\IntLinea{\IntegranteTres}\IntLinea{\IntegranteCuatro}\end{tabular}}
 \newcommand{\Curso}{CENTRALES HIDROELÉCTRICAS}
 \newcommand{\Semestre}{IX semestre}
 \newcommand{\Docente}{GREGORIO MEZA MAROCHO}
@@ -143,7 +146,7 @@
   \begin{tabular}{@{}rl@{}}
     \textbf{Curso:} & \Curso\\
     \textbf{Docente:} & \Docente\\
-    \textbf{Estudiante:} & \Autor\\
+    \textbf{Integrantes:} & \Autor\\
     \textbf{Semestre:} & \Semestre\\
   \end{tabular}
 

@@ -1,4 +1,4 @@
-# Avance del expediente — resumen para el equipo (11-dic-2026)
+# Avance del expediente — resumen para el equipo (11-dic-2026, actualizado en la tarde)
 
 ## Lo más importante
 1. **Cambiamos de sitio.** El esquema Cuyocuyo–Sandia que traíamos tenía errores de fondo:
@@ -22,12 +22,19 @@
 - **Modelos 3D** en `16_MODELOS_3D/`: STEP a escala real y STL verificados como sólidos cerrados (rodete 1:12, cuchara 1:3, inyector 1:15). Guía en `16_MODELOS_3D/LEEME.md`.
 - Mapas, perfiles, capturas satelitales y GIS en `13_GIS_Y_CODIGO_DE_CALCULO/figuras` y `gis/`.
 
+## Novedades de la tarde del 11-dic
+- **Línea de 138 kV corregida según el CNE:** la distancia al terreno pasa de 7.7 m a **8.7 m** (Reglas 232.B y 232.C, por la altitud
+  de 4790 m). Faja de servidumbre de 20 m (Tabla 219).
+- **Categoría ambiental: EIA-sd** (Anexo 1 del D.S. 014-2019-EM), por la línea de más de 20 km.
+- Concreto (E.060) y estudio de suelos (E.050) verificados. Normas: **40 de 54 verificadas, 0 incumplimientos**.
+- Las carátulas ya dicen "Integrantes:" y admiten 4 nombres. **Cada uno debe poner su nombre en `comun/integrantes.tex`.**
+
 ## Qué falta (se puede repartir)
 | Tarea | Detalle |
 |---|---|
-| Planos CAD (DXF) | Casa de máquinas vertical, bocatoma, canal, desarenador, tubería, planta, unifilar |
+| Planos CAD (DXF) | Canal, desarenador, planta general y unifilar (bocatoma, tubería y casa de máquinas ya están, de Renzo) |
 | Estructural | Estabilidad del barraje y de los muros; anclajes; casa de máquinas (E.030/E.060) |
-| Leer normas | 26 requisitos marcados "Por leer" (lista en `normativa/REPORTE_VERIFICACION.md`) |
+| Leer normas | 14 requisitos marcados "Por leer" (lista en `normativa/REPORTE_VERIFICACION.md`) |
 | Validar con el docente | ¿Acepta el cambio del río Sandia al Inambari? |
 
 ## Dónde leer más

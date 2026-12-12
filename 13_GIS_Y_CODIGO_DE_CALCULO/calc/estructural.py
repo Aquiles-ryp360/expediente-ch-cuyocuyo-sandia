@@ -56,6 +56,9 @@ GEO = dict(
 SED = dict(gam_sum=11.0, phi=30)                 # sedimento sumergido aguas arriba del barraje
 GC_SIMPLE, GC_ARM = 23.5, 24.0                   # kN/m³ concreto simple / armado
 FC, FY = 28.0, 420.0                             # MPa, concreto en contacto con agua / acero ASTM A615 G60
+AC_MAX = 0.50                                    # E.060 Tabla 4.2: baja permeabilidad en exposición al agua -> a/mc <= 0.50 y f'c >= 28 MPa
+REC = 0.075                                      # m; E.060 art. 7.7.1(a): concreto contra el suelo >= 70 mm
+put("Efc", FC, 0); put("Eacmax", AC_MAX, 2); put("Erec", REC * 1000, 0)
 GS_ACERO = 77.0                                  # kN/m³
 
 # ================================ 1. PARÁMETROS SÍSMICOS (E.030) ================================
@@ -240,7 +243,7 @@ Ea_s = 0.5 * Ka * Gr["gam"] * hp ** 2
 dE_s = 0.5 * (Kae - Ka) * Gr["gam"] * hp ** 2
 Mu = max(1.7 * Ea_s * hp / 3, 1.25 * Ea_s * hp / 3 + 1.0 * dE_s * 0.6 * hp)
 while True:
-    d_ef = t_base - 0.075 - 0.0127
+    d_ef = t_base - REC - 0.0127
     a = 0.0
     for _ in range(10):
         As = Mu * 1e3 / (0.9 * FY * 1e6 * (d_ef - a / 2)) * 1e4    # cm²/m

@@ -182,3 +182,37 @@ resultados regenerados, `dxf/*.dxf`, `figuras/cad_*.pdf`, `comun/estilo_expedien
 barraje antigua (la vigente está en PC-01); DXF de desarenador, canal, planta general y unifilar; 21 normas; el barrido de
 sitios del Vol. 01 usa su propio modelo de costos y no recoge el aumento de la bocatoma; `sitio_config.py` y
 `hidrologia_inambari.py` no se pudieron reejecutar (falta `region60.npz`, que pide pysheds), sus salidas no cambiaron.
+
+## 2026-12-11 (tarde) — Revisión del trabajo de Renzo, integrantes y 7 normas leídas del texto oficial
+**Revisión del repositorio:** las ramas de Renzo (PR 1 a 4) ya están integradas en `main` (a888a08). Este trabajo
+continúa en la rama `continuar-cierre`.
+
+**Hecho**
+- Carátulas para trabajo grupal: `comun/integrantes.tex` define hasta 4 integrantes (`\IntegranteUno` … `\IntegranteCuatro`)
+  y `\AutorCorto`. La carátula muestra "Integrantes:" y omite los vacíos. **Faltan los nombres de 3 integrantes.**
+- Textos oficiales descargados a `normativa/textos/` (.pdf + .txt): CNE Suministro 2011, D.S. 014-2019-EM (RPAAE),
+  RNE E.050 y E.060 (fuentes en `FUENTES.md`).
+- **Incumplimiento encontrado y corregido (NOR-ELEC-04):** la línea de 138 kV usaba 7.7 m al terreno. Con el CNE, Tabla 232-1
+  (7.0 m en carreteras) + Regla 232.C.1.a (10 mm/kV sobre 23 kV, Um = 145 kV: +1.22 m) + 232.C.1.b (+3 %/300 m sobre 1000 m;
+  a 4790 m: +0.46 m), se requieren 8.68 m. `calc/complementos.py` ahora lo calcula y adopta 8.7 m; la altura de suspensión
+  pasa a 19.75 m (cabe en las torres de 24 m). Vol. 06 tiene una sección nueva con la tabla de distancias.
+- NOR-ELEC-05: distancias a edificaciones (Tabla 234-1 + 234.G) de 4.18 m en horizontal y 5.68 m en vertical. La 235.B.1.b no exige
+  separación entre fases del mismo circuito de más de 50 kV (excepción).
+- NOR-ELEC-06: la Regla 036.B no fija resistencia máxima para estaciones; exige limitar toque, paso y transferidas (IEEE 80).
+- NOR-ELEC-09: faja de servidumbre de 20 m (Tabla 219, 115–145 kV), 225 ha en total; LCE arts. 110–112.
+- NOR-AMB-02: Anexo 1 del RPAAE → **EIA-sd** (de pasada ≤ 20 MW con LT > 20 km). Riesgos: barraje considerado regulación
+  (EIA-d) o bofedales SERFOR (área A). Con EIA-sd el caudal ecológico debe ir por simulación de hábitat (R.J. 267-2019-ANA).
+  Vol. 11 (TdR 4) y Vol. 01 (permisos) actualizados.
+- NOR-CIV-02: E.060 Tabla 4.2 (a/mc ≤ 0.50, f'c ≥ 28 MPa) y art. 7.7.1 (70 mm contra el suelo): cumple con 28 MPa y 75 mm;
+  `calc/estructural.py` exporta `\Efc`, `\Eacmax`, `\Erec`.
+- NOR-CIV-03: E.050 art. 3.1 a): EMS obligatorio para centrales de generación y subestaciones.
+- `verificar_normativa.py --md`: 54 requisitos, **40 verificados, 14 por leer, 0 NO CUMPLE**. `tab_normativa.tex` regenerada.
+- Prueba de compilación de los Vols. 01, 06, 11 y 12 (copia con babel inglés porque falta `texlive-langspanish`): sin errores
+  ni cajas desbordadas en el Vol. 06.
+
+**Archivos tocados:** `calc/{complementos,estructural}.py`, `resultados/valores{2,8}.tex`, `tab_normativa.tex`, Vols. 01, 06, 11,
+`comun/{integrantes.tex,estilo_expediente.sty}`, `normativa/{requisitos.yaml,MATRIZ_NORMATIVA.md,REPORTE_VERIFICACION.md,textos/}`.
+
+**Pendiente:** nombres de los integrantes; 14 normas (COES PR-20/PR-21, RESESATAE, LRH y su reglamento, ECA-agua, Ley ANP,
+CIRA, Ley Forestal, LGM y los estándares IEC/IEEE, que son de pago y sólo se citan); 232.C.1.c (5 mA) e hipótesis de hielo
+(Regla 250); DXF de desarenador, canal, planta general y unifilar; recompilar los PDF con babel español.
