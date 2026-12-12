@@ -1,6 +1,6 @@
 % =====================================================================
 %  estilo_expediente.sty — formato común de todos los volúmenes
-%  Expediente Técnico PCH Cuyocuyo–Sandia (basado en la plantilla del curso)
+%  Expediente Técnico PCH Inambari–Limbani (basado en la plantilla del curso)
 % =====================================================================
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{estilo_expediente}
@@ -72,7 +72,7 @@
 \newcommand{\Curso}{CENTRALES HIDROELÉCTRICAS}
 \newcommand{\Semestre}{IX semestre}
 \newcommand{\Docente}{GREGORIO MEZA MAROCHO}
-\newcommand{\Proyecto}{Pequeña Central Hidroeléctrica Cuyocuyo--Sandia}
+\newcommand{\Proyecto}{Pequeña Central Hidroeléctrica Inambari--Limbani}
 \newcommand{\Fecha}{Octubre de 2026}
 \newcommand{\mtres}{m$^3$/s}
 \newcommand{\Volumen}{}
@@ -81,7 +81,7 @@
 % ------------------ ENCABEZADO Y PIE ------------------
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small\color{azulAltiplano} UNA Puno -- EPIME\\ \footnotesize Expediente técnico PCH Cuyocuyo--Sandia}
+\lhead{\small\color{azulAltiplano} UNA Puno -- EPIME\\ \footnotesize Expediente técnico PCH Inambari--Limbani}
 \rhead{\small\color{azulAltiplano} \AutorCorto\\ \footnotesize \Curso\ -- \Semestre}
 \lfoot{\footnotesize\color{gray} Vol.~\VolNum: \Volumen}
 \rfoot{\footnotesize\color{gray} Página \thepage\ de \pageref{LastPage}}
@@ -149,10 +149,11 @@
 % ------------------ CAJA DE CARÁCTER ACADÉMICO ------------------
 \newcommand{\AvisoSerie}{%
 \begin{LimitacionesBox}[Alcance y datos de entrada]
-Expediente de carácter \textbf{académico} (curso de Centrales Hidroeléctricas). La serie de caudales es
-\textbf{referencial}, generada por regionalización lluvia--escorrentía, porque aún no se dispone de la serie
-oficial ANA/SENAMHI en la captación; cotas y coordenadas son de gabinete. Todos los valores numéricos se
-generan con el código del Vol.~13 y se actualizan automáticamente al reemplazar los datos de entrada.
+Expediente de carácter \textbf{académico} (curso de Centrales Hidroeléctricas) con nivel de
+\textbf{prefactibilidad}. Los caudales son \textbf{modelados} (PISCO\_HyM\_GR2M del SENAMHI y modelo GR4J), porque
+el río Inambari no tiene aforos en la captación; cotas, trazos y longitudes provienen del DEM Copernicus GLO-30 y
+deben validarse con topografía y geotecnia. Todos los valores numéricos se generan con el código del Vol.~13 y se
+actualizan automáticamente al reemplazar los datos de entrada.
 \end{LimitacionesBox}}
 
 % Inserta tablas generadas dentro de tabular/longtable (permite \rowcolor en la primera fila)

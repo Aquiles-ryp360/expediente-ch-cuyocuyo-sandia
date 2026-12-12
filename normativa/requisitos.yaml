@@ -1,0 +1,729 @@
+# =====================================================================================
+# REGISTRO DE REQUISITOS NORMATIVOS Y CRITERIOS DE DISEÑO — PCH Cuyocuyo–Sandia
+# =====================================================================================
+# Un requisito = UNA exigencia concreta (atómica). Nunca "cumplir la ley X" a secas.
+# Este archivo es la memoria permanente del proyecto: si un criterio no está aquí,
+# no existe para el diseño. Lo lee y evalúa normativa/verificar_normativa.py.
+#
+# Campos:
+#   id          NOR-<TEMA>-<n>  (no reutilizar ids borrados)
+#   norma       código del catálogo (normativa/MATRIZ_NORMATIVA.md)
+#   articulo    artículo / numeral / tabla exacta
+#   tipo        LEY | REGLAMENTO | NORMA_TECNICA | ESTANDAR_INT | CRITERIO_TECNICO
+#   etapa       DISENO | PERMISOS | CONSTRUCCION | OPERACION
+#   aplica_a    componentes afectados (ver lista al final)
+#   requisito   qué exige, en una frase
+#   criterio    valor o condición cuantitativa (si existe)
+#   aplica_si   (opcional) expresión Python; si es False el requisito no aplica
+#   chequeo     (opcional) expresión Python sobre R (resultados.json) y V (macros LaTeX)
+#   evidencia   dónde se demuestra en el expediente
+#   texto_oficial  ruta del texto oficial en normativa/textos/ ("" si aún no se descarga)
+#   cita        cita literal corta del texto oficial (se llena al verificar)
+#   estado      PENDIENTE_TEXTO  -> se cree que existe, falta leer el texto oficial
+#               VERIFICADO       -> leído en el texto oficial vigente, cita y página anotadas
+#               NO_APLICA        -> justificar en 'nota'
+#   nota        observaciones
+# =====================================================================================
+
+requisitos:
+
+# ------------------------------- MARCO ELÉCTRICO ------------------------------------
+- id: NOR-ELEC-01
+  norma: LCE
+  articulo: "Art. 3, lit. a) (modificado por D.L. 1002)"
+  tipo: LEY
+  etapa: PERMISOS
+  aplica_a: [proyecto]
+  requisito: La generación con recursos hidráulicos de más de 500 kW requiere concesión definitiva.
+  criterio: "Potencia instalada > 500 kW -> concesión definitiva"
+  aplica_si: "R['Pe'] > 500"
+  chequeo: ""
+  evidencia: "Vol. 01 §Aspectos normativos"
+  texto_oficial: "normativa/textos/LCE.pdf"
+  cita: "La generación de energía eléctrica que utilice recursos hidráulicos, con potencia instalada mayor de 500 KW"
+  estado: VERIFICADO
+  nota: "Leído en el texto actualizado a junio de 2020 (gob.pe). Confirmar que no haya modificación posterior del art. 3."
+
+- id: NOR-ELEC-02
+  norma: DL1002
+  articulo: "Art. 3"
+  tipo: LEY
+  etapa: PERMISOS
+  aplica_a: [proyecto]
+  requisito: Para calificar como RER la central hidroeléctrica no debe superar el límite de capacidad instalada.
+  criterio: "Capacidad instalada <= 20 MW"
+  chequeo: "R['Pe'] <= 20000"
+  evidencia: "Vol. 00 ficha técnica (Pe)"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: NOR-ELEC-03
+  norma: COES-PR20
+  articulo: "Procedimiento completo"
+  tipo: REGLAMENTO
+  etapa: PERMISOS
+  aplica_a: [conexion, linea, subestacion]
+  requisito: Estudio de pre-operatividad aprobado por el COES antes de conectar al SEIN; luego estudio de operatividad.
+  criterio: ""
+  chequeo: ""
+  evidencia: "Vol. 11 TdR 6"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "Extraer de PR-20 los requisitos técnicos mínimos (protecciones, telecontrol, registros)."
+
+- id: NOR-ELEC-04
+  norma: CNE-S-2011
+  articulo: "Regla 232 / Tabla 232-1"
+  tipo: NORMA_TECNICA
+  etapa: DISENO
+  aplica_a: [linea]
+  requisito: Distancias verticales mínimas de seguridad de conductores sobre el terreno, vías y cruces para la tensión de la línea.
+  criterio: "Valor de tabla para 60 kV (extraer)"
+  chequeo: ""
+  evidencia: "Vol. 06 planilla de estructuras"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: NOR-ELEC-05
+  norma: CNE-S-2011
+  articulo: "Reglas 234 / 235"
+  tipo: NORMA_TECNICA
+  etapa: DISENO
+  aplica_a: [linea, subestacion]
+  requisito: Distancias horizontales a edificaciones y separación entre conductores.
+  criterio: "Extraer de tablas"
+  chequeo: ""
+  evidencia: "Vol. 06"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: NOR-ELEC-06
+  norma: CNE-S-2011
+  articulo: "Sección 03 / Regla 036 (puesta a tierra de subestaciones)"
+  tipo: NORMA_TECNICA
+  etapa: DISENO
+  aplica_a: [subestacion, casa_maquinas]
+  requisito: Sistema de puesta a tierra que limite tensiones de toque y paso.
+  criterio: "E_malla < E_toque tolerable ; E_paso_malla < E_paso tolerable (método IEEE 80)"
+  chequeo: "V['Emalla'] < V['Etoque'] and V['Espaso'] < V['Epaso']"
+  evidencia: "Vol. 05 §Puesta a tierra"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "Comprobar si el CNE exige además una resistencia máxima."
+
+- id: NOR-ELEC-07
+  norma: NTCSE
+  articulo: "Calidad de producto - tensión"
+  tipo: REGLAMENTO
+  etapa: OPERACION
+  aplica_a: [generador, conexion]
+  requisito: Tolerancia de tensión en el punto de entrega.
+  criterio: "±5 % (verificar valor y si difiere en sistemas rurales)"
+  chequeo: ""
+  evidencia: "Vol. 05 §Conductores"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: NOR-ELEC-08
+  norma: RESESATAE
+  articulo: "Completo"
+  tipo: REGLAMENTO
+  etapa: CONSTRUCCION
+  aplica_a: [proyecto]
+  requisito: Reglamento de seguridad y salud en el trabajo con electricidad aplicable a montaje y operación.
+  criterio: ""
+  chequeo: ""
+  evidencia: "Vol. 04"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: NOR-ELEC-09
+  norma: LCE
+  articulo: "Título de servidumbres"
+  tipo: LEY
+  etapa: PERMISOS
+  aplica_a: [linea, canal, tuberia, bocatoma]
+  requisito: Imposición de servidumbres (acueducto, obras hidráulicas, electroducto) y franja de servidumbre de la línea.
+  criterio: "Ancho de franja para 60 kV (extraer)"
+  chequeo: ""
+  evidencia: ""
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+# ------------------------------- AGUA -----------------------------------------------
+- id: NOR-AGUA-01
+  norma: LRH
+  articulo: "Derechos de uso de agua (uso no consuntivo energético)"
+  tipo: LEY
+  etapa: PERMISOS
+  aplica_a: [bocatoma, proyecto]
+  requisito: Acreditación de disponibilidad hídrica, autorización de ejecución de obras y licencia de uso de agua.
+  criterio: ""
+  chequeo: ""
+  evidencia: "Vol. 01 §Aspectos normativos"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "Procedimiento detallado en el reglamento de procedimientos ANA vigente."
+
+- id: NOR-AGUA-02
+  norma: ANA-CAUDAL-ECO
+  articulo: "R.J. 267-2019-ANA, Anexo I, num. 4.2 (pág. 8)"
+  tipo: REGLAMENTO
+  etapa: DISENO
+  aplica_a: [bocatoma, hidrologia]
+  requisito: "Caudal ecológico por método hidrológico: porcentaje del caudal medio mensual, con 15 % como valor de referencia."
+  criterio: "Qeco mensual >= 15 % del caudal medio de cada mes"
+  chequeo: "V['QecoMin'] >= 0.15*min(Qmes) - 0.01 and V['QecoMax'] >= 0.15*max(Qmes) - 0.01"
+  evidencia: "calculos.py §1 (Qeco_mes)"
+  texto_oficial: "normativa/textos/ANA-CAUDAL-ECO.pdf"
+  cita: "tomando como referencia el valor de 15% del caudal medio mensual como caudal ecológico"
+  estado: VERIFICADO
+  nota: "15 % es referencia, no mínimo absoluto; la AAA aprueba el valor. El método de perímetro mojado es la otra opción. La R.J. deroga la 154-2016-ANA."
+
+- id: NOR-AGUA-04
+  norma: ANA-CAUDAL-ECO
+  articulo: "R.J. 267-2019-ANA, art. 4 (pág. 3)"
+  tipo: REGLAMENTO
+  etapa: DISENO
+  aplica_a: [bocatoma, hidrologia]
+  requisito: "El caudal ecológico se determina mes a mes, no como un único valor anual."
+  criterio: "12 valores mensuales"
+  chequeo: ""
+  evidencia: "Vol. 05 tab_mensual"
+  texto_oficial: "normativa/textos/ANA-CAUDAL-ECO.pdf"
+  cita: "deberá determinarse de manera mensual"
+  estado: VERIFICADO
+  nota: ""
+
+- id: NOR-AGUA-05
+  norma: ANA-CAUDAL-ECO
+  articulo: "R.J. 267-2019-ANA, art. 6.1 (pág. 4)"
+  tipo: REGLAMENTO
+  etapa: PERMISOS
+  aplica_a: [hidrologia, proyecto]
+  requisito: "El método depende de la categoría ambiental: DIA -> hidrológico-hidráulico (Anexo I); EIA-sd o EIA-d -> simulación de hábitat u holístico (Anexo II)."
+  criterio: "DIA: Anexo I; EIA-sd/EIA-d: Anexo II, salvo la excepción del 6.1.c"
+  chequeo: ""
+  evidencia: ""
+  texto_oficial: "normativa/textos/ANA-CAUDAL-ECO.pdf"
+  cita: "se realizará el estudio técnico de caudal ecológico aplicando el Método de Simulación de Hábitat u Holístico"
+  estado: VERIFICADO
+  nota: "Si el proyecto resulta EIA-sd, el 15 % no basta: hace falta estudio de hábitat con trabajo de campo."
+
+- id: NOR-AGUA-06
+  norma: ANA-CAUDAL-ECO
+  articulo: "R.J. 267-2019-ANA, Anexo I num. 4.2 y Anexo II num. 4.2"
+  tipo: REGLAMENTO
+  etapa: DISENO
+  aplica_a: [hidrologia]
+  requisito: "La serie de caudales del estudio debe tener al menos 20 años; puede ser histórica o generada por modelamiento hidrológico."
+  criterio: ">= 20 años"
+  chequeo: "V['nAnios'] >= 20"
+  evidencia: "datos/caudales_diarios.csv"
+  texto_oficial: "normativa/textos/ANA-CAUDAL-ECO.pdf"
+  cita: "debe tener como mínimo una serie temporal de 20 años"
+  estado: VERIFICADO
+  nota: "La serie actual cumple en duración, pero es ruido aleatorio con régimen supuesto, no un modelamiento hidrológico defendible."
+
+- id: NOR-AGUA-07
+  norma: ANA-CAUDAL-ECO
+  articulo: "R.J. 267-2019-ANA, Anexo I num. 8 y Anexo II num. 8.1"
+  tipo: REGLAMENTO
+  etapa: DISENO
+  aplica_a: [bocatoma, descarga, control]
+  requisito: "Medición diaria del caudal aguas abajo de la captación y otra aguas arriba de la descarga turbinada."
+  criterio: "2 estaciones de aforo permanentes con registro diario"
+  chequeo: ""
+  evidencia: ""
+  texto_oficial: "normativa/textos/ANA-CAUDAL-ECO.pdf"
+  cita: "Para el caso de pequeñas centrales hidroeléctricas, se realizará el monitoreo diario del caudal"
+  estado: VERIFICADO
+  nota: "Incluir en planos de bocatoma y descarga, en el SCADA y en el presupuesto."
+
+- id: NOR-AGUA-08
+  norma: ANA-CAUDAL-ECO
+  articulo: "R.J. 267-2019-ANA, art. 12.1 (pág. 6)"
+  tipo: REGLAMENTO
+  etapa: OPERACION
+  aplica_a: [proyecto]
+  requisito: "Reporte del monitoreo del caudal ecológico a la AAA desde el inicio de operación."
+  criterio: "Frecuencia trimestral"
+  chequeo: ""
+  evidencia: ""
+  texto_oficial: "normativa/textos/ANA-CAUDAL-ECO.pdf"
+  cita: "reportados a la AAA correspondiente con una frecuencia trimestral"
+  estado: VERIFICADO
+  nota: ""
+
+- id: NOR-AMB-06
+  norma: CULTURA-CUYOCUYO
+  articulo: "R.V.M. 000016-2021-VMPCIC/MC, art. 6"
+  tipo: REGLAMENTO
+  etapa: PERMISOS
+  aplica_a: [proyecto, bocatoma, canal]
+  requisito: "Cualquier obra que pueda impactar el Paisaje Cultural Cuyocuyo (Patrimonio Cultural de la Nación, distrito de Cuyocuyo) debe ser evaluada antes conforme a la normativa del sector Cultura."
+  criterio: "Obras fuera del polígono de 11 594.74 ha (Plano PP-001-2020-DPC-DGPC/MC) o evaluación previa de Cultura"
+  chequeo: ""
+  evidencia: "14_GESTION/revision/FASE1_SITIO_2026-12-11.md"
+  texto_oficial: "normativa/textos/CULTURA-CUYOCUYO.pdf"
+  cita: "deberá ser evaluado conforme a la normativa del sector Cultura"
+  estado: VERIFICADO
+  nota: "Falta el plano: la resolución publicada no trae coordenadas. La captación A/B está en el distrito de Cuyocuyo; C y D están completas en el distrito de Sandia."
+
+- id: NOR-AGUA-03
+  norma: ECA-AGUA
+  articulo: "Categoría del cuerpo de agua"
+  tipo: REGLAMENTO
+  etapa: OPERACION
+  aplica_a: [descarga, desarenador]
+  requisito: Las purgas del desarenador y la descarga no deben deteriorar la calidad del agua respecto al ECA aplicable.
+  criterio: "Categoría según clasificación ANA del río Sandia"
+  chequeo: ""
+  evidencia: ""
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+# ------------------------------- AMBIENTAL / SOCIAL ---------------------------------
+- id: NOR-AMB-01
+  norma: SEIA
+  articulo: "Obligatoriedad de certificación ambiental"
+  tipo: LEY
+  etapa: PERMISOS
+  aplica_a: [proyecto]
+  requisito: Ningún proyecto sujeto al SEIA puede iniciar obras sin certificación ambiental.
+  criterio: ""
+  chequeo: ""
+  evidencia: "Vol. 11 TdR 4"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: NOR-AMB-02
+  norma: RPAAE
+  articulo: "Clasificación / categoría del instrumento"
+  tipo: REGLAMENTO
+  etapa: PERMISOS
+  aplica_a: [proyecto]
+  requisito: Determinar el instrumento de gestión ambiental (DIA, EIA-sd, EIA-d) que corresponde a una hidroeléctrica de ~7 MW.
+  criterio: "Según anexo de categorización del reglamento vigente y su modificatoria"
+  chequeo: ""
+  evidencia: "Vol. 11"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "El expediente cita D.S. 011-2026-EM como modificatoria: verificar número y contenido."
+
+- id: NOR-AMB-03
+  norma: LEY-ANP
+  articulo: "Compatibilidad"
+  tipo: LEY
+  etapa: PERMISOS
+  aplica_a: [proyecto]
+  requisito: Si el proyecto se superpone a un ANP o su zona de amortiguamiento, requiere compatibilidad de SERNANP.
+  criterio: "Distancia al ANP más cercana > 0 y fuera de ZA"
+  chequeo: "V['dANPbs'] > 0"
+  evidencia: "valores_mapa.tex (dANPbs = distancia al PN Bahuaja-Sonene, km)"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "Falta la capa de zona de amortiguamiento (la distancia actual es al ANP, no a su ZA)."
+
+- id: NOR-AMB-04
+  norma: CULTURA-CIRA
+  articulo: "Reglamento de Intervenciones Arqueológicas vigente"
+  tipo: REGLAMENTO
+  etapa: PERMISOS
+  aplica_a: [proyecto]
+  requisito: Obtener CIRA (o el certificado vigente que lo reemplace) y plan de monitoreo arqueológico antes de remover suelo.
+  criterio: ""
+  chequeo: ""
+  evidencia: "Vol. 11 TdR 5"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "El expediente cita R.V.M. 356-2024-VMPCIC/MC: verificar."
+
+- id: NOR-SOC-01
+  norma: CONSULTA-PREVIA
+  articulo: "Ámbito de aplicación"
+  tipo: LEY
+  etapa: PERMISOS
+  aplica_a: [proyecto]
+  requisito: Si la medida administrativa (concesión) afecta derechos colectivos de pueblos indígenas (p. ej. comunidades campesinas quechuas de Cuyocuyo), el Estado debe realizar consulta previa.
+  criterio: "Revisar la Base de Datos Oficial de Pueblos Indígenas del Ministerio de Cultura"
+  chequeo: ""
+  evidencia: ""
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "No estaba en la matriz original: AGREGADO en la revisión 2026-12-10."
+
+- id: NOR-AMB-05
+  norma: LEY-FORESTAL
+  articulo: "Autorización de desbosque"
+  tipo: LEY
+  etapa: CONSTRUCCION
+  aplica_a: [canal, tuberia, linea]
+  requisito: Si el trazo afecta cobertura boscosa, se requiere autorización de desbosque.
+  criterio: ""
+  chequeo: ""
+  evidencia: ""
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "AGREGADO en la revisión 2026-12-10. Relevante para el sitio Inambari: bosque montano (yungas) en todo el trazo."
+
+# ------------------------------- CIVIL / ESTRUCTURAL --------------------------------
+- id: NOR-CIV-01
+  norma: RNE-E030
+  articulo: "Zonificación sísmica"
+  tipo: NORMA_TECNICA
+  etapa: DISENO
+  aplica_a: [bocatoma, camara_carga, casa_maquinas, anclajes]
+  requisito: Diseño sismorresistente con el factor de zona del distrito.
+  criterio: "Z según anexo de zonificación para Cuyocuyo y Sandia (extraer)"
+  chequeo: ""
+  evidencia: ""
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: NOR-CIV-02
+  norma: RNE-E060
+  articulo: "Recubrimientos y durabilidad"
+  tipo: NORMA_TECNICA
+  etapa: DISENO
+  aplica_a: [bocatoma, canal, desarenador, camara_carga, casa_maquinas, anclajes]
+  requisito: "Concreto armado en contacto con agua: resistencia mínima, recubrimiento y control de fisuración."
+  criterio: "Extraer"
+  chequeo: ""
+  evidencia: ""
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: NOR-CIV-03
+  norma: RNE-E050
+  articulo: "Estudio de mecánica de suelos"
+  tipo: NORMA_TECNICA
+  etapa: DISENO
+  aplica_a: [bocatoma, casa_maquinas, anclajes, camara_carga]
+  requisito: EMS obligatorio para cimentaciones.
+  criterio: ""
+  chequeo: ""
+  evidencia: "Vol. 11"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+# ------------------------------- CRITERIOS TÉCNICOS (no son ley, pero son obligatorios para este diseño) -----
+- id: CT-HID-01
+  norma: CRIT-PCH
+  articulo: "Avenida de diseño de bocatoma"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [bocatoma]
+  requisito: Barraje y muros dimensionados para la avenida de diseño y verificados para una avenida mayor.
+  criterio: "Diseño Tr=100 años; verificación Tr=500 años"
+  chequeo: "R['Q100'] > 0"
+  evidencia: "Vol. 05 §Avenidas"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Criterio de práctica; falta agregar la verificación con Q500."
+
+- id: CT-HID-02
+  norma: CRIT-PCH
+  articulo: "Velocidad en tubería forzada"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [tuberia]
+  requisito: Velocidad media del agua en la tubería forzada dentro del rango económico.
+  criterio: "2.5 <= V <= 5.0 m/s"
+  chequeo: "2.5 <= R['Vt'] <= 5.0"
+  evidencia: "Vol. 05 §Tubería"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: ""
+
+- id: CT-HID-03
+  norma: ASCE-M79
+  articulo: "Espesor mínimo por manipulación"
+  tipo: ESTANDAR_INT
+  etapa: DISENO
+  aplica_a: [tuberia]
+  requisito: Espesor de cada tramo no menor que el mínimo por manipulación ni que el calculado por presión + corrosión.
+  criterio: "e >= max((D_mm+508)/400, 6 mm) y e >= e_calc"
+  chequeo: "all(t['e'] >= max((R['D']*1000+508)/400, 6) and t['e'] >= t['ecalc'] for t in R['tramos'])"
+  evidencia: "Vol. 05 tab_espesores"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "Fórmula usual (también en ASME/USBR); citar fuente exacta."
+
+- id: CT-HID-04
+  norma: CRIT-PCH
+  articulo: "Sobrepresión por golpe de ariete"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [tuberia, inyector]
+  requisito: La sobrepresión por cierre no debe exceder un porcentaje de la carga estática.
+  criterio: "dH / Hn <= 30 %"
+  chequeo: "R['dH'] / R['Hn'] <= 0.30"
+  evidencia: "Vol. 05 §Golpe de ariete"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Falta simulación por método de características (hallazgo I5)."
+
+- id: CT-HID-05
+  norma: CRIT-PCH
+  articulo: "Partícula de diseño del desarenador"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [desarenador, turbina]
+  requisito: Diámetro de partícula a retener compatible con turbinas Pelton de alta caída.
+  criterio: "d <= 0.20 mm (preferible 0.15 mm para H > 250 m)"
+  chequeo: "V['dpart'] <= 0.20"
+  evidencia: "Vol. 05 §Desarenador"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Hallazgo I4: considerar 0.15 mm."
+
+- id: CT-HID-06
+  norma: CRIT-PCH
+  articulo: "Revancha de la casa de máquinas"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [casa_maquinas, descarga]
+  requisito: Piso de casa de máquinas por encima del nivel de agua de la avenida en la descarga.
+  criterio: "Z_cm - NAME_desc(Q100) >= 2.0 m"
+  chequeo: "R['Z_cm'] - R['NAME_desc'] >= 2.0"
+  evidencia: "Vol. 05 §Descarga"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: ""
+
+- id: CT-MEC-01
+  norma: CRIT-PCH
+  articulo: "Rango de aplicación Pelton"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [turbina]
+  requisito: Velocidad específica por chorro y relación D/d dentro del rango Pelton.
+  criterio: "12 <= ns_chorro <= 28 ; 10 <= D/d <= 30"
+  chequeo: "12 <= R['ns']/R['z_iny']**0.5 <= 28 and 10 <= R['Dp']/R['dj'] <= 30"
+  evidencia: "Vol. 05-B"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: ""
+
+- id: CT-ELE-01
+  norma: CRIT-PCH
+  articulo: "Potencia nominal del generador"
+  tipo: ESTANDAR_INT
+  etapa: DISENO
+  aplica_a: [generador]
+  requisito: La potencia aparente nominal del generador debe cubrir la potencia máxima de la turbina con margen.
+  criterio: "S_nom * fp >= 1.10 * P_unidad"
+  chequeo: "R['Sg_nom'] * R['fp'] >= 1.10 * R['Pe'] / 2"
+  evidencia: "Vol. 05 §Generador"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Margen de 10 % adoptado por el proyecto (hallazgo I1). Hoy NO CUMPLE: 4000 kVA para 3998 kVA."
+
+- id: CT-ELE-02
+  norma: CRIT-PCH
+  articulo: "Caída de tensión en la línea"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [linea]
+  requisito: Caída de tensión en la línea de evacuación a potencia máxima.
+  criterio: "dV <= 5 %"
+  chequeo: "V['dvlt'] <= 5.0"
+  evidencia: "Vol. 05 §Conductores"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Depende del punto de conexión real (hallazgo C5)."
+
+- id: CT-ELE-03
+  norma: CRIT-PCH
+  articulo: "Inercia para regulación de frecuencia"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [generador, regulador]
+  requisito: Relación entre tiempo de arranque mecánico y tiempo de arranque del agua para estabilidad de regulación.
+  criterio: "Ta >= 4 Tw"
+  chequeo: "R['Ta_req'] >= 4 * R['Tw'] - 1e-9"
+  evidencia: "Vol. 05-B §Volante"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: ""
+
+- id: CT-GEO-01
+  norma: CRIT-PCH
+  articulo: "Peligros geológicos en el trazo"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [canal, tuberia, casa_maquinas, bocatoma]
+  requisito: "Ninguna obra superficial debe cruzar un movimiento en masa activo de peligro alto inventariado por INGEMMET."
+  criterio: "Distancia > 0 a polígonos activos de peligro alto; si no es posible, túnel o cambio de margen"
+  chequeo: ""
+  evidencia: "gis/fase2_peligros_ingemmet.geojson, figuras/fase2_mapa_CD.jpg"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "El trazo D por margen derecha cruza el deslizamiento activo de Ayo (INGEMMET A7805, set-2026)."
+
+- id: NOR-MIN-01
+  norma: LGM
+  articulo: "Concesión minera y uso del terreno superficial (Ley General de Minería, TUO D.S. 014-92-EM)"
+  tipo: LEY
+  etapa: PERMISOS
+  aplica_a: [proyecto, canal, tuberia, bocatoma, casa_maquinas, linea]
+  requisito: "Identificar concesiones mineras superpuestas a las obras y gestionar acuerdos o servidumbres eléctricas (LCE) frente a sus titulares."
+  criterio: "Lista de concesiones a 50 m de las obras (GEOCATMIN); acuerdo o servidumbre por cada una"
+  chequeo: ""
+  evidencia: "resultados/fase3_detalle.csv (concesiones)"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "AGREGADO 2026-12-11: el sitio Inambari bajo tiene 9 concesiones auríferas en el trazo."
+
+- id: CT-CTL-01
+  norma: IEC-61362
+  articulo: "Desempeño del regulador: sobrevelocidad transitoria en rechazo de carga"
+  tipo: ESTANDAR_INT
+  etapa: DISENO
+  aplica_a: [regulador, turbina, control]
+  requisito: "La sobrevelocidad máxima por rechazo total de carga debe quedar por debajo del ajuste de la protección de sobrevelocidad (12) y de la garantía mecánica del grupo."
+  criterio: "n_max <= 1.15 n_nominal (ajuste 12 del Vol. 05-C)"
+  chequeo: "V['CnMaxPct'] <= 15.0"
+  evidencia: "Vol. 05-C, simulación b)"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "Criterio de proyecto; contrastar con los valores garantizados del fabricante."
+
+- id: CT-CTL-02
+  norma: CRIT-PCH
+  articulo: "Operación en isla"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [regulador, generador]
+  requisito: "Ante un escalón de +10 % de carga en isla, la frecuencia no debe bajar del umbral de la primera etapa de rechazo de carga."
+  criterio: "f_min >= 59.0 Hz"
+  chequeo: "V['CfNadir'] >= 59.0"
+  evidencia: "Vol. 05-C, simulación a)"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: ""
+
+- id: CT-CTL-03
+  norma: COES-OTROS
+  articulo: "Regulación primaria de frecuencia (procedimiento COES aplicable)"
+  tipo: REGLAMENTO
+  etapa: OPERACION
+  aplica_a: [regulador, control, conexion]
+  requisito: "La unidad debe aportar regulación primaria con el estatismo y el tiempo de respuesta que fije el COES."
+  criterio: "Estatismo 4 % (supuesto); tiempo de respuesta por verificar con el texto del procedimiento"
+  chequeo: "abs(V['CdP'] - V['CdPteo']) <= 1.0"
+  evidencia: "Vol. 05-C, simulación c)"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "Identificar el número del procedimiento y descargar su texto."
+
+- id: CT-EXC-01
+  norma: IEEE-421
+  articulo: "IEEE 421.5: modelo de excitación para estudios"
+  tipo: ESTANDAR_INT
+  etapa: DISENO
+  aplica_a: [excitacion, generador]
+  requisito: "El sistema de excitación debe tener un modelo IEEE 421.5 validado y limitadores OEL, UEL y V/Hz para los estudios del COES."
+  criterio: "Modelo AC8B/ST4B con parámetros de fabricante; PSS si el estudio de estabilidad lo pide"
+  chequeo: ""
+  evidencia: "Vol. 05-C, sección de excitación"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: CT-PRO-01
+  norma: IEEE-C37.102
+  articulo: "Funciones mínimas de protección del generador"
+  tipo: ESTANDAR_INT
+  etapa: DISENO
+  aplica_a: [protecciones, generador]
+  requisito: "Cada generador debe tener al menos diferencial, pérdida de excitación, potencia inversa, secuencia negativa, falla a tierra del estátor 100 %, sobre/subfrecuencia, sobre/subtensión, V/Hz y sobrecorriente de respaldo."
+  criterio: "87G, 40, 32, 46, 64G, 81O/U, 59/27, 24, 51V"
+  chequeo: ""
+  evidencia: "Vol. 05-C, tabla de protecciones"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+- id: CT-TRA-01
+  norma: CRIT-PCH
+  articulo: "Capacidad del transformador elevador"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [transformador]
+  requisito: "La potencia del transformador elevador no debe ser menor que la suma de las potencias nominales de los generadores."
+  criterio: "S_T >= 2 S_g"
+  chequeo: "R['S_T'] * 1000 >= 2 * R['Sg_nom']"
+  evidencia: "Vol. 05, transformador"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: ""
+
+- id: CT-TRA-02
+  norma: IEEE-C37.102
+  articulo: "IEEE C37.91: protección del transformador"
+  tipo: ESTANDAR_INT
+  etapa: DISENO
+  aplica_a: [transformador, protecciones]
+  requisito: "El transformador elevador debe tener protección diferencial con restricción de armónicos, Buchholz, temperatura y sobrecorriente de respaldo."
+  criterio: "87T, 63, 49, 50/51, 51N"
+  chequeo: ""
+  evidencia: "Vol. 05-C"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: ""
+
+# Componentes válidos para 'aplica_a':
+# proyecto, hidrologia, bocatoma, desarenador, canal, camara_carga, tuberia, anclajes, casa_maquinas,
+# turbina, inyector, generador, regulador, excitacion, control, protecciones, transformador,
+# subestacion, linea, conexion, descarga

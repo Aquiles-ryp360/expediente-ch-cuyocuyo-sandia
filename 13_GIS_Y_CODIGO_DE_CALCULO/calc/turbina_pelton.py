@@ -1,6 +1,6 @@
 """
 VOL. 05-B — DISEÑO DE LA TURBINA PELTON Y SELECCIÓN DE TURBOMÁQUINAS
-PCH Cuyocuyo–Sandia (Puno) — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
+PCH Inambari–Limbani (Puno) — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
 
 Lee  : resultados/resultados.json (de calculos.py) y datos/caudales_diarios.csv
 Salida: resultados/valores3.tex (macros), resultados/tab_t_*.tex, resultados/turbina.json, figuras/t_*.pdf
@@ -48,7 +48,8 @@ def tabla(nombre, filas):
 
 # ================================ PARÁMETROS DE DISEÑO ==============================
 Qd, Hn, Hb = R["Qd"], R["Hn"], R["Hb"]
-N_UNID, Z_JET = 2, 2
+N_UNID, Z_JET = 2, int(R["z_iny"])
+EJE = "vertical" if Z_JET > 2 else "horizontal"
 n = R["n_turb"]                 # rpm (velocidad sincrónica seleccionada en calculos.py)
 kc = 0.98                       # coeficiente de velocidad de la tobera
 ku = 0.46                       # relación u/c1 de diseño
@@ -69,7 +70,7 @@ Qj = Qu / Z_JET
 omega = 2 * math.pi * n / 60
 nrps = n / 60
 p_pol = round(120 * f_sm / n)
-put("Tn", n, 1); put("Tpolos", p_pol, 0); put("Tomega", omega, 3); put("TQu", Qu, 3); put("TQj", Qj, 3); put("THn", Hn, 2)
+put("Tn", n, 1); put("Teje", EJE); put("Tzjet", Z_JET, 0); put("Tpolos", p_pol, 0); put("Tomega", omega, 3); put("TQu", Qu, 3); put("TQj", Qj, 3); put("THn", Hn, 2)
 put("Tkc", kc); put("Tku", ku); put("Tpsi", psi); put("Tbeta", beta2, 0); put("Tetamec", eta_mec, 3)
 put("Tkloss", kloss, 4); put("THini", H_ini, 2)
 
@@ -151,7 +152,7 @@ def eta_unidad(X, z):
 
 df = pd.read_csv(BASE / "datos" / "caudales_diarios.csv", parse_dates=["fecha"])
 df["mes"] = df.fecha.dt.month
-qeco = 0.10 * df.groupby([df.fecha.dt.year, "mes"]).Q_m3s.mean().groupby("mes").mean()
+qeco = 0.15 * df.groupby([df.fecha.dt.year, "mes"]).Q_m3s.mean().groupby("mes").mean()
 qdisp = (df.Q_m3s - df.mes.map(qeco)).clip(lower=0).values
 n_an = df.fecha.dt.year.nunique()
 
@@ -170,8 +171,8 @@ def energia_central(N, z):
     return best_P.sum() * 24 / 1e3 / n_an, best_P
 
 
-cfg = [(1, 4, "1 unidad vertical, 4 iny."), (2, 2, "2 unidades horizontales, 2 iny."),
-       (3, 2, "3 unidades horizontales, 2 iny.")]
+cfg = [(1, 6, "1 unidad vertical, 6 iny."), (2, Z_JET, f"2 unidades de eje {EJE}, {Z_JET} iny."),
+       (3, 3, "3 unidades de eje vertical, 3 iny.")]
 res_u = []
 for N, z, txt in cfg:
     Ea, Pd = energia_central(N, z)
@@ -373,7 +374,7 @@ TJ = dict(n=n, z=Z_JET, D=D, d0=d0, dt=dt, B=B, L=L, T=T, zb=zb, D_ext=D_ext, D_
          l_coj=l_coj, a_v=a_v, L_b=L_b, alfa=alfa_aguja, beta2=beta2, c1=c1, u=u, w1=w1, w2=w2, c2u=c2u, c2m=c2m,
          D_dist=D_dist / 1000, m_rod=m_rod, Qu=Qu, Qj=Qj, Pt=Pt, polos=p_pol, n_emb=n_emb)
 json.dump(TJ, open(RES / "turbina.json", "w"), indent=1)
-tabla("resumen", [f"Tipo & Pelton, eje horizontal, {Z_JET} inyectores \\\\", f"Número de unidades & {N_UNID} \\\\",
+tabla("resumen", [f"Tipo & Pelton, eje {EJE}, {Z_JET} inyectores \\\\", f"Número de unidades & {N_UNID} \\\\",
                   f"Caudal por unidad / por inyector & {Qu:.2f} / {Qj:.3f} m$^3$/s \\\\", f"Salto neto & {Hn:.2f} m \\\\",
                   f"Potencia al eje por unidad & {Pt:,.0f} kW \\\\".replace(",", "\\,"),
                   f"Velocidad / embalamiento & {n:.1f} / {n_emb:.0f} rpm \\\\",

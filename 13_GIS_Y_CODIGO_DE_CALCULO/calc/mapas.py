@@ -1,13 +1,13 @@
 """
 MAPAS — Plano de ubicación y localización, y planta general de obras
-PCH Cuyocuyo–Sandia (Puno). Curso Centrales Hidroeléctricas — UNA Puno, EPIME.
+PCH Inambari–Limbani (Puno). Curso Centrales Hidroeléctricas — UNA Puno, EPIME.
 
 Lee : gis/base/* (límites INEI, Natural Earth, ANP SERNANP, capitales distritales INEI)
-      gis/PCH_Cuyocuyo_Sandia.geojson (obras y LT, generado por complementos.py)
+      gis/PCH_Inambari_Limbani.geojson (obras y LT, generado por complementos.py)
       resultados/resultados.json
 Salida (figuras/):
   map_ubicacion_A3.pdf    lámina PU-01 (4 paneles: Sudamérica-Perú, Puno, prov. Sandia, área del proyecto)
-  map_planta_A3.pdf       lámina PG-01 (planta general con LT 60 kV + perfil longitudinal)
+  map_planta_A3.pdf       lámina PG-01 (planta general con LT 138 kV + perfil longitudinal)
   map_ubicacion_A4.pdf    figura para la memoria descriptiva (Vol. 01)
   map_zoom_A4.pdf         figura del área del proyecto (Vol. 01 / 06)
   *.png                   las mismas en imagen (200 dpi)
@@ -48,7 +48,7 @@ lago = gpd.read_file(GB / "ne_lagos_titicaca.geojson")
 anp = pd.concat([gpd.read_file(GB / f) for f in ["anp_pn_bahuaja_sonene.gpkg", "anp_rn_tambopata.gpkg", "anp_rn_titicaca.gpkg"]])
 anp = gpd.GeoDataFrame(anp, crs="EPSG:4326")
 caps = pd.read_csv(GB / "capitales_distritales_puno_INEI.csv").drop_duplicates("inei")
-obras = gpd.read_file(BASE / "gis" / "PCH_Cuyocuyo_Sandia.geojson")
+obras = gpd.read_file(BASE / "gis" / "PCH_Inambari_Limbani.geojson")
 puno = deps[deps.NOMBDEP == "PUNO"]
 provs_puno = provs[provs.FIRST_IDPR.astype(str).str.startswith("21")]
 sandia_prov = provs_puno[provs_puno.NOMBPROV == "SANDIA"]
@@ -59,11 +59,15 @@ pts = {r.nombre: r.geometry for r in obras.itertuples() if r.geometry.geom_type 
 estr = obras[obras.codigo.notna()] if "codigo" in obras.columns else obras.iloc[0:0]
 lin = {r.nombre: r.geometry for r in obras.itertuples() if r.geometry.geom_type == "LineString"}
 
-cuy = caps_sandia[caps_sandia.distrito == "CUYOCUYO"].iloc[0]
-san = caps_sandia[caps_sandia.distrito == "SANDIA"].iloc[0]
-# eje referencial del río Sandia (común con el trazo de la LT): ver geo_comun.py
-from geo_comun import eje_rio
+# eje del río Inambari y perfil del terreno (DEM): ver geo_comun.py
+from geo_comun import eje_rio, perfil_terreno, CFG
 rio = eje_rio(400)
+vias_v = gpd.read_file(BASE / "datos" / "ingemmet" / "restr_via_vecinal.geojson")
+_W = obras[(obras.geometry.geom_type == "Point") & obras.nombre.notna()].to_crs("EPSG:32719").total_bounds
+_cx, _cy = (_W[0] + _W[2]) / 2, (_W[1] + _W[3]) / 2
+ZB = (_cx - 5500, _cy - 6000, _cx + 5500, _cy + 6000)          # 11 x 12 km alrededor de las obras          # recuadro del área del proyecto (UTM)
+_zb = gpd.GeoSeries([box(*ZB)], crs="EPSG:32719").to_crs("EPSG:4326").total_bounds
+DIST_P = ["LIMBANI", "COASA"]
 rio_up = rio[:2]
 
 
@@ -151,31 +155,31 @@ def panel_puno(ax):
         ax.text(c.longitude + 0.06, c.latitude, nm, fontsize=5.8, va="center", path_effects=halo)
     ax.text(-69.55, -15.95, "Lago\nTiticaca", fontsize=5.5, color="#1f5f95", ha="center", style="italic")
     ax.text(-69.35, -13.25, "PN Bahuaja-\nSonene", fontsize=5, color=VER, ha="center", path_effects=halo)
-    caja(ax, (-69.70, -14.62, -69.30, -14.20), ROJ, 1.2)
+    _l = np.array(lin["LT 138 kV"].coords); caja(ax, (_l[:, 0].min() - .08, _l[:, 1].min() - .08, _l[:, 0].max() + .08, _l[:, 1].max() + .08), ROJ, 1.2)
     marco_geo(ax, bb, 1, "{:.0f}°"); aspect_geo(ax, -15)
     ax.set_title("UBICACIÓN REGIONAL — PUNO", pad=3)
 
 
 def panel_sandia(ax):
     b = sandia_prov.total_bounds
-    bb = (b[0] - 0.05, b[1] - 0.05, b[2] + 0.05, b[3] + 0.05)
+    bb = (b[0] - 0.12, b[1] - 0.12, b[2] + 0.05, b[3] + 0.05)
     ax.set_facecolor("#f7f7f7")
     dists.plot(ax=ax, color="#eeeeee", ec="#bbb", lw=0.3)
     dist_sandia.plot(ax=ax, color="#fbe8cc", ec="#c58a3a", lw=0.5)
-    dist_sandia[dist_sandia.NOMBDIST.isin(["CUYOCUYO", "SANDIA"])].plot(ax=ax, color=C_SANDIA, ec=AMB, lw=1.0)
+    dists[dists.NOMBDIST.isin(DIST_P)].plot(ax=ax, color=C_SANDIA, ec=AMB, lw=1.0)
     anp.plot(ax=ax, color="none", ec=VER, lw=0.7, hatch="////", alpha=0.8)
     for r in dist_sandia.itertuples():
         p = r.geometry.representative_point()
         ax.text(p.x, p.y - 0.025, r.NOMBDIST.title().replace("De ", "de "), fontsize=4.8, ha="center", color="#7a4a10", path_effects=halo)
     for r in caps_sandia.itertuples():
         ax.plot(r.longitude, r.latitude, "o", ms=2.5, color="k", zorder=5)
-    lt = lin.get("LT 60 kV")
+    lt = lin.get("LT 138 kV")
     ax.plot(*np.array(lt.coords).T, color=AMB, lw=1.2, zorder=6)
     ax.plot(rio[:, 0], rio[:, 1], color=AZ2, lw=1.0, zorder=5)
-    caja(ax, (-69.585, -14.495, -69.445, -14.300), ROJ, 1.2)
+    caja(ax, tuple(_zb), ROJ, 1.2)
     ax.text(-69.10, -13.92, "PN Bahuaja-Sonene", fontsize=5, color=VER, ha="center", path_effects=halo)
     marco_geo(ax, bb, 0.25, "{:.2f}°"); aspect_geo(ax, -14.2)
-    ax.set_title("UBICACIÓN PROVINCIAL — SANDIA", pad=3)
+    ax.set_title("UBICACIÓN PROVINCIAL — SANDIA (y LT a Ananea)", pad=3)
 
 
 def utm(geom_or_xy):
@@ -186,17 +190,18 @@ def utm(geom_or_xy):
 
 def panel_zoom(ax, compacto=False):
     dz = dists.to_crs("EPSG:32719")
-    E0, N0, E1, N1 = 435800.0, 8398000.0, 457000.0, 8419200.0
+    E0, N0, E1, N1 = ZB
     ax.set_facecolor("#f9f7f1")
     dz.plot(ax=ax, color="#f9f7f1", ec="#b58b52", lw=1.0, ls="--")
     for r in dz.itertuples():
-        if r.NOMBDIST in ("CUYOCUYO", "SANDIA", "PATAMBUCO", "QUIACA"):
-            p = r.geometry.intersection(box(E0, N0, E1, N1))
-            if not p.is_empty:
-                rp = p.representative_point()
-                off = {"CUYOCUYO": (-2600, -2400), "SANDIA": (2600, 3000), "PATAMBUCO": (0, 0), "QUIACA": (0, 0)}[r.NOMBDIST]
-                ax.text(rp.x + off[0], rp.y + off[1], f"DISTRITO\n{r.NOMBDIST}", fontsize=6.5, color="#9a6a2a",
-                        ha="center", alpha=0.85, weight="bold")
+        if r.geometry is None: continue
+        p = r.geometry.intersection(box(E0, N0, E1, N1))
+        if not p.is_empty and p.area > 4e6:
+            rp = p.representative_point()
+            ax.text(rp.x, rp.y, f"DISTRITO\n{r.NOMBDIST}\n(prov. {r.NOMBPROV.title()})", fontsize=6.5, color="#9a6a2a",
+                    ha="center", alpha=0.85, weight="bold")
+    vv = vias_v.to_crs("EPSG:32719").clip(box(E0, N0, E1, N1))
+    if len(vv): vv.plot(ax=ax, color="#6d4c41", lw=1.3, ls=(0, (5, 2)), zorder=4)
     # río
     rx, ry = to_utm.transform(rio[:, 0], rio[:, 1])
     ux, uy = to_utm.transform(rio_up[:, 0], rio_up[:, 1])
@@ -204,11 +209,11 @@ def panel_zoom(ax, compacto=False):
     ax.plot(ux, uy, color=AZ2, lw=2.2, zorder=3)
     i = 200
     ang = math.degrees(math.atan2(ry[i + 3] - ry[i], rx[i + 3] - rx[i]))
-    ax.text(rx[i] + 300, ry[i], "Río Sandia\n(eje aproximado)", fontsize=6.3, color="#1565c0", rotation=ang, style="italic",
+    ax.text(rx[i] + 300, ry[i], "Río Inambari\n(talweg DEM)", fontsize=6.3, color="#1565c0", rotation=ang, style="italic",
             ha="left", path_effects=halo)
     # LT y estructuras
-    lt = np.array(lin["LT 60 kV"].coords); lx, ly = to_utm.transform(lt[:, 0], lt[:, 1])
-    ax.plot(lx, ly, color=AMB, lw=1.4, zorder=6, label="Línea de transmisión 60 kV")
+    lt = np.array(lin["LT 138 kV"].coords); lx, ly = to_utm.transform(lt[:, 0], lt[:, 1])
+    ax.plot(lx, ly, color=AMB, lw=1.4, zorder=6, label="Línea de transmisión 138 kV")
     for r in estr.itertuples():
         x, y = to_utm.transform(r.geometry.x, r.geometry.y)
         mk = "^" if r.tipo != "Suspensión" else "o"
@@ -230,18 +235,19 @@ def panel_zoom(ax, compacto=False):
             dx, dy, ha = offs[nm]
             ax.text(x + dx, y + dy, nm, fontsize=6.8, weight="bold", ha=ha, va="center", zorder=11, path_effects=halo)
     # localidades
-    for r in caps_sandia[caps_sandia.distrito.isin(["CUYOCUYO", "SANDIA", "PATAMBUCO", "QUIACA"])].itertuples():
+    for r in caps.itertuples():
         x, y = to_utm.transform(r.longitude, r.latitude)
         if E0 < x < E1 and N0 < y < N1:
             ax.plot(x, y, "o", ms=6, mfc="white", mec="k", mew=1.2, zorder=10)
             ax.plot(x, y, "o", ms=2, color="k", zorder=11)
-            izq = r.distrito == "SANDIA"
+            izq = False
             ax.text(x + (-350 if izq else 350), y + (250 if izq else -250), f"{r.capital}\n{r.altitude:.0f} m s.n.m.",
                     fontsize=6.5, va="bottom" if izq else "top", ha="right" if izq else "left", zorder=11, path_effects=halo)
     # llegada
-    ax.plot(lx[-1], ly[-1], "s", ms=6, color="#a35400", mec="k", zorder=9)
-    ax.text(lx[-1] + 400, ly[-1] - 150, "SET de llegada\n(por definir con\nElectro Puno/COES)", fontsize=5.8,
-            color="#a35400", va="top", path_effects=halo, zorder=9)
+    dentro = [(x, y) for x, y in zip(lx, ly) if E0 < x < E1 and N0 < y < N1]
+    if dentro:
+        ax.text(dentro[-1][0] - 300, dentro[-1][1] + 200, f"LT 138 kV hacia\nSET Ananea ({R['L_lt']:.0f} km)", fontsize=5.8,
+                color="#a35400", va="bottom", ha="right", path_effects=halo, zorder=9)
     ax.set_xlim(E0, E1); ax.set_ylim(N0, N1); ax.set_aspect("equal")
     paso = 2000
     xt = np.arange(math.ceil(E0 / paso) * paso, E1, paso); yt = np.arange(math.ceil(N0 / paso) * paso, N1, paso)
@@ -250,11 +256,12 @@ def panel_zoom(ax, compacto=False):
     ax.set_yticklabels([f"{v/1000:,.0f}".replace(",", " ") + " N" for v in yt], fontsize=5.6, rotation=90, va="center")
     ax.set_xlabel("Coordenadas UTM WGS84, zona 19 Sur (km)", fontsize=6.2); ax.set_ylabel("")
     ax.grid(True, lw=0.35, color="#8899aa", ls=":")
-    ax.set_title("ÁREA DEL PROYECTO — PCH CUYOCUYO–SANDIA", pad=4)
-    leg = [Line2D([], [], color=AZ2, lw=2.2, label="Río Sandia (eje aproximado)"),
+    ax.set_title("ÁREA DEL PROYECTO — PCH INAMBARI–LIMBANI", pad=4)
+    leg = [Line2D([], [], color=AZ2, lw=2.2, label="Río Inambari (talweg DEM 30 m)"),
+           Line2D([], [], color="#6d4c41", lw=1.3, ls=(0, (5, 2)), label="Vía vecinal PU-503 (MTC)"),
            Line2D([], [], color=AZ, lw=2.6, label="Canal de conducción"),
            Line2D([], [], color=ROJ, lw=3.0, label="Tubería forzada"),
-           Line2D([], [], color=AMB, lw=1.4, marker="^", ms=4, mfc="#a35400", mec="#a35400", label="LT 60 kV y estructuras"),
+           Line2D([], [], color=AMB, lw=1.4, marker="^", ms=4, mfc="#a35400", mec="#a35400", label="LT 138 kV y estructuras"),
            Line2D([], [], color="#b58b52", lw=1.0, ls="--", label="Límite distrital (INEI)"),
            Line2D([], [], color="k", lw=0, marker="o", mfc="white", mec="k", ms=6, label="Capital distrital (INEI)")]
     ax.legend(handles=leg, loc="lower right", fontsize=5.8, framealpha=0.92, borderpad=0.6, title="LEYENDA", title_fontsize=6.5)
@@ -277,8 +284,8 @@ def lamina_ubicacion():
         p = pts[nm]; x, y = to_utm.transform(p.x, p.y)
         z = obras[obras.nombre == nm].cota.iloc[0]
         filas.append([nm, f"{x:,.0f}".replace(",", " "), f"{y:,.0f}".replace(",", " "), f"{z:.1f}"])
-    lt = np.array(lin["LT 60 kV"].coords); x, y = to_utm.transform(lt[-1, 0], lt[-1, 1])
-    filas.append(["SET llegada LT 60 kV", f"{x:,.0f}".replace(",", " "), f"{y:,.0f}".replace(",", " "), "—"])
+    lt = np.array(lin["LT 138 kV"].coords); x, y = to_utm.transform(lt[-1, 0], lt[-1, 1])
+    filas.append(["SET llegada LT 138 kV", f"{x:,.0f}".replace(",", " "), f"{y:,.0f}".replace(",", " "), "—"])
     tb = axt.table(cellText=filas, colLabels=["Punto", "Este (m)", "Norte (m)", "Cota"], loc="upper center",
                    cellLoc="center", colWidths=[0.40, 0.22, 0.25, 0.15])
     tb.auto_set_font_size(False); tb.set_fontsize(5.6); tb.scale(1, 1.55)
@@ -291,10 +298,10 @@ def lamina_ubicacion():
     axt.set_title("CUADRO DE COORDENADAS\nUTM WGS84 – Zona 19 S", fontsize=7.2, weight="bold", pad=2)
     txt = ("Ubicación política\n"
            "Región: Puno · Provincia: Sandia\n"
-           "Distritos: Cuyocuyo (captación y\ncanal) y Sandia (casa de máquinas)\n"
-           "Cuenca: río Sandia – Inambari\n\n"
+           "Distrito: Limbani (obras en margen\nderecha; la orilla izquierda es Coasa)\n"
+           f"Cuenca: río Inambari ({CFG['A_km2']:.0f} km²)\n\n"
            f"Salto bruto: {R['Hb']:.0f} m  ·  Q diseño: {R['Qd']:.2f} m³/s\n"
-           f"Potencia: {R['Pe']/1000:.2f} MW  ·  2 turbinas Pelton")
+           f"Potencia: {R['Pe']/1000:.2f} MW  ·  2 Pelton verticales")
     axt.text(0.0, 0.30, txt, fontsize=6.0, va="top", transform=axt.transAxes, linespacing=1.35,
              bbox=dict(boxstyle="round,pad=0.5", fc="#EAF3FF", ec="#0B3D91", lw=0.6))
     fig.savefig(FIG / "map_ubicacion_A3.pdf"); fig.savefig(FIG / "map_ubicacion_A3.png", dpi=200)
@@ -310,7 +317,7 @@ def lamina_planta():
     xs, ys = zip(*[E(pts[k]) for k in pts])
     cx = np.array(lin["Canal"].coords); cxx, cyy = to_utm.transform(cx[:, 0], cx[:, 1])
     tb = np.array(lin["Tubería forzada"].coords); tx, ty = to_utm.transform(tb[:, 0], tb[:, 1])
-    lt = np.array(lin["LT 60 kV"].coords); lx, ly = to_utm.transform(lt[:, 0], lt[:, 1])
+    lt = np.array(lin["LT 138 kV"].coords); lx, ly = to_utm.transform(lt[:, 0], lt[:, 1])
     rx, ry = to_utm.transform(rio[:, 0], rio[:, 1])
     ux, uy = to_utm.transform(rio_up[:, 0], rio_up[:, 1])
     x0, x1 = min(xs) - 900, max(xs) + 900; y0, y1 = min(ys) - 600, max(ys) + 900
@@ -335,7 +342,7 @@ def lamina_planta():
         ax.text(px - 80, py + 40, f"0+{pk:03d}" if pk < 1000 else f"{pk//1000}+{pk%1000:03d}", fontsize=5.6,
                 rotation=60, ha="right", path_effects=halo, zorder=7)
     lab = {"Bocatoma": (-150, 90, "right", "BOCATOMA\nBarraje Creager"), "Desarenador": (150, -110, "left", "DESARENADOR\n2 naves"),
-           "Cámara de carga": (160, 0, "left", "CÁMARA DE CARGA"), "Casa de máquinas": (-160, 60, "right", "CASA DE MÁQUINAS\n2 grupos Pelton")}
+           "Cámara de carga": (160, 0, "left", "CÁMARA DE CARGA"), "Casa de máquinas": (-160, 60, "right", "CASA DE MÁQUINAS\n2 grupos Pelton verticales")}
     for nm, (dx, dy, ha, t) in lab.items():
         x, y = E(pts[nm])
         ax.plot(x, y, "s", ms=7, color="white", mec="k", mew=1.2, zorder=9)
@@ -371,9 +378,9 @@ def lamina_planta():
         x, y = to_utm.transform(r.geometry.x, r.geometry.y)
         es_esp = r.tipo != "Suspensión"
         ax2.plot(x, y, "^" if es_esp else "o", ms=4 if es_esp else 1.8, color="#a35400")
-        if es_esp:
-            ax2.text(x + 250, y, f"{r.codigo} ({r.armado})", fontsize=5.4, color="#a35400", va="center", path_effects=halo)
-    for r in caps_sandia[caps_sandia.distrito.isin(["CUYOCUYO", "SANDIA"])].itertuples():
+        if es_esp and r.tipo == "Terminal":
+            ax2.text(x + 900, y, f"{r.codigo} ({r.armado})", fontsize=5.4, color="#a35400", va="center", path_effects=halo)
+    for r in caps[caps.distrito.isin(["LIMBANI", "ANANEA", "COASA"])].itertuples():
         x, y = to_utm.transform(r.longitude, r.latitude)
         ax2.plot(x, y, "o", ms=6, mfc="white", mec="k", mew=1.1); ax2.text(x + 300, y - 300, r.capital, fontsize=6.4, weight="bold",
                                                                             path_effects=halo)
@@ -387,7 +394,7 @@ def lamina_planta():
     ax2.set_yticklabels([f"{v/1000:,.0f}".replace(",", " ") for v in yt], fontsize=5.2, rotation=90, va="center")
     ax2.grid(True, lw=0.35, color="#8899aa", ls=":")
     ax2.set_xlabel("Este (km)", fontsize=6.2); ax2.set_ylabel("Norte (km)", fontsize=6.2)
-    ax2.set_title(f"TRAZO DE LA LT 60 kV ({len(estr)} estructuras, km UTM)", pad=4)
+    ax2.set_title(f"TRAZO DE LA LT 138 kV ({len(estr)} estructuras, km UTM)", pad=4)
     norte(ax2, 0.08, 0.83, 0.08)
     # cuadro de elementos y estructuras especiales
     axt = fig.add_axes([0.68, 0.36, 0.31, 0.60]); axt.axis("off")
@@ -398,10 +405,11 @@ def lamina_planta():
     fila("Bocatoma (eje barraje)", pts["Bocatoma"], f"{R['Z_cap']:.1f}", f"Creager P={R['P_barr']:.1f} m")
     fila("Desarenador", pts["Desarenador"], f"{R['Z_cap']-0.15:.1f}", f"2 naves {R['B_d']/2:.2f}×{R['L_d']:.0f} m")
     fila("Cámara de carga", pts["Cámara de carga"], f"{R['Z_cc']:.1f}", f"V ≥ {R['Vol_cc']:.0f} m³")
-    fila("Casa de máquinas (eje)", pts["Casa de máquinas"], f"{R['Z_cm']:.1f}", "2 Pelton")
-    for r in estr.itertuples():
-        if r.tipo != "Suspensión":
-            fila(f"{r.codigo} ({r.armado})", r.geometry, "—", f"prog. {r.progresiva/1000:.2f} km")
+    fila("Casa de máquinas (eje)", pts["Casa de máquinas"], f"{R['Z_cm']:.1f}", "2 Pelton vert.")
+    esp_ = [r for r in estr.itertuples() if r.tipo != "Suspensión"]
+    for r in esp_[:10] + esp_[-2:]:
+        fila(f"{r.codigo} ({r.armado})", r.geometry, "—", f"prog. {r.progresiva/1000:.2f} km")
+    filas.append([f"(... {len(esp_) - 12} estructuras especiales más: ver Vol. 06)", "", "", "", ""])
     tb = axt.table(cellText=filas, colLabels=["Elemento", "Este (m)", "Norte (m)", "Cota", "Observación"], loc="upper center",
                    cellLoc="center", colWidths=[0.30, 0.15, 0.17, 0.11, 0.27])
     tb.auto_set_font_size(False); tb.set_fontsize(5.4); tb.scale(1, 1.6)
@@ -413,8 +421,8 @@ def lamina_planta():
             cell.set_text_props(ha="left")
     axt.set_title("CUADRO DE ELEMENTOS Y ESTRUCTURAS ESPECIALES\n(UTM WGS84 – Zona 19 S)", fontsize=7.2, weight="bold", pad=2)
     resumen = (f"Canal: L = {R['L_canal']:,.0f} m, sección {R['b_c']:.2f}×{R['H_canal']:.2f} m, S = 0.001\n"
-               f"Tubería forzada: Ø{R['D']*1000:.0f} mm, L = {R['L_tub']:,.0f} m, e = 6–16 mm (A36)\n"
-               f"LT 60 kV: {len(estr)} estructuras, AAAC 120 mm², vano medio ≈ 250 m\n"
+               f"Tubería forzada: Ø{R['D']*1000:.0f} mm, L = {R['L_tub']:,.0f} m, e = {R['tramos'][0]['e']}–{R['tramos'][-1]['e']} mm (A36)\n"
+               f"LT 138 kV: {len(estr)} estructuras, {R['L_lt']:.1f} km, AAAC 240 mm², vano medio ≈ 350 m\n"
                f"Salto bruto {R['Hb']:.0f} m · neto {R['Hn']:.1f} m · Qd {R['Qd']:.2f} m³/s · {R['Pe']/1000:.2f} MW").replace(",", " ")
     axt.text(0.0, 0.02, resumen, fontsize=5.9, va="bottom", transform=axt.transAxes, linespacing=1.45,
              bbox=dict(boxstyle="round,pad=0.5", fc="#EAF3FF", ec="#0B3D91", lw=0.6))
@@ -424,9 +432,8 @@ def lamina_planta():
     xcc, xcm = R["x_cc"], R["x_cm"]
     xs_ = [0, 120, xcc, xcm, xcm + 80]; zs_ = [Zcap, Zcap - 0.15, Zcc, Zcm, Zcm - 3]
     xt_ = np.linspace(-80, xcm + 200, 400)
-    ter = np.interp(xt_, [-80, 0, 1500, xcc, xcc + (xcm - xcc) * 0.5, xcm, xcm + 200], [3255, 3248, 3252, 3246, 3090, 2945, 2935])
-    ax3.fill_between(xt_, 2880, ter, color="#e6d9b8", alpha=0.7, label="Terreno (referencial)")
-    ax3.plot(xt_, np.interp(xt_, [-80, xcm + 200], [3241, 2928]), color=AZ2, lw=1, ls=":", label="Cauce (referencial)")
+    _s, _zt = perfil_terreno(); _sc = _s * xcm / _s[-1]
+    ax3.fill_between(_sc, Zcm - 60, _zt, color="#e6d9b8", alpha=0.7, label="Terreno sobre el trazo (DEM 30 m)")
     ax3.plot(xs_[:3], zs_[:3], color=AZ, lw=2.4, label="Canal (S = 0.001)")
     ax3.plot(xs_[2:4], zs_[2:4], color=ROJ, lw=3, label=f"Tubería forzada Ø{R['D']*1000:.0f} mm")
     # anclajes
@@ -442,7 +449,7 @@ def lamina_planta():
         ax3.plot(xx, zz, "o", ms=4.5, color="k")
     ax3.annotate("", xy=(xcm + 140, Zcm), xytext=(xcm + 140, Zcap), arrowprops=dict(arrowstyle="<->", lw=0.9))
     ax3.text(xcm + 160, (Zcm + Zcap) / 2, f"Hb = {R['Hb']:.1f} m\nHn = {R['Hn']:.1f} m", fontsize=6.5, va="center", weight="bold")
-    ax3.set_xlim(-80, xcm + 420); ax3.set_ylim(2900, 3320)
+    ax3.set_xlim(-80, xcm + 420); ax3.set_ylim(Zcm - 60, max(_zt.max(), Zcap) + 60)
     ax3.set_xlabel("Progresiva (m)", fontsize=6.5); ax3.set_ylabel("Cota (m s.n.m.)", fontsize=6.5)
     ax3.tick_params(labelsize=6); ax3.grid(True, lw=0.3, ls=":")
     ax3.legend(fontsize=5.8, ncol=5, loc="lower left", framealpha=0.9)

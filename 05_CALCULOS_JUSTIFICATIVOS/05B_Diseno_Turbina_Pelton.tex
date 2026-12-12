@@ -1,6 +1,7 @@
 \documentclass[12pt]{article}
 \usepackage{../comun/estilo_expediente}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores3.tex}
 \graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
@@ -170,7 +171,7 @@ estiaje (agosto). El costo relativo del equipamiento se estima con economía de 
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.8\linewidth]{t_eficiencia_carga.pdf}
-\caption{Rendimiento de la turbina en función del caudal: un inyector, unidad de 2 inyectores y central de
+\caption{Rendimiento de la turbina en función del caudal: un inyector, unidad de \Tzjet{} inyectores y central de
 2 unidades.}
 \end{figure}
 \begin{CajaVerde}[Decisión]
@@ -178,8 +179,8 @@ La energía bruta casi no depende del número de unidades: la Pelton con conmuta
 un rendimiento alto en todo el estiaje. La diferencia está en la \textbf{disponibilidad}. Con una sola
 unidad, cada mantenimiento detiene toda la central (\TPmUno~MWh/año perdidos); con dos, la otra sigue
 generando (\TPmDos~MWh/año). La tercera unidad gana solo \TdEtres\% de energía con un costo 13\% mayor.
-\textbf{Se adoptan 2 unidades Pelton de eje horizontal con 2 inyectores cada una}, que además son más
-livianas para transportar por la carretera de montaña.
+\textbf{Se adoptan 2 unidades Pelton de eje \Teje{} con \Tzjet{} inyectores cada una.} Además, cada pieza es
+más liviana que en una sola unidad grande, algo decisivo para el transporte por la vía PU-503.
 \end{CajaVerde}
 
 % =====================================================================
@@ -197,7 +198,8 @@ tamaño relativo de las cucharas:
 \tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_turbina.tex}
 \end{tabular}
 \end{table}
-Se elige \textbf{$n=\Tn$~rpm (\Tpolos~polos)}: la mayor velocidad que cumple ambos criterios con 2 inyectores.
+Se elige \textbf{$n=\Tn$~rpm (\Tpolos~polos) con \Tzjet{} inyectores}: es la combinación con menos inyectores que cumple
+ambos criterios y, entre ellas, la de mayor velocidad. Con 2 inyectores (eje horizontal) ninguna velocidad da $m\geq10$.
 Una velocidad mayor daría $m<10$ (cucharas demasiado grandes respecto al rodete).
 
 % =====================================================================

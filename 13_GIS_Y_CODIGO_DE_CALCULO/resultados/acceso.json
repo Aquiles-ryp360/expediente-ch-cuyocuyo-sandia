@@ -1,0 +1,198 @@
+{
+ "Juliaca -> casa de máquinas": {
+  "km": 234.2,
+  "por_tipo": {
+   "trunk": 75.6,
+   "MTC vecinal": 45.4,
+   "tertiary": 44.1,
+   "primary": 23.6,
+   "MTC departamental": 17.5,
+   "track": 8.5,
+   "residential": 6.9,
+   "enlace": 6.5,
+   "MTC nacional": 4.1,
+   "unclassified": 2.0
+  },
+  "por_superficie": {
+   "asphalt": 74.9,
+   "Trocha": 40.9,
+   "?": 26.1,
+   "unpaved": 24.7,
+   "paved": 22.4,
+   "compacted": 18.9,
+   "AFIRMADO": 17.5,
+   "Sin Afirmar": 4.5,
+   "ground": 3.7,
+   "concrete": 0.6
+  },
+  "fin_de_via_a_obra_m": 308,
+  "tramos_nombrados": [
+   "PE-34H",
+   "PU-112",
+   "PU-826",
+   "PU-593",
+   "PU-111",
+   "PU-615",
+   "PU-613",
+   "PE-34K",
+   "PU-106",
+   "PU-503"
+  ]
+ },
+ "Juliaca -> captación": {
+  "km": 231.5,
+  "por_tipo": {
+   "trunk": 75.6,
+   "tertiary": 44.1,
+   "MTC vecinal": 42.7,
+   "primary": 23.6,
+   "MTC departamental": 17.5,
+   "track": 8.5,
+   "residential": 6.9,
+   "enlace": 6.5,
+   "MTC nacional": 4.1,
+   "unclassified": 2.0
+  },
+  "por_superficie": {
+   "asphalt": 74.9,
+   "Trocha": 40.9,
+   "?": 26.1,
+   "unpaved": 24.7,
+   "paved": 22.4,
+   "compacted": 18.9,
+   "AFIRMADO": 17.5,
+   "ground": 3.7,
+   "Sin Afirmar": 1.8,
+   "concrete": 0.6
+  },
+  "fin_de_via_a_obra_m": 8,
+  "tramos_nombrados": [
+   "PE-34H",
+   "PU-112",
+   "PU-826",
+   "PU-593",
+   "PU-111",
+   "PU-615",
+   "PU-613",
+   "PE-34K",
+   "PU-106",
+   "PU-503"
+  ]
+ },
+ "Ananea (SET 60 kV) -> casa de máquinas": {
+  "km": 121.2,
+  "por_tipo": {
+   "MTC vecinal": 27.9,
+   "trunk": 24.4,
+   "MTC departamental": 23.8,
+   "primary": 17.1,
+   "track": 8.3,
+   "MTC nacional": 7.2,
+   "enlace": 6.9,
+   "tertiary": 4.0,
+   "residential": 0.7,
+   "unclassified": 0.7,
+   "service": 0.2
+  },
+  "por_superficie": {
+   "?": 44.8,
+   "AFIRMADO": 23.8,
+   "Trocha": 23.4,
+   "paved": 21.7,
+   "Sin Afirmar": 4.5,
+   "compacted": 2.7,
+   "unpaved": 0.3
+  },
+  "fin_de_via_a_obra_m": 308,
+  "tramos_nombrados": [
+   "PE-34L",
+   "PU-110",
+   "PE-34H",
+   "PE-34K",
+   "PU-104",
+   "PU-106",
+   "PU-503"
+  ]
+ },
+ "Ananea (SET 60 kV) -> captación": {
+  "km": 118.6,
+  "por_tipo": {
+   "MTC vecinal": 25.2,
+   "trunk": 24.4,
+   "MTC departamental": 23.8,
+   "primary": 17.1,
+   "track": 8.3,
+   "MTC nacional": 7.2,
+   "enlace": 6.9,
+   "tertiary": 4.0,
+   "residential": 0.7,
+   "unclassified": 0.7,
+   "service": 0.2
+  },
+  "por_superficie": {
+   "?": 44.8,
+   "AFIRMADO": 23.8,
+   "Trocha": 23.4,
+   "paved": 21.7,
+   "compacted": 2.7,
+   "Sin Afirmar": 1.8,
+   "unpaved": 0.3
+  },
+  "fin_de_via_a_obra_m": 8,
+  "tramos_nombrados": [
+   "PE-34L",
+   "PU-110",
+   "PE-34H",
+   "PE-34K",
+   "PU-104",
+   "PU-106",
+   "PU-503"
+  ]
+ },
+ "Limbani -> casa de máquinas": {
+  "km": 33.2,
+  "por_tipo": {
+   "MTC vecinal": 27.9,
+   "tertiary": 4.0,
+   "unclassified": 0.6,
+   "enlace": 0.4,
+   "primary": 0.2,
+   "MTC departamental": 0.1
+  },
+  "por_superficie": {
+   "Trocha": 23.4,
+   "paved": 4.7,
+   "Sin Afirmar": 4.5,
+   "?": 0.4,
+   "AFIRMADO": 0.1
+  },
+  "fin_de_via_a_obra_m": 308,
+  "tramos_nombrados": [
+   "PU-106",
+   "PU-503"
+  ]
+ },
+ "Limbani -> captación": {
+  "km": 30.5,
+  "por_tipo": {
+   "MTC vecinal": 25.2,
+   "tertiary": 4.0,
+   "unclassified": 0.6,
+   "enlace": 0.4,
+   "primary": 0.2,
+   "MTC departamental": 0.1
+  },
+  "por_superficie": {
+   "Trocha": 23.4,
+   "paved": 4.7,
+   "Sin Afirmar": 1.8,
+   "?": 0.4,
+   "AFIRMADO": 0.1
+  },
+  "fin_de_via_a_obra_m": 8,
+  "tramos_nombrados": [
+   "PU-106",
+   "PU-503"
+  ]
+ }
+}

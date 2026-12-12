@@ -1,0 +1,38 @@
+[
+ {
+  "alt": "C",
+  "margen": "izquierda",
+  "L_canal": 4545,
+  "L_tub": 462,
+  "pend_media_pct": 92,
+  "pct_mayor_70": 80,
+  "pct_mayor_100": 29
+ },
+ {
+  "alt": "C",
+  "margen": "derecha",
+  "L_canal": 5230,
+  "L_tub": 434,
+  "pend_media_pct": 85,
+  "pct_mayor_70": 74,
+  "pct_mayor_100": 20
+ },
+ {
+  "alt": "D",
+  "margen": "izquierda",
+  "L_canal": 8254,
+  "L_tub": 674,
+  "pend_media_pct": 85,
+  "pct_mayor_70": 70,
+  "pct_mayor_100": 25
+ },
+ {
+  "alt": "D",
+  "margen": "derecha",
+  "L_canal": 7568,
+  "L_tub": 835,
+  "pend_media_pct": 82,
+  "pct_mayor_70": 67,
+  "pct_mayor_100": 17
+ }
+]

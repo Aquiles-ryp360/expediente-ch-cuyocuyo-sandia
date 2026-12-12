@@ -34,7 +34,7 @@
   \draw[thick] (\xT,4.90) circle (0.42);
   \node[txt,anchor=west] at (\xT+0.6,4.6) {Transformador elevador\\ \STrafo~MVA, \Vgen/\Vlin~kV\\ YNd11, ONAN};
   \draw[thick] (\xT,5.32) -- (\xT,6.6);
-  % pararrayos 60 kV
+  % pararrayos AT
   \draw[thick] (\xT,5.62) -- (\xT-0.9,5.62) -- (\xT-0.9,5.45);
   \draw[thick,fill=white] (\xT-0.98,5.45) rectangle (\xT-0.82,5.05);
   \draw[thick] (\xT-0.9,5.05) -- (\xT-0.9,4.92);
@@ -47,5 +47,5 @@
   \draw[densely dashed] (\xT+0.12,5.92) -- (\xT+1.5,5.92);
   \node[txt,draw,dashed,inner sep=1.6mm,anchor=west] at (\xT+1.5,5.92) {Medición comercial 0.2S\\ y relés de protección};
   \draw[thick,-{Latex}] (\xT,6.6) -- (\xT,7.35) node[above,align=center,font=\scriptsize\bfseries]
-     {Línea \Vlin~kV hacia el punto de conexión\\(SET a definir con Electro Puno / COES)};
+     {Línea \Vlin~kV, \LltV~km, AAAC 240 mm\textsuperscript{2}\\hacia la SET Ananea 138/60 kV (Electro Puno)};
 \end{tikzpicture}

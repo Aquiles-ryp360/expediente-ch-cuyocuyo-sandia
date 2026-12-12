@@ -1,6 +1,6 @@
 """
 PLANOS DE OBRAS Y CASA DE MÁQUINAS + DIMENSIONAMIENTO DEL GENERADOR
-PCH Cuyocuyo–Sandia — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
+PCH Inambari–Limbani — Curso Centrales Hidroeléctricas, UNA Puno – EPIME
 
 Lee : resultados/resultados.json, resultados/turbina.json
 Salida:
@@ -42,14 +42,19 @@ n_emb = T["n_emb"] / 60
 Bav, ac, Kw = 0.58, 28000.0, 0.955                 # carga magnética (T), eléctrica (A/m), factor de devanado
 C0 = 11 * Kw * Bav * ac * 1e-3                     # kVA·s/m³
 D2L = S_kVA / (C0 * ns)
-Dg = 1.80                                          # diámetro de entrehierro adoptado (m)
+K_LT = 1.5                                         # relación L/tau adoptada (rango usual 1-3 en hidrogeneradores)
+Dg = round((D2L * p / (K_LT * math.pi)) ** (1 / 3), 2)   # D^2 L = D2L y L = K_LT * pi D / p
 Lg = D2L / Dg ** 2
+V_EMB_MAX = 130.0                                  # m/s, velocidad periférica admisible en embalamiento (llanta laminada)
+if math.pi * Dg * n_emb > V_EMB_MAX:               # si se excede, se reduce D y se alarga L
+    Dg = round(V_EMB_MAX / (math.pi * n_emb), 2); Lg = D2L / Dg ** 2
 tau = math.pi * Dg / p
 v_nom = math.pi * Dg * ns; v_emb = math.pi * Dg * n_emb
 # inercia del rotor (llanta + polos como corona; cubo y eje)
 rho_eq = 7850 * 0.75
-m_corona = rho_eq * math.pi / 4 * (Dg ** 2 - 1.0 ** 2) * Lg
-J_corona = m_corona * ((Dg / 2) ** 2 + 0.5 ** 2) / 2
+Di_llanta = max(0.6, Dg - 2 * (0.12 * Dg + 0.15))   # diámetro interior de la llanta (polos + llanta laminada)
+m_corona = rho_eq * math.pi / 4 * (Dg ** 2 - Di_llanta ** 2) * Lg
+J_corona = m_corona * ((Dg / 2) ** 2 + (Di_llanta / 2) ** 2) / 2
 m_cubo = 2500.0; J_cubo = m_cubo * 0.30 ** 2 / 2
 J_gen = J_corona + J_cubo
 J_rod = 0.5 * 0.0 + 0
@@ -114,14 +119,14 @@ def lamina_casa():
         ax.plot([0, Lx], [yr_, yr_], color="#7a5a00", lw=0.7, ls=(0, (8, 3)))
     ax.add_patch(Rectangle((0, 0), 7.0, Ly, fc="#f3f6f9", ec=GR, lw=0.4, ls="--", zorder=0))
     ax.text(3.5, 2.0, "ÁREA DE\nMONTAJE", fontsize=5.8, ha="center", weight="bold", color="#455")
-    for (x0, y0, w, h, t) in [(23.5, 0, 6.5, 4.4, "SALA DE\nCONTROL"), (23.5, 4.4, 3.2, 2.8, "CELDAS\n6.6 kV"),
+    for (x0, y0, w, h, t) in [(23.5, 0, 6.5, 4.4, "SALA DE\nCONTROL"), (23.5, 4.4, 3.2, 2.8, "CELDAS\n13.8 kV"),
                               (26.7, 4.4, 3.3, 2.8, "SS.AA.\nBATERÍAS")]:
         ax.add_patch(Rectangle((x0, y0), w, h, fc="#eef4fb", ec="k", lw=0.6, zorder=1))
         ax.text(x0 + w / 2, y0 + h / 2, t, fontsize=5.2, ha="center", va="center", weight="bold", color=AZ)
     # canal de descarga (bajo piso) hacia el río
     ax.add_patch(Polygon([(8.6, 8.1), (Lx + 2.4, 8.1), (Lx + 2.4, -8.0), (Lx + 0.6, -8.0), (Lx + 0.6, 9.9), (8.6, 9.9)],
                          fc="#d8ecfb", ec="#1e6fb0", lw=0.6, ls="--", zorder=0))
-    ax.text(Lx + 1.5, -4.0, "Canal de descarga\nal río Sandia", fontsize=5.0, rotation=90, ha="center", va="center", color="#1e6fb0")
+    ax.text(Lx + 1.5, -4.0, "Canal de descarga\nal río Inambari", fontsize=5.0, rotation=90, ha="center", va="center", color="#1e6fb0")
     xs_u = [11.0, 19.0]
     yr = 9.0
     Dc, Bc = T["D_ext"] + 0.85, 1.6
@@ -227,8 +232,8 @@ def lamina_casa():
     tabla_texto(fig, 286, 138, 100, filas, "DATOS DE LA CASA DE MÁQUINAS", col1=0.52)
     axn = fig.add_axes([286 / W_MM, 8 / H_MM, 100 / W_MM, 122 / H_MM]); axn.axis("off")
     axn.text(0, 1, "LEYENDA DE EQUIPOS\n"
-             "(1) Turbina Pelton 2 inyectores, eje horizontal\n"
-             f"(2) Generador síncrono {R['Sg_nom']:.0f} kVA, 6.6 kV\n"
+             f"(1) Turbina Pelton {R['z_iny']} inyectores, eje {'vertical' if R['z_iny'] > 2 else 'horizontal'}\n"
+             f"(2) Generador síncrono {R['Sg_nom']:.0f} kVA, {R['V_gen']/1000:.1f} kV\n"
              "(3) Válvula esférica DN 750 con bypass\n"
              "(4) Inyectores Ø450 con servomotor y deflector\n\n"
              "NOTAS\n"

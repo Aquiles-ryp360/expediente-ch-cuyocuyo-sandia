@@ -1,6 +1,7 @@
 \documentclass[12pt]{article}
 \usepackage{../comun/estilo_expediente}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
 \graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
 \renewcommand{\Volumen}{Estudio de mercado eléctrico}
@@ -63,8 +64,9 @@ alrededor de 3\% anual en energía y potencia.
 % =====================================================================
 \section{DEMANDA DEL ÁREA DE INFLUENCIA}
 \subsection{Área de influencia}
-El área de influencia directa es la provincia de Sandia (10 distritos), con \num{56720} habitantes según
-el Censo 2017. Entre 2007 (\num{62147} hab.) y 2017 la población disminuyó a una tasa media de
+El área de influencia directa es la provincia de Sandia (10 distritos, entre ellos Limbani, donde se ubica la central), con
+\num{56720} habitantes según el Censo 2017. La energía se inyecta en la SET Ananea (provincia de San Antonio de Putina),
+nodo del sistema de Electro Puno. Entre 2007 (\num{62147} hab.) y 2017 la población disminuyó a una tasa media de
 $-0.9$\%/año, tendencia que se mantiene en la proyección.
 
 \subsection{Metodología de proyección}
@@ -111,11 +113,13 @@ distrito) en la siguiente etapa.
 \caption{Demanda estimada de la provincia frente a la producción de la central.}
 \end{figure}
 La demanda de la provincia pasaría de \demEini~GWh (\demMDini~MW) a \demEfin~GWh (\demMDfin~MW) en 20
-años. La central produciría \EanualGWh~GWh/año, es decir, \textbf{entre 4 y 6 veces la demanda local}.
+años. La central produciría \EanualGWh~GWh/año, es decir, \textbf{entre \ratioMin{} y \ratioMax{} veces la demanda local}.
 \begin{Caja}[Conclusión del balance]
 La central no puede dimensionarse para la demanda local. Se concibe como \textbf{central conectada al SEIN}
-en 60~kV: una parte de su energía cubrirá físicamente la demanda de la provincia y aumentará la confiabilidad
-del suministro, y el excedente (más de \excedente~GWh/año) se transmitirá al sistema.
+en \Vlin~kV a la SET Ananea. El estudio del Plan de Inversiones 2025--2029 de Electro Puno registra tensiones de 0.90~p.u.
+en la barra de 60~kV de Ananea en 2025, que se corrigen con el enlace de 138~kV San Rafael--Ananea; una central
+conectada en ese nodo aporta potencia reactiva y respaldo local. El excedente (más de \excedente~GWh/año) se
+transmite al sistema.
 \end{Caja}
 
 % =====================================================================
@@ -163,7 +167,7 @@ Vol.~05 se usó esta misma base de precio para optimizar el caudal de diseño.
 \item \textbf{Emisiones evitadas:} con un factor referencial de \feco~tCO$_2$/MWh (a confirmar con el
 factor oficial del SEIN), la central evitaría unas \COdos~tCO$_2$/año.
 \item \textbf{Confiabilidad:} una fuente de generación cerca de la carga reduce la dependencia de líneas
-largas de 22.9~kV y 60~kV.
+largas de 22.9~kV y 60~kV en la zona de Ananea, Putina y Sandia.
 \item \textbf{Desarrollo local:} empleo durante la construcción, canon y aportes por el uso del agua.
 \end{itemize}
 
@@ -172,7 +176,7 @@ largas de 22.9~kV y 60~kV.
 \begin{enumerate}[leftmargin=*]
 \item Puno produce más energía de la que consume; el mercado de la central es el SEIN.
 \item La demanda de la provincia de Sandia (\demEini--\demEfin~GWh/año) equivale a una fracción de la
-producción de la central (\EanualGWh~GWh/año), por lo que se justifica la conexión en 60~kV.
+producción de la central (\EanualGWh~GWh/año), por lo que se justifica la conexión al SEIN en \Vlin~kV.
 \item Por su potencia (\PeMW~MW), la central califica como RER, con prioridad de despacho y acceso a subastas.
 \item Con \precioV~US\$/MWh el ingreso estimado es de \IngresoV~MUS\$/año.
 \end{enumerate}

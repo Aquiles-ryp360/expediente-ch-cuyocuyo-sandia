@@ -1,6 +1,8 @@
 \documentclass[12pt]{article}
 \usepackage{../comun/estilo_expediente}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores4.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
 \graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
 \renewcommand{\Volumen}{Especificaciones técnicas de suministro}
@@ -39,11 +41,12 @@ tiene carácter contractual.
 \begin{tabularx}{\textwidth}{@{}lL@{}}
 \toprule
 Altitud de instalación & Casa de máquinas \ZcmV~m s.n.m.; bocatoma \ZcapV~m s.n.m.\\
-Temperatura ambiente & $-$2~°C a 28~°C (referencial)\\
-Humedad relativa & Hasta 95\%\\
+Temperatura ambiente & 5~°C a 30~°C en obras (ceja de selva); $-$15~°C a 15~°C en la línea sobre 4\,000~m\\
+Humedad relativa & Hasta 100\% (bosque nuboso): tropicalización de tableros y calefacción anticondensación\\
 Precipitación & Intensa entre diciembre y marzo\\
-Calidad del agua & Con sedimentos en avenidas; partículas $>$\dpart~mm retenidas en el desarenador\\
-Sismicidad & Según Norma E.030 (zona sísmica a verificar para Sandia)\\
+Calidad del agua & Alta carga de sedimentos con cuarzo (minería aurífera aguas arriba); partículas $>$\dpart~mm retenidas en el desarenador\\
+Sismicidad & Según Norma E.030 (zona sísmica del distrito de Limbani a verificar en el anexo de zonificación)\\
+Altitud de la línea & Hasta 4\,800~m s.n.m. (corrección de aislamiento IEC 60071-2)\\
 Sistema eléctrico & 60~Hz; \Vgen~kV (generación), \Vlin~kV (transmisión), 380/220~V (SSAA), 110~Vcc\\
 \bottomrule
 \end{tabularx}
@@ -77,12 +80,13 @@ Nacionales & CNE Suministro 2011, CNE Utilización, RNE\\
 % =====================================================================
 \section{TURBINAS PELTON}
 \subsection{Descripción}
-Dos turbinas Pelton de eje horizontal y \zsel~inyectores cada una, acopladas directamente al generador.
-Cada inyector tiene aguja con servomotor oleohidráulico y deflector de chorro. Cada turbina incluye
-rodete, carcasa, distribuidor (bifurcación), cojinetes y sistema de frenado por contrachorro.
+Dos turbinas Pelton de eje vertical y \zsel~inyectores cada una, acopladas directamente al generador situado encima.
+Cada inyector tiene aguja con servomotor oleohidráulico y deflector de chorro. Cada turbina incluye rodete, carcasa
+de descarga libre, distribuidor anular (tubería en espiral con \zsel~derivaciones), cojinete guía y freno por contrachorro.
+El cojinete de empuje y el cojinete guía superior pertenecen al generador.
 
 \begin{DTG}{Datos técnicos garantizados -- Turbina Pelton (por unidad)}
-Tipo & -- & Pelton eje horizontal & \\
+Tipo & -- & Pelton eje vertical, \zsel~inyectores & \\
 Número de unidades & u & 2 & \\
 Número de inyectores & u & \zsel & \\
 Caudal nominal & m$^3$/s & \QdUnidad & \\
@@ -91,12 +95,13 @@ Potencia en el eje a $Q$ y $H_n$ nominales & kW & $\geq$ \PtUnid & \\
 Velocidad nominal & rpm & \nsel & \\
 Velocidad de embalamiento & rpm & $\leq$ \nemb & \\
 Eficiencia a 100\% de carga & \% & $\geq$ 89 & \\
-Eficiencia a 50\% de carga (2 iny.) & \% & $\geq$ 87 & \\
-Eficiencia a 25\% de carga (1 iny.) & \% & $\geq$ 84 & \\
+Eficiencia a 50\% de carga & \% & $\geq$ 88 & \\
+Eficiencia a 20\% de carga (1 iny.) & \% & $\geq$ 84 & \\
 Diámetro Pelton (referencial) & m & \Dpsel & \\
 Número de cucharas (referencial) & u & \ncuch & \\
 Material del rodete & -- & Acero inox. 13Cr-4Ni (ASTM A743 CA6NM), una sola pieza & \\
 Material de agujas y toberas & -- & Acero inox. con recubrimiento duro & \\
+Recubrimiento antiabrasivo & -- & WC-CoCr por HVOF en cucharas, agujas y toberas & \\
 Sobrepresión máxima garantizada & m & $\leq$ \dHmich & \\
 Tiempo de cierre de agujas & s & $\geq$ \Tcierre & \\
 Tiempo de actuación del deflector & s & 1.5 -- 2.5 & \\
@@ -138,7 +143,7 @@ Inercia mínima del grupo $GD^2$ & t·m$^2$ & $\geq$ \GDdos & \\
 % =====================================================================
 \section{GENERADORES SÍNCRONOS}
 \begin{DTG}{Datos técnicos garantizados -- Generador (por unidad)}
-Tipo & -- & Síncrono trifásico, eje horizontal, polos salientes & \\
+Tipo & -- & Síncrono trifásico, eje vertical, polos salientes, cojinete de empuje en la cruceta superior & \\
 Potencia aparente nominal & kVA & \SgenNom & \\
 Factor de potencia & -- & \fpV{} (inductivo) & \\
 Tensión nominal & kV & \Vgen{} $\pm$5\% & \\
@@ -199,7 +204,7 @@ Aceite & -- & Mineral inhibido IEC 60296 & \\
 \section{CELDAS DE MEDIA TENSIÓN (\Vgen~kV)}
 \begin{DTG}{Datos técnicos garantizados -- Celdas metal-clad}
 Tipo & -- & Metal-clad, uso interior, IEC 62271-200 & \\
-Tensión asignada & kV & 12 & \\
+Tensión asignada & kV & 17.5 & \\
 Corriente asignada de barras & A & $\geq$ 1250 & \\
 Corriente de cortocircuito (1 s) & kA & 25 (calculado \Iccsseis) & \\
 Interruptores & -- & Vacío, extraíbles & \\
@@ -210,17 +215,17 @@ Clasificación de arco interno & -- & IAC AFLR & \\
 % =====================================================================
 \section{PATIO DE LLAVES Y LÍNEA DE \Vlin~kV}
 \begin{DTG}{Equipos de patio de llaves}
-Interruptor de potencia & -- & SF$_6$, 72.5~kV, 1250~A, 31.5~kA & \\
-Seccionadores & -- & Tripolares con cuchilla de puesta a tierra, 72.5~kV & \\
+Interruptor de potencia & -- & SF$_6$, 145~kV, 1250~A, 31.5~kA & \\
+Seccionadores & -- & Tripolares con cuchilla de puesta a tierra, 145~kV & \\
 Transformadores de corriente & -- & Multinúcleo, 5P20 protección, 0.2S medición & \\
-Transformadores de tensión & -- & Inductivos, $\frac{60}{\sqrt3}/\frac{0.11}{\sqrt3}$~kV & \\
-Pararrayos & -- & ZnO, 60~kV, 10~kA, clase 2 & \\
+Transformadores de tensión & -- & Inductivos, $\frac{138}{\sqrt3}/\frac{0.11}{\sqrt3}$~kV & \\
+Pararrayos & -- & ZnO, 120~kV ($U_r$), 10~kA, clase 3 & \\
 \end{DTG}
 \begin{DTG}{Línea de transmisión}
 Tensión & kV & \Vlin & \\
-Longitud (referencial) & km & \LltV & \\
-Conductor & -- & AAAC 120~mm$^2$ & \\
-Estructuras & -- & Postes de concreto o torres de celosía (según trazo) & \\
+Longitud (por la vía de acceso) & km & \Lltreal & \\
+Conductor & -- & AAAC 240~mm$^2$ (verificar corona a 4\,800~m) & \\
+Estructuras & -- & Torres de celosía de acero galvanizado (\nEstr~u) & \\
 Aisladores & -- & Poliméricos, distancia de fuga $\geq$ 25~mm/kV corregida por altitud & \\
 Cable de guarda & -- & OPGW (comunicaciones) & \\
 \end{DTG}
@@ -255,7 +260,7 @@ Cables de control & -- & Apantallados, NYY / LSOH & \\
 Conductor de malla de tierra & -- & Cu desnudo 70~mm$^2$ & \\
 Varillas de puesta a tierra & u & \nrod{} de Cu 5/8''$\times$\Lrod~m & \\
 Soldadura & -- & Exotérmica & \\
-Puente grúa & t & 20, birriel, con mando de botonera y radio & \\
+Puente grúa & t & Para la pieza más pesada (rotor, \Gmrotor~t) más el balancín, birriel, mando por radio & \\
 \end{DTG}
 
 % =====================================================================
@@ -267,7 +272,8 @@ de las válvulas, y FAT del sistema de control.
 \item \textbf{Documentación:} planos de fabricación, memorias de cálculo, manuales de operación y
 mantenimiento en español, certificados de materiales y protocolos de pruebas.
 \item \textbf{Embalaje y transporte:} apto para transporte terrestre por vía de montaña. Las piezas no
-deben superar los gálibos de la carretera Juliaca--Sandia (verificar puentes y curvas).
+deben superar unas 25~t ni los gálibos de la ruta Juliaca--Limbani--PU-503 (verificar puentes y curvas). El transformador
+se transporta sin aceite, con nitrógeno, y los generadores desarmados.
 \item \textbf{Garantías:} 24 meses desde la puesta en servicio. Penalidades por incumplir la eficiencia y
 la potencia garantizadas.
 \item \textbf{Repuestos:} un juego de agujas y toberas, un juego de cojinetes, sellos, empaquetaduras,

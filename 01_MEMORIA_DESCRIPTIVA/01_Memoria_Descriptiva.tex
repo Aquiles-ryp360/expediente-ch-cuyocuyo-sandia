@@ -2,7 +2,10 @@
 \usepackage{../comun/estilo_expediente}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
-\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores3.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores_mapa.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/satelite/}}
 \renewcommand{\Volumen}{Memoria descriptiva}
 \renewcommand{\VolNum}{01}
 
@@ -14,53 +17,55 @@
 % =====================================================================
 \section{GENERALIDADES}
 \subsection{Nombre del proyecto}
-\textbf{``Expediente técnico de la Pequeña Central Hidroeléctrica Cuyocuyo--Sandia de \PeMW~MW, río
-Sandia, provincia de Sandia, región Puno''.}
+\textbf{``Expediente técnico de la Pequeña Central Hidroeléctrica Inambari--Limbani de \PeMW~MW, río
+Inambari, distrito de Limbani, provincia de Sandia, región Puno''.}
 
 \subsection{Antecedentes}
-La región Puno tiene dos realidades hidroenergéticas. En el altiplano, los ríos tienen poca pendiente y
-el salto aprovechable es escaso. En la vertiente oriental (provincias de Sandia y Carabaya), en cambio,
-los ríos bajan desde más de \SI{4000}{m~s.n.m.} hasta la selva en distancias cortas. Allí operan las
-centrales San Gabán, que demuestran el potencial hidroenergético de esta vertiente.
+La región Puno tiene dos realidades hidroenergéticas. En el altiplano los ríos tienen poca pendiente y el
+salto aprovechable es escaso. En la vertiente oriental (provincias de Sandia y Carabaya) los ríos bajan desde
+más de \SI{4500}{m~s.n.m.} hasta la selva en pocas decenas de kilómetros y reciben lluvias de 1\,000 a
+3\,000~mm/año; allí operan las centrales San Gabán. Según el Anuario Estadístico de Electricidad 2023 del
+MINEM (cap.~2), la región Puno tiene \SI{203.87}{MW} instalados, produce \SI{1040.81}{GWh} y consume
+\SI{657.87}{GWh}, con \num{343822} clientes finales.
 
-El río Sandia, afluente del Inambari, recorre un valle encañonado entre Cuyocuyo y Sandia, con una
-carretera paralela al cauce. Esta combinación de gran desnivel, caudal permanente y accesibilidad
-justifica estudiar una central de pasada de pequeña escala. Según el Anuario Estadístico de Electricidad 2023
-del MINEM (cap.~2), la región Puno tiene \SI{203.87}{MW} de potencia instalada, producción de
-\SI{1040.81}{GWh} y consumo de \SI{657.87}{GWh}, con \num{343822} clientes finales. La nueva central
-añadiría generación renovable al Sistema Eléctrico Interconectado Nacional (SEIN) desde el sur del país.
+El encargo inicial del curso proponía el tramo \emph{Cuyocuyo--Sandia} del río Sandia. La revisión del
+avance (Vol.~14, Gestión) mostró que las coordenadas de ese esquema caían en laderas y no en el cauce,
+que la cuenca real hasta la captación era de 169~km$^2$ (no 410~km$^2$) y que el captación quedaba dentro del
+\textbf{Paisaje Cultural Cuyocuyo}, Patrimonio Cultural de la Nación (R.V.M. 000016-2021-VMPCIC/MC). Por ello se
+realizó un \textbf{estudio sistemático de emplazamiento} sobre toda la provincia de Sandia
+(sección~\ref{sec:sitio}), que identificó como mejor alternativa el \textbf{río Inambari aguas abajo de Limbani}.
 
 \subsection{Objetivos}
-\textbf{Objetivo general.} Desarrollar el expediente técnico (volúmenes 00 a 05) de una pequeña central
-hidroeléctrica de pasada sobre el río Sandia, conectada al SEIN.
+\textbf{Objetivo general.} Desarrollar el expediente técnico a nivel de prefactibilidad avanzada de una pequeña
+central hidroeléctrica de pasada sobre el río Inambari, conectada al SEIN, con criterios técnicos, económicos,
+normativos y de sostenibilidad.
 
 \textbf{Objetivos específicos.}
 \begin{enumerate}[leftmargin=*,nosep]
-  \item Describir el emplazamiento, las obras civiles, el equipamiento y el sistema eléctrico.
-  \item Determinar el caudal de diseño, el salto neto, la potencia y la energía.
-  \item Analizar el mercado eléctrico al que se destinará la energía.
-  \item Especificar el suministro y el montaje electromecánico.
-  \item Sustentar con cálculos justificativos el dimensionamiento de las obras y los equipos.
+  \item Seleccionar el emplazamiento con criterios objetivos sobre todos los ríos de la provincia.
+  \item Determinar la hidrología, el caudal de diseño, el salto neto, la potencia y la energía.
+  \item Dimensionar las obras civiles, el equipamiento electromecánico, el control y la conexión al SEIN.
+  \item Elaborar planos, metrados, presupuesto, cronograma y evaluación económica.
+  \item Verificar el cumplimiento de las normas aplicables mediante una matriz de requisitos trazable.
 \end{enumerate}
 
 \subsection{Alcance y organización del expediente}
 \begin{table}[H]
 \centering\small
 \caption{Volúmenes del expediente técnico}
-\begin{tabularx}{\textwidth}{@{}cLl@{}}
+\begin{tabularx}{\textwidth}{@{}cL@{}}
 \toprule
-\textbf{Vol.} & \textbf{Contenido} & \textbf{Estado en esta entrega}\\
+\textbf{Vol.} & \textbf{Contenido}\\
 \midrule
-00 & Resumen ejecutivo e índice & \textcolor{Verde}{Desarrollado}\\
-01 & Memoria descriptiva & \textcolor{Verde}{Desarrollado}\\
-02 & Estudio de mercado eléctrico & \textcolor{Verde}{Desarrollado}\\
-03 & Especificaciones técnicas de suministro & \textcolor{Verde}{Desarrollado}\\
-04 & Especificaciones técnicas de montaje & \textcolor{Verde}{Desarrollado}\\
-05 & Cálculos justificativos & \textcolor{Verde}{Desarrollado}\\
-06--09 & Planilla de estructuras, metrados, presupuesto, cronograma & \textcolor{Verde}{Desarrollado}\\
-10 & Planos & Solo lista de planos\\
-11--12 & Estudios básicos y TdR; anexos & \textcolor{Verde}{Desarrollado}\\
-13 & GIS y código de cálculo & \textcolor{Verde}{Desarrollado}\\
+00 & Resumen ejecutivo e índice\\
+01 & Memoria descriptiva (este volumen)\\
+02 & Estudio de mercado eléctrico\\
+03 / 04 & Especificaciones técnicas de suministro y de montaje\\
+05 / 05-B / 05-C & Cálculos justificativos; diseño de la turbina Pelton y del generador; control, regulación y protecciones\\
+06--09 & Planilla de estructuras, metrados, presupuesto y evaluación económica, cronograma\\
+10 & Planos (lista y láminas A3; planos CAD en DXF y modelos 3D en Vol.~15--16)\\
+11 / 12 & Estudios básicos y términos de referencia; anexos\\
+13 & GIS, datos y código de cálculo\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -75,10 +80,10 @@ hidroeléctrica de pasada sobre el río Sandia, conectada al SEIN.
 \begin{tabularx}{\textwidth}{@{}lL@{}}
 \toprule
 Región & Puno\\
-Provincia & Sandia\\
-Distritos & Cuyocuyo (captación, desarenador y canal) y Sandia (cámara de carga, tubería y casa de máquinas); límite por verificar\\
-Cuenca & Río Sandia -- cuenca del Inambari (vertiente del Atlántico)\\
-Región natural & Valle interandino oriental / ceja de selva\\
+Provincia & Sandia (obras en la margen derecha). La margen izquierda pertenece a la provincia de Carabaya.\\
+Distrito & Limbani. El río Inambari es el límite con el distrito de Coasa (Carabaya).\\
+Cuenca & Río Inambari, afluente del Madre de Dios (vertiente del Atlántico)\\
+Región natural & Ceja de selva (bosque montano o yungas), entre 1\,000 y 1\,300~m s.n.m.\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -96,126 +101,183 @@ Casa de máquinas & \latcm & \loncm & \EcmV & \NcmV & \ZcmV\\
 \bottomrule
 \end{tabular}
 \end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{map_ubicacion_A3.png}
+\caption{Ubicación del proyecto (lámina PU-01).}
+\end{figure}
 
 \subsection{Accesos}
-El acceso es por carretera desde Juliaca, pasando por Putina y Cuyocuyo, y luego descendiendo por el valle
-del río Sandia. Como la vía discurre paralela al río, permite transportar la tubería forzada, los grupos
-turbina--generador y el transformador. En la temporada de lluvias (diciembre--marzo) hay deslizamientos y
-huaicos frecuentes, por lo que el transporte de equipos pesados se programará en época seca. El estado de
-la vía y las distancias deben verificarse con Provías.
+El acceso se verificó con la red vial oficial del MTC (GEOCATMIN) y la red de OpenStreetMap
+(Vol.~14, \emph{Acceso}). Desde Juliaca se llega por la PE-34H, la PE-34K y la departamental PU-106 hasta Limbani.
+Desde allí sigue la vía vecinal \textbf{PU-503}, de \accTrocha~km, registrada como \emph{trocha} y
+\emph{sin afirmar}; termina a unos 300~m de la casa de máquinas.
+\begin{table}[H]
+\centering\small
+\caption{Rutas de acceso a la casa de máquinas}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Origen} & \textbf{km} & \textbf{Pavimentado} & \textbf{Trocha / sin afirmar} & \textbf{Últimos tramos}\\
+\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_acceso.tex}
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{acceso_PU503.jpg}
+\caption{Trocha vecinal PU-503 sobre imagen satelital, desde la zona de obras hasta Limbani.}
+\end{figure}
+El proyecto incluye el \textbf{mejoramiento de los \accTrocha~km de la PU-503 a afirmado}, con calzada de 4.0~m,
+pendiente máxima de 10~\%, badenes y pontones (\accCosto~mil US\$/km, referencial). Las cargas pesadas
+se transportarán desarmadas y con un peso máximo de unos 25~t por pieza: transformador sin aceite y grupos en
+módulos. El transporte se programará en época seca (mayo a octubre).
 
 % =====================================================================
 \section{CARACTERÍSTICAS DEL ÁREA DEL PROYECTO}
-\subsection{Clima e hidrografía}
-La zona tiene clima templado a templado-cálido según la altitud. Las lluvias se concentran entre diciembre
-y marzo y el estiaje va de junio a setiembre. Para este expediente se adoptó una precipitación media areal
-de 950~mm/año (por validar con las estaciones SENAMHI de Cuyocuyo y Sandia). El río Sandia drena unos
-410~km$^2$ hasta la captación y tiene escurrimiento permanente, con un caudal medio estimado de
-\QmedV~\mtres.
+\subsection{Clima, hidrografía e hidrología}
+La cuenca del Inambari hasta la captación tiene \AcuencaV~km$^2$. Su altitud media es de \zMedCuenca~m s.n.m.,
+el cauce principal mide \LcauceKm~km y la lluvia media areal es de \PmediaV~mm/año (PISCO, SENAMHI). La lluvia
+aumenta hacia el norte: unos 1\,365~mm en Limbani y más de 2\,500~mm en la zona de obras. El régimen es de
+lluvias entre diciembre y marzo y de estiaje entre junio y octubre. El río no tiene aforos en la captación;
+los caudales se modelaron en tres escenarios (Vol.~05):
+\begin{itemize}[nosep]
+\item \textbf{Conservador}: \QmedCons~\mtres. Escorrentía del producto GR2M del SENAMHI, multiplicada por
+$K=\Kcons$ para igualarla con ríos del altiplano aforados.
+\item \textbf{Medio (diseño)}: \QmedMed~\mtres ($K=\Kmed$), con un rendimiento de \QespMed~l/s/km$^2$.
+\item \textbf{GR2M}: \QmedGR~\mtres (producto SENAMHI sin ajuste).
+\end{itemize}
+La avenida de diseño es $Q_{100}=\QcienV$~\mtres, calculada con hidrograma unitario SCS y tormenta de 24~h tipo~II.
 
 \subsection{Geología y geomorfología}
-El valle es encañonado, con laderas de fuerte pendiente y depósitos coluviales. Los principales riesgos
-son la caída de rocas y los deslizamientos en época de lluvias. Estas condiciones guían el trazo del canal
-(tramos cubiertos), la cimentación de los anclajes y la ubicación de la casa de máquinas, que irá sobre una
-terraza y fuera de la llanura de inundación. Se requiere mapeo geológico-geotécnico (GEOCATMIN/INGEMMET
-y campo).
+La captación, el canal y la casa de máquinas se emplazan sobre el \textbf{Grupo San José} (Ordovícico) según la
+carta geológica de INGEMMET a escala 1:100\,000. Está compuesto por pizarras gris oscuras en capas delgadas
+\emph{con pirita}, intercaladas con areniscas y limolitas. El valle es un cañón con laderas de 35 a 45°,
+con depósitos coluviales y aluviales en el fondo. La geología impone tres consecuencias de diseño:
+\begin{enumerate}[nosep]
+\item La pirita puede acidificar el agua de contacto: se usará \textbf{cemento tipo V} (resistente a sulfatos)
+y se controlará el drenaje de los cortes.
+\item Las pizarras fisibles y fracturadas son propensas a derrumbes: el canal irá \textbf{cubierto en toda su longitud},
+con banquetas, drenaje de coronación y mallas de protección en los cortes.
+\item Hay una falla inferida a menos de 2~km de la casa de máquinas: se requiere mapeo geológico-estructural de
+detalle y sondajes en la casa de máquinas y en los anclajes.
+\end{enumerate}
+El inventario de peligros de INGEMMET no registra eventos a menos de 300~m de las obras. Sin embargo, el inventario es
+escaso en zonas remotas, así que esa ausencia no prueba que no haya peligros.
 
-\subsection{Población y actividades económicas}
-Según el Censo 2017 (INEI), la provincia de Sandia tiene \num{56720} habitantes. El distrito de Sandia
-tiene \num{11420} y el de Cuyocuyo \num{5568}. Las actividades principales son la agricultura en andenes
-(papa, maíz, frutales) y, en los valles bajos de la provincia, el cultivo de café y la minería aurífera.
-La central generaría empleo local durante la construcción y daría más confiabilidad al suministro
-eléctrico de la provincia.
+\subsection{Población, actividades y contexto social}
+Limbani tiene unos 4\,400 habitantes (Censo 2017) dedicados a la agricultura, la ganadería y la
+\textbf{minería aurífera}, formal e informal. Se identificaron \textbf{concesiones mineras auríferas
+superpuestas} al trazo de las obras (Vol.~13, catastro minero de GEOCATMIN). Esto exige acuerdos o
+servidumbres con sus titulares y un programa de relaciones comunitarias desde la etapa de estudios.
+La actividad minera aguas arriba eleva la carga de sedimentos, que se estima en \SedT~Mt/año (supuesto
+pendiente de medición), y puede introducir mercurio en el agua.
 
 % =====================================================================
-\section{SELECCIÓN DEL EMPLAZAMIENTO}
-Se evaluaron cuatro alternativas con una matriz multicriterio. El salto disponible se trató como criterio
-eliminatorio.
+\section{SELECCIÓN DEL EMPLAZAMIENTO}\label{sec:sitio}
+\subsection{Método}
+Se evaluaron \textbf{\nEsquemas{} esquemas de pasada}. Para cada captación posible en los cauces de 50~km$^2$ o
+más de la provincia de Sandia, se probaron todas las casas de máquinas aguas abajo con hasta 15~km de río y un
+salto de al menos 40~m. Para cada esquema se calcularon:
+\begin{itemize}[nosep]
+\item el caudal: escorrentía GR2M del SENAMHI acumulada sobre el DEM Copernicus;
+\item la energía, con una serie diaria;
+\item el costo: Vol.~08 reescalado, con línea a la SET Ananea;
+\item el costo nivelado de la energía (LCOE) y el VAN.
+\end{itemize}
+Se usaron como \textbf{vetos} el Paisaje Cultural Cuyocuyo y las Áreas Naturales Protegidas
+(\nVetados{} esquemas vetados). Se penalizaron la zona de amortiguamiento, las zonas arqueológicas y urbanas, los
+peligros geológicos inventariados y la distancia a vías (capas oficiales de GEOCATMIN).
+Los seis mejores esquemas sin solaparse se analizaron con detalle sobre el DEM de 30~m: trazo del canal por cada
+margen, tubería, túnel alternativo, concesiones mineras y restricciones.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\linewidth]{fase3_mapa_barrido.png}
+\caption{Los 20 mejores esquemas sin solaparse; el número indica el puesto.}
+\end{figure}
+
+\subsection{Resultado}
 \begin{table}[H]
-\centering\small
-\caption{Matriz multicriterio (1 = desfavorable, 5 = favorable). A: río Sandia; B: río Patambuco; C: río Ramis (altiplano); D: canal de riego}
-\begin{tabular}{@{}lccccc@{}}
+\centering\scriptsize
+\caption{Mejores sitios (variante óptima de cada uno). Escenarios: conservador / GR2M.}
+\begin{tabular}{@{}lrrcccccr@{}}
 \toprule
-\textbf{Criterio} & \textbf{Peso} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D}\\
+\textbf{Sitio} & \textbf{$H_b$ (m)} & \textbf{$A$ (km$^2$)} & \textbf{MW} & \textbf{GWh/año} & \textbf{Inv. (MUS\$)} & \textbf{LCOE (US\$/MWh)} & \textbf{TIR (\%)} & \textbf{Conc.}\\
 \midrule
-Salto disponible & 0.25 & 5 & 5 & 1 & 2\\
-Caudal permanente & 0.20 & 4 & 3 & 5 & 2\\
-Accesibilidad & 0.15 & 4 & 2 & 5 & 5\\
-Cercanía a red & 0.15 & 3 & 2 & 4 & 4\\
-Restricciones ambientales/sociales & 0.15 & 3 & 3 & 2 & 4\\
-Riesgo geológico & 0.10 & 2 & 2 & 4 & 4\\
-\midrule
-\rowcolor{AzulFondo}\textbf{Puntaje} & 1.00 & \textbf{3.75} & 3.10 & 3.30 & 3.25\\
-\bottomrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_sitios.tex}
 \end{tabular}
 \end{table}
-Se elige la \textbf{alternativa A (río Sandia, tramo Cuyocuyo--Sandia)}. La alternativa C (altiplano)
-tiene caudal, pero no tiene salto sin una presa. La D solo alcanza para autoconsumo.
+El \textbf{río Inambari aguas abajo de Limbani} es el mejor sitio en los dos escenarios hidrológicos. Es el único de
+los analizados en detalle que es rentable aun con el caudal conservador. La comparación de la tabla usa una línea de
+60~kV; en el diseño final la conexión resultó en 138~kV, más cara (sección~\ref{sec:electrico}).
+Los demás sitios tienen conducciones de 7 a 15~km, menor caudal o un río sin pendiente. El esquema del encargo original
+(río Sandia) es técnicamente posible, pero queda último entre los viables por costo, y su versión más rentable
+cruza un deslizamiento activo.
+El tramo \emph{Inambari alto}, aguas arriba, no se solapa con el elegido y queda como \textbf{segunda etapa en cascada}.
 
 % =====================================================================
 \section{DESCRIPCIÓN DEL PROYECTO}
 \subsection{Esquema general}
-Se trata de una central de pasada (sin embalse de regulación). El agua se capta en la margen del río, se
-conduce por un canal que sigue la curva de nivel y baja por una tubería forzada hasta la casa de máquinas,
-desde donde vuelve al río.
+Es una central de pasada, sin embalse de regulación. El agua se capta con un barraje en el río Inambari
+(margen derecha), pasa por un desarenador de dos naves y un canal cubierto que sigue la curva de nivel por la margen
+derecha, y baja por una tubería forzada hasta la casa de máquinas, desde donde vuelve al río.
 \begin{figure}[H]\centering
 \resizebox{\linewidth}{!}{\input{../comun/esquema_tikz.tex}}
 \caption{Esquema general del aprovechamiento (no a escala).}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth]{perfil_longitudinal.pdf}
-\caption{Perfil longitudinal esquemático.}
+\caption{Perfil longitudinal con el terreno real sobre el trazo (DEM de 30~m).}
 \end{figure}
 
 \subsection{Obras civiles}
 \begin{description}[leftmargin=0pt,style=nextline]
-\item[Bocatoma] Barraje fijo de concreto tipo Creager de \Pbarr~m de altura y \Bbarr~m de longitud,
-diseñado para la avenida de 100~años ($Q_{100}=\QcienV$~\mtres). Ventana de captación de \bventc~m con
-rejilla gruesa, canal de limpia de \blimp~m con compuerta radial, poza disipadora de \Lpoza~m y muros de
-encauzamiento. Escala de peces y vertedero para el caudal ecológico.
-\item[Desarenador] De dos naves de \BdesCam~m de ancho y \Ldes~m de longitud útil, con profundidad de
-\hdes~m. Retiene partículas mayores a \dpart~mm y tiene compuertas de purga de fondo.
-\item[Canal de conducción] Rectangular de concreto armado, \Lcanal~m de longitud, sección
-\bcanal$\times$\Hcanal~m, pendiente \Scanal{} y caudal \QcanalV~\mtres. Tramos cubiertos donde hay
-riesgo de caída de rocas, con alcantarillas para cruzar quebradas.
-\item[Cámara de carga] Con volumen útil mínimo de \Volcc~m$^3$, sumergencia de \hsum~m sobre la clave de
-la tubería, rejilla fina con limpiarrejas automático, aliviadero de \Lalvc~m para rechazo total y canal
-de demasías.
-\item[Tubería forzada] De acero ASTM A36, $D=\DV$~m, $L=\Ltub$~m, espesores de 6 a \eUlt~mm en
-4~tramos y peso aproximado de \Wtub~t. Apoyada en \nSil~silletas, con bloques de anclaje en los cambios
-de dirección y juntas de dilatación.
-\item[Casa de máquinas] Edificio de concreto y estructura metálica para dos grupos Pelton de eje
-horizontal, con puente grúa de 20~t, sala de control, tableros, taller y servicios auxiliares. Eje de
-inyectores a \ZcmV~m s.n.m., \revancha~m por encima del nivel del río para $Q_{100}$.
-\item[Canal de descarga] Devuelve el caudal turbinado al río Sandia.
-\item[Obras complementarias] Caminos de servicio, campamento, patio de llaves de 60~kV, cerco perimétrico
-y drenajes.
+\item[Bocatoma] Barraje de concreto tipo Creager de \Pbarr~m de altura y \Bbarr~m de longitud, diseñado para la
+avenida de 100~años ($Q_{100}=\QcienV$~\mtres, carga de \Hd~m sobre la cresta) y verificado para 500~años
+($\QquinV$~\mtres). Tiene ventana de captación de \bventc~m con rejilla gruesa, canal de limpia de \blimp~m con
+compuerta radial y poza disipadora de \Lpoza~m. Incluye un vertedero de caudal ecológico con estación limnimétrica
+(R.J. 267-2019-ANA) y una escala de peces.
+\item[Desarenador] De dos naves de \BdesCam~m de ancho y \Ldes~m de longitud útil, con profundidad de \hdes~m.
+Retiene partículas mayores a \dpart~mm y tiene purga de fondo continua, necesaria por la alta carga de sedimentos.
+\item[Canal de conducción] Rectangular, de concreto armado con cemento tipo V, \textbf{cubierto en toda su longitud}:
+\Lcanal~m por la margen derecha, sección \bcanal$\times$\Hcanal~m, pendiente \Scanal{} y caudal \QcanalV~\mtres.
+Incluye alcantarillas en las quebradas.
+\item[Cámara de carga] Con volumen útil mínimo de \Volcc~m$^3$, sumergencia de \hsum~m sobre la clave de la
+tubería, rejilla fina con limpiarrejas automático y aliviadero de \Lalvc~m para rechazo total.
+\item[Tubería forzada] De acero ASTM A36, $D=\DV$~m y $L=\Ltub$~m, en 4~tramos de espesor creciente hasta \eUlt~mm.
+Pesa unos \Wtub~t, apoyada en \nSil~silletas y \nAnc~bloques de anclaje.
+\item[Casa de máquinas] Edificio de concreto y estructura metálica para \textbf{dos grupos Pelton de eje vertical}
+de \zsel~inyectores, con puente grúa, sala de control, celdas, taller y servicios auxiliares. El piso está a \ZcmV~m
+s.n.m., \revancha~m sobre el nivel del río para $Q_{100}$.
+\item[Canal de descarga] Devuelve el caudal turbinado al río Inambari.
+\item[Obras complementarias] Mejoramiento de la vía PU-503, caminos de servicio, campamento, patio de llaves de
+\Vlin~kV, cerco perimétrico y drenajes.
 \end{description}
 
 \subsection{Equipamiento electromecánico}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Turbinas:} 2 Pelton de eje horizontal de \zsel~inyectores, \PtUnid~kW cada una,
-\nsel~rpm, rodete de \Dpsel~m, deflectores de chorro y agujas con servomotor.
-\item \textbf{Válvulas de guardia:} 2 válvulas esféricas o mariposa con bypass, aguas arriba de cada turbina.
-\item \textbf{Reguladores de velocidad:} electrónicos digitales (PID) con unidad oleohidráulica.
-\item \textbf{Generadores:} 2 síncronos trifásicos de \SgenNom~kVA, \Vgen~kV, 60~Hz, fp \fpV, \polos~polos,
-excitación estática o brushless con AVR, e inercia mínima $GD^2=\GDdos$~t·m$^2$.
-\item \textbf{Puente grúa:} 20~t, para montaje y mantenimiento.
+\item \textbf{Turbinas:} 2 Pelton de eje vertical de \zsel~inyectores, \PtUnid~kW cada una, \nsel~rpm, con rodete de
+\Dpsel~m, deflectores de chorro y agujas con servomotor. Las cucharas llevan recubrimiento de carburo de tungsteno
+por la abrasión.
+\item \textbf{Válvulas de guardia:} 2 válvulas esféricas con bypass, aguas arriba de cada turbina.
+\item \textbf{Reguladores de velocidad:} electrónicos digitales (PID) con unidad oleohidráulica (IEC 61362).
+\item \textbf{Generadores:} 2 síncronos trifásicos de eje vertical, de \SgenNom~kVA, \Vgen~kV, 60~Hz, fp \fpV{} y
+\polos~polos, con excitación brushless y AVR. Inercia mínima $GD^2=\GDdos$~t·m$^2$.
+\item \textbf{Puente grúa:} dimensionado para la pieza más pesada (rotor del generador).
 \end{itemize}
 
-\subsection{Sistema eléctrico}
+\subsection{Sistema eléctrico}\label{sec:electrico}
 \begin{itemize}[leftmargin=*]
-\item Barra de \Vgen~kV en celdas metal-clad con interruptores de vacío (25~kA).
-\item Transformador elevador de \STrafo~MVA, \Vgen/\Vlin~kV, YNd11, ONAN.
-\item Patio de llaves de 60~kV con interruptor, seccionadores, transformadores de medida y pararrayos.
-\item Línea de transmisión de 60~kV, simple terna, conductor AAAC 120~mm$^2$, longitud referencial de
-\Lltreal~km (\nEstr~estructuras) hasta la subestación de conexión (por definir con Electro Puno/COES).
-\item Servicios auxiliares: transformador de \Sssstd~kVA, \Vgen/0.38--0.22~kV, grupo electrógeno de
-emergencia y banco de baterías de 110~Vcc y \Ahstd~Ah.
-\item Control: SCADA local con telecontrol y telemedición hacia el COES.
-\item Protecciones principales (código ANSI): generador 87G, 51V, 40, 32, 46, 59/27, 81O/U, 64G;
-transformador 87T, 63, 49, 50/51, 51N; línea 21, 67N, 50/51.
-\item Malla de puesta a tierra de \Lx$\times$\Ly~m, $R_g=\Rg$~$\Omega$.
+\item Barra de \Vgen~kV en celdas metal-clad de 17.5~kV con interruptores de vacío.
+\item Transformador elevador de \STrafo~MVA, \Vgen/\Vlin~kV, YNd11, ONAN/ONAF.
+\item Patio de llaves de \Vlin~kV con interruptor, seccionadores, transformadores de medida y pararrayos.
+\item Línea de transmisión de \Vlin~kV, simple terna, con conductor AAAC 240~mm$^2$ y cable OPGW.
+Mide \Lltreal~km y tiene \nEstr~torres. Sigue la vía de acceso hasta la \textbf{SET Ananea}, cuya barra de 138~kV
+corresponde al enlace San Rafael--Ananea del plan de inversiones de Electro Puno. Con 60~kV la caída de tensión
+superaría el 20~\%, por eso se eligió 138~kV. La línea cruza la cordillera a unos 4\,800~m s.n.m., lo que obliga
+a corregir el aislamiento por altitud.
+\item Servicios auxiliares: transformador de \Sssstd~kVA, grupo electrógeno de emergencia y baterías de 110~Vcc de \Ahstd~Ah.
+\item Control: SCADA local con telecontrol y telemedición hacia el COES (IEC 61850).
+\item Protecciones (código ANSI): generador 87G, 51V, 40, 32, 46, 59/27, 81O/U, 64G, 24;
+transformador 87T, 63, 49, 50/51, 51N; línea 21, 67N, 50/51, 79.
+\item Malla de puesta a tierra de \Lx$\times$\Ly~m, con $R_g=\Rg$~$\Omega$.
 \end{itemize}
 \begin{figure}[H]\centering
 \resizebox{0.8\linewidth}{!}{\input{../comun/unifilar_tikz.tex}}
@@ -230,25 +292,26 @@ transformador 87T, 63, 49, 50/51, 51N; línea 21, 67N, 50/51.
 \begin{tabularx}{\textwidth}{@{}Lr@{}}
 \toprule
 \rowcolor{AzulFondo}\multicolumn{2}{@{}l}{\textbf{Hidrología}}\\
-Caudal medio del río en captación & \QmedV~\mtres\\
-Caudal ecológico & \QecoMin--\QecoMax~\mtres\\
+Área de cuenca & \AcuencaV~km$^2$\\
+Caudal medio (conservador / diseño / GR2M) & \QmedCons{} / \QmedMed{} / \QmedGR~\mtres\\
+Caudal ecológico (15~\% mensual) & \QecoMin--\QecoMax~\mtres\\
 Caudal de diseño (excedencia \Qdexc\%) & \QdV~\mtres\\
-Avenida de diseño ($T$=100 años) & \QcienV~\mtres\\
+Avenida de diseño ($T$=100 / 500 años) & \QcienV{} / \QquinV~\mtres\\
 \rowcolor{AzulFondo}\multicolumn{2}{@{}l}{\textbf{Salto y potencia}}\\
 Salto bruto / neto & \HbV{} / \HnV~m\\
-Potencia instalada & \PeV~kW\\
+Potencia instalada (límite RER: \PmaxRER~MW) & \PeV~kW\\
 Energía media anual & \EanualGWh~GWh\\
 Factor de planta & \FPV\%\\
 Potencia garantizada (90\% del tiempo) & \Pfirme~kW\\
 \rowcolor{AzulFondo}\multicolumn{2}{@{}l}{\textbf{Obras}}\\
 Barraje (altura × longitud) & \Pbarr$\times$\Bbarr~m\\
-Canal & \Lcanal~m, \bcanal$\times$\Hcanal~m\\
+Canal cubierto & \Lcanal~m, \bcanal$\times$\Hcanal~m\\
 Tubería forzada & $D$=\DV~m, $L$=\Ltub~m\\
-\rowcolor{AzulFondo}\multicolumn{2}{@{}l}{\textbf{Equipos}}\\
-Turbinas & 2 Pelton, \nsel~rpm\\
+\rowcolor{AzulFondo}\multicolumn{2}{@{}l}{\textbf{Equipos y conexión}}\\
+Turbinas & 2 Pelton verticales, \zsel{} inyectores, \nsel~rpm\\
 Generadores & 2$\times$\SgenNom~kVA, \Vgen~kV\\
 Transformador & \STrafo~MVA, \Vgen/\Vlin~kV\\
-Línea de transmisión & 60~kV, \LltV~km, AAAC 120~mm$^2$\\
+Línea de transmisión & \Vlin~kV, \Lltreal~km, AAAC 240~mm$^2$, a la SET Ananea\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -257,50 +320,66 @@ Línea de transmisión & 60~kV, \LltV~km, AAAC 120~mm$^2$\\
 \section{PRODUCCIÓN DE ENERGÍA}
 \begin{figure}[H]\centering
 \includegraphics[width=0.85\linewidth]{energia_mensual.pdf}
-\caption{Energía media mensual generada.}
+\caption{Energía media mensual generada (escenario medio).}
 \end{figure}
-La producción se concentra entre diciembre y abril. En estiaje (junio--setiembre) la central opera a
-carga parcial y, cuando el caudal no alcanza para dos grupos, con una sola unidad. Las turbinas Pelton
-mantienen buen rendimiento en esa condición.
+La producción se concentra entre diciembre y abril. En estiaje la central opera a carga parcial: la Pelton de
+\zsel~inyectores conmuta inyectores y mantiene un rendimiento casi constante hasta el 20~\% del caudal de cada unidad.
 
 % =====================================================================
 \section{ASPECTOS AMBIENTALES, SOCIALES Y NORMATIVOS}
 \begin{table}[H]
 \centering\small
-\caption{Permisos y autorizaciones principales}
+\caption{Permisos y autorizaciones principales (detalle de requisitos en la matriz normativa, Vol.~12)}
 \begin{tabularx}{\textwidth}{@{}lLl@{}}
 \toprule
 \textbf{Entidad} & \textbf{Trámite} & \textbf{Norma}\\
 \midrule
-MINEM & Concesión definitiva de generación ($>$500~kW, recursos hídricos) & D.L. 25844; D.S. 009-93-EM\\
-MINEM (DGAAE) & Instrumento de gestión ambiental & D.S. 014-2019-EM; D.S. 011-2026-EM\\
-ANA / AAA / ALA & Disponibilidad hídrica, autorización de obras, licencia de uso no consuntivo, caudal ecológico & Ley 29338\\
-SERNANP & Compatibilidad (PN Bahuaja--Sonene y su ZA) & Ley 26834\\
-Ministerio de Cultura & CIRAS y plan de monitoreo arqueológico & R.V.M. 356-2024-VMPCIC/MC\\
+MINEM & Concesión definitiva de generación (más de 500~kW con recursos hidráulicos) & D.L. 25844, art.~3 a)\\
+MINEM / OSINERGMIN & Calificación RER (hasta 20~MW) & D.L. 1002\\
+MINEM (DGAAE) & Instrumento de gestión ambiental (categoría a definir) & D.S. 014-2019-EM\\
+ANA / AAA / ALA & Disponibilidad hídrica, autorización de obras, licencia de uso, caudal ecológico & Ley 29338; R.J. 267-2019-ANA\\
+SERFOR / ATFFS & Autorización de desbosque (bosque montano) & Ley 29763\\
+SERNANP & Opinión técnica (a \dANPbs~km del PN Bahuaja--Sonene; fuera de la ZA) & Ley 26834\\
+Ministerio de Cultura & Certificado de inexistencia de restos y monitoreo arqueológico & Reglamento de Intervenciones Arqueológicas\\
+Ministerio de Cultura & Consulta previa, si la medida afecta a comunidades campesinas & Ley 29785\\
+Titulares mineros & Acuerdos o servidumbres por concesiones superpuestas & LCE; Ley General de Minería\\
 COES & Estudios de pre-operatividad y operatividad & PR-20 COES\\
-OSINERGMIN & Supervisión & --\\
-Comunidades / municipios & Servidumbres, acuerdos y licencias & LCE, Título IX\\
 \bottomrule
 \end{tabularx}
 \end{table}
-Impactos principales y medidas: reducción de caudal en el tramo derivado (se mitiga con el caudal ecológico
-y la escala de peces), movimiento de tierras en laderas (estabilización y revegetación), tránsito de obra
-(plan de seguridad vial) y relación con las comunidades (plan de relaciones comunitarias y empleo local).
+\textbf{Impactos principales y medidas.}
+\begin{itemize}[nosep]
+\item Reducción de caudal en los \LriO~m de río derivado: se mitiga con caudal ecológico de 15~\% mensual,
+medición diaria y escala de peces.
+\item Desbosque del trazo del canal, la tubería y la línea: se minimiza con el trazo, se compensa con revegetación
+y se acompaña de monitoreo biológico.
+\item Sedimentos de las purgas: purga continua controlada, sin descargas en estiaje crítico.
+\item Tránsito de obra por la PU-503: plan de seguridad vial y mantenimiento a cargo del proyecto.
+\item Relación con la población y con los mineros: plan de relaciones comunitarias, empleo local y mesa de diálogo.
+\end{itemize}
 
 % =====================================================================
 \section{PLAZO REFERENCIAL DE EJECUCIÓN}
-Se estima un plazo de \textbf{24 meses}: estudios definitivos y permisos (meses 1--6), obras civiles
-(meses 4--20), fabricación y suministro electromecánico (meses 6--18), montaje (meses 16--22), y pruebas y
-puesta en servicio (meses 22--24). El cronograma detallado corresponde al Vol.~09.
+Se estima en \textbf{24 meses}. La mejora de la vía PU-503 va entre los meses 2 y 8 y la bocatoma se construye en época
+seca. El cronograma detallado está en el Vol.~09.
 
 % =====================================================================
 \section{CONCLUSIONES DE LA MEMORIA}
 \begin{enumerate}[leftmargin=*]
-\item El tramo Cuyocuyo--Sandia permite un salto bruto de \HbV~m con una conducción de \Lconduccion~m.
-\item El caudal de diseño, \QdV~\mtres, se obtuvo por optimización técnico-económica sobre una serie
-diaria. Con él resultan \PeV~kW y \EanualGWh~GWh/año.
-\item La tecnología adecuada es Pelton de eje horizontal (2 unidades), conectada al SEIN en 60~kV.
-\item Antes de pasar a ingeniería de detalle deben validarse la hidrología oficial, la topografía, la
-geotecnia, la compatibilidad con SERNANP y el punto de conexión.
+\item Tras evaluar \nEsquemas{} esquemas en la provincia de Sandia, el mejor sitio es el río Inambari aguas abajo
+de Limbani: salto bruto de \HbV~m, cuenca de \AcuencaV~km$^2$ y conducción de \Lconduccion~m.
+\item Con el caudal de diseño optimizado (\QdV~\mtres, dentro del límite RER) resultan \PeV~kW y
+\EanualGWh~GWh/año, con 2 turbinas Pelton de eje vertical de \zsel~inyectores.
+\item La conexión al SEIN es en \Vlin~kV a la SET Ananea, con una línea de \Lltreal~km. Es el componente más caro
+y su viabilidad depende de la barra de 138~kV de Ananea.
+\item El sitio es accesible por la vía PU-503, que debe mejorarse en \accTrocha~km.
+\item Antes de la ingeniería de detalle deben realizarse, como mínimo:
+\begin{itemize}[nosep]
+\item aforos del río durante al menos un año, con muestreo de sedimentos;
+\item topografía y geotecnia;
+\item verificación de la vía PU-503 en campo;
+\item acuerdos con los titulares de concesiones mineras;
+\item el estudio de pre-operatividad del COES.
+\end{itemize}
 \end{enumerate}
 \end{document}

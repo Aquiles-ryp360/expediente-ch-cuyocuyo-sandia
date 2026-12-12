@@ -1,6 +1,6 @@
 """
 COMPLEMENTOS DEL EXPEDIENTE — Vols. 06 a 09, 12 y 13
-  06 Planilla de estructuras (línea 60 kV y tubería forzada) + cálculo mecánico de conductor
+  06 Planilla de estructuras (línea 138 kV y tubería forzada) + cálculo mecánico de conductor
   07 Metrados
   08 Presupuesto y evaluación económica
   09 Cronograma de obra y curva S de desembolsos
@@ -55,16 +55,16 @@ def tabla(nombre, filas):
 
 
 # =====================================================================================
-# 06-A  LÍNEA DE TRANSMISIÓN 60 kV: trazo, estructuras y planilla
+# 06-A  LÍNEA DE TRANSMISIÓN 138 kV: trazo, estructuras y planilla
 # =====================================================================================
 # SUPUESTO: trazo de gabinete siguiendo el valle desde la casa de máquinas hasta una
-# subestación de llegada cercana a Sandia (vértices referenciales).
+# SET Ananea 138/60 kV siguiendo la vía de acceso (calc/sitio_config.py -> gis/lt_trazo.geojson).
 # Trazo referencial: paralelo al valle por la margen derecha (ver calc/geo_comun.py)
-from geo_comun import vertices_lt
+from geo_comun import vertices_lt, cota_lt, obras_lineas, CFG
 vert = vertices_lt()
 seg = np.hypot(np.diff(vert[:, 0]), np.diff(vert[:, 1]))
 L_lt = seg.sum()
-cota_v = np.interp(np.r_[0, np.cumsum(seg)], [0, L_lt], [R["Z_cm"] + 5, 2210.0])
+cota_v = cota_lt(np.r_[0, np.cumsum(seg)])
 
 
 def deflex(i):
@@ -72,7 +72,7 @@ def deflex(i):
     return abs(math.degrees((a2 - a1 + math.pi) % (2 * math.pi) - math.pi))
 
 
-VANO = 250.0
+VANO = 350.0                     # vano medio de diseño para 138 kV en sierra (SUPUESTO)
 estr = []
 prog0 = 0.0
 for s_i in range(len(seg)):
@@ -98,13 +98,13 @@ for i, e in enumerate(estr):
     elif e[1] - ult > 3000:
         e[0] = "AR"; ult = e[1]
 desc = {"TR": "Terminal", "AA": "Ángulo-anclaje", "AL": "Ángulo-suspensión", "AR": "Anclaje-retención", "S": "Suspensión"}
-arm = {"TR": "TR-60", "AA": "AA-60", "AL": "AL-60", "AR": "AR-60", "S": "S-60"}
+arm = {"TR": "TR-138", "AA": "AA-138", "AL": "AL-138", "AR": "AR-138", "S": "S-138"}
 ret = {"TR": 2, "AA": 2, "AL": 1, "AR": 2, "S": 0}
 plan = []
 for i, (tp, prog, E, N, ang) in enumerate(estr):
-    z = float(np.interp(prog, [0, L_lt], [R["Z_cm"] + 5, 2210.0])) + 6 * math.sin(prog / 400)
+    z = float(cota_lt(prog))
     vano = (estr[i + 1][1] - prog) if i + 1 < len(estr) else 0.0
-    h = 18 if tp in ("TR", "AA", "AR") else 15
+    h = 27 if tp in ("TR", "AA", "AR") else 24     # torres de celosía 138 kV
     lo, la = to_geo.transform(E, N)
     plan.append(dict(N=i + 1, cod=f"E-{i+1:03d}", tipo=tp, desc=desc[tp], arm=arm[tp], prog=prog, vano=vano,
                      E=E, Nn=N, z=z, ang=ang, h=h, ret=ret[tp], lon=lo, lat=la))
@@ -117,9 +117,9 @@ put("nRet", int(plan.ret.sum()), 0)
 tabla("planilla_lt", [f"{r.cod} & {r.desc} & {r.arm} & {num(r.prog,1)} & {num(r.vano,1)} & {num(r.E,1)} & {num(r.Nn,1)} & "
                       f"{num(r.z,1)} & {r.ang:.1f} & {r.h} & {r.ret} \\\\" for r in plan.itertuples()])
 
-# ---- Cálculo mecánico del conductor AAAC 120 mm2 (ecuación de cambio de estado) ----
+# ---- Cálculo mecánico del conductor AAAC 240 mm2 (ecuación de cambio de estado) ----
 # SUPUESTO: características referenciales de catálogo (verificar con fabricante)
-A_c, d_c, w_c, Tr, E_c, alfa = 120.0, 14.0e-3, 0.329 * 9.81, 33400.0, 60000.0, 23e-6
+A_c, d_c, w_c, Tr, E_c, alfa = 242.5, 20.1e-3, 0.667 * 9.81, 71000.0, 60000.0, 23e-6     # AAAC 240 mm2
 EDS = 0.18
 p_viento = 0.613 * (70 / 3.6) ** 2 * 1.0  # Pa, viento 70 km/h, Cd=1.0
 w_v = p_viento * d_c
@@ -150,15 +150,15 @@ for nom, t2, wv in hip:
 tabla("cambio_estado", fil)
 put("Trot", Tr / 1000, 1); put("EDS", EDS * 100, 0); put("pviento", p_viento, 0); put("vanoRef", a, 0)
 put("wcond", w_c, 3)
-h_min = 6.5 + float(V["flechaMax"].replace("\\,", "")) + 1.0
-put("hlibre", 6.5, 1); put("hpostemin", h_min, 2)
+h_min = 7.7 + float(V["flechaMax"].replace("\\,", "")) + 1.5          # distancia al terreno 7.7 m: VERIFICAR con CNE-S Tabla 232-1 (NOR-ELEC-04)
+put("hlibre", 7.7, 1); put("hpostemin", h_min, 2)
 
 # =====================================================================================
 # 06-B  TUBERÍA FORZADA: planilla de anclajes y silletas
 # =====================================================================================
 L, Lh = R["L_tub"], R["Lh_tub"]
 Zcc, Zcm = R["Z_cc"], R["Z_cm"]
-x_anc = [0.0, 230.0, 460.0, 690.0, 920.0, L - 5.0]
+n_a = max(3, math.ceil(L / 100.0)); x_anc = [round(L * k / n_a, 1) for k in range(n_a)] + [L - 5.0]   # anclaje en cada quiebre (~100 m; perfil DEM)
 p_max = R["tramos"][-1]["p"]
 filas_t, tub = [], []
 for xa_i, xa in enumerate(x_anc):
@@ -208,6 +208,7 @@ def m(cod, des, und, cant, grp):
 m("01.01", "Movilización y desmovilización de equipos", "glb", 1, "01 OBRAS PROVISIONALES Y PRELIMINARES")
 m("01.02", "Campamento y almacenes provisionales", "m2", 600, "01 OBRAS PROVISIONALES Y PRELIMINARES")
 m("01.03", "Caminos de acceso a obras (afirmado, ancho 4 m)", "km", 3.5, "01 OBRAS PROVISIONALES Y PRELIMINARES")
+m("01.06", "Mejoramiento de trocha vecinal PU-503 a afirmado (Limbani - obras)", "km", CFG["acceso"]["trocha_PU503_km"], "01 OBRAS PROVISIONALES Y PRELIMINARES")
 m("01.04", "Trazo, nivelación y replanteo", "km", (Lc + L + 400) / 1000, "01 OBRAS PROVISIONALES Y PRELIMINARES")
 m("01.05", "Desvío del río y ataguías", "glb", 1, "01 OBRAS PROVISIONALES Y PRELIMINARES")
 # 02 bocatoma
@@ -269,22 +270,22 @@ m("08.03", "Rejillas gruesa y fina, con limpiarrejas automático", "glb", 1, "08
 m("08.04", "Puente grúa 20 t", "u", 1, "08 EQUIPAMIENTO HIDROMECÁNICO")
 # 09 electromecánico
 m("09.01", "Grupo turbina Pelton -- generador (incl. válvula, regulador y excitación)", "u", 2, "09 EQUIPAMIENTO ELECTROMECÁNICO")
-m("09.02", f"Transformador de potencia {R['S_T']:.0f} MVA, 6.6/60 kV", "u", 1, "09 EQUIPAMIENTO ELECTROMECÁNICO")
-m("09.03", "Celdas metal-clad 12 kV", "u", 5, "09 EQUIPAMIENTO ELECTROMECÁNICO")
+m("09.02", f"Transformador de potencia {R['S_T']:.0f} MVA, 13.8/138 kV", "u", 1, "09 EQUIPAMIENTO ELECTROMECÁNICO")
+m("09.03", "Celdas metal-clad 17.5 kV", "u", 5, "09 EQUIPAMIENTO ELECTROMECÁNICO")
 m("09.04", "Servicios auxiliares (trafo, grupo electrógeno, baterías, tableros)", "glb", 1, "09 EQUIPAMIENTO ELECTROMECÁNICO")
 m("09.05", "SCADA, protecciones, medición y telecomunicaciones", "glb", 1, "09 EQUIPAMIENTO ELECTROMECÁNICO")
 m("09.06", "Cables de potencia y control, bandejas", "glb", 1, "09 EQUIPAMIENTO ELECTROMECÁNICO")
 m("09.07", "Montaje electromecánico, pruebas y puesta en servicio", "glb", 1, "09 EQUIPAMIENTO ELECTROMECÁNICO")
 # 10 patio y línea
-m("10.01", "Patio de llaves 60 kV (equipos, estructuras y obras civiles)", "glb", 1, "10 PATIO DE LLAVES Y LÍNEA 60 kV")
-m("10.02", "Malla de puesta a tierra (Cu 70 mm2, varillas, soldadura exotérmica)", "m", R["Lcond"] + R["n_rod"] * R["L_rod"], "10 PATIO DE LLAVES Y LÍNEA 60 kV")
-m("10.03", "Estructuras de línea 60 kV (suministro e izado)", "u", len(plan), "10 PATIO DE LLAVES Y LÍNEA 60 kV")
-m("10.04", "Conductor AAAC 120 mm2 (3 fases, incl. 2 % flecha y desperdicio)", "km", 3 * L_lt / 1000 * 1.02, "10 PATIO DE LLAVES Y LÍNEA 60 kV")
-m("10.05", "Cable OPGW", "km", L_lt / 1000 * 1.02, "10 PATIO DE LLAVES Y LÍNEA 60 kV")
-m("10.06", "Cadenas de aisladores poliméricos", "u", 3 * len(plan) + 3 * int((plan.tipo != "S").sum()), "10 PATIO DE LLAVES Y LÍNEA 60 kV")
-m("10.07", "Retenidas completas", "u", int(plan.ret.sum()), "10 PATIO DE LLAVES Y LÍNEA 60 kV")
-m("10.08", "Puesta a tierra de estructuras", "u", len(plan), "10 PATIO DE LLAVES Y LÍNEA 60 kV")
-m("10.09", "Celda de llegada en SET de conexión", "glb", 1, "10 PATIO DE LLAVES Y LÍNEA 60 kV")
+m("10.01", "Patio de llaves 138 kV (equipos, estructuras y obras civiles)", "glb", 1, "10 PATIO DE LLAVES Y LÍNEA 138 kV")
+m("10.02", "Malla de puesta a tierra (Cu 70 mm2, varillas, soldadura exotérmica)", "m", R["Lcond"] + R["n_rod"] * R["L_rod"], "10 PATIO DE LLAVES Y LÍNEA 138 kV")
+m("10.03", "Estructuras de línea 138 kV (suministro e izado)", "u", len(plan), "10 PATIO DE LLAVES Y LÍNEA 138 kV")
+m("10.04", "Conductor AAAC 240 mm2 (3 fases, incl. 2 % flecha y desperdicio)", "km", 3 * L_lt / 1000 * 1.02, "10 PATIO DE LLAVES Y LÍNEA 138 kV")
+m("10.05", "Cable OPGW", "km", L_lt / 1000 * 1.02, "10 PATIO DE LLAVES Y LÍNEA 138 kV")
+m("10.06", "Cadenas de aisladores poliméricos", "u", 3 * len(plan) + 3 * int((plan.tipo != "S").sum()), "10 PATIO DE LLAVES Y LÍNEA 138 kV")
+m("10.07", "Cimentaciones de torre (4 patas, concreto)", "u", len(plan), "10 PATIO DE LLAVES Y LÍNEA 138 kV")
+m("10.08", "Puesta a tierra de estructuras", "u", len(plan), "10 PATIO DE LLAVES Y LÍNEA 138 kV")
+m("10.09", "Celda de llegada en SET de conexión", "glb", 1, "10 PATIO DE LLAVES Y LÍNEA 138 kV")
 # 11 ambiental y social
 m("11.01", "Plan de manejo ambiental, monitoreo y revegetación", "glb", 1, "11 GESTIÓN AMBIENTAL, SOCIAL Y SEGURIDAD")
 m("11.02", "Plan de monitoreo arqueológico", "glb", 1, "11 GESTIÓN AMBIENTAL, SOCIAL Y SEGURIDAD")
@@ -295,7 +296,7 @@ met = pd.DataFrame(M)
 # 08  PRESUPUESTO  (SUPUESTO: precios unitarios referenciales)
 # =====================================================================================
 TC = 3.70  # S/ por US$
-PU = {"01.01": 650000, "01.02": 380, "01.03": 185000, "01.04": 3500, "01.05": 280000,
+PU = {"01.01": 650000, "01.02": 380, "01.03": 185000, "01.04": 3500, "01.05": 280000, "01.06": CFG["acceso"]["mejora_US_por_km"] * TC,
       "02.01": 48, "02.02": 760, "02.03": 760, "02.04": 690, "02.05": 690, "02.06": 72, "02.07": 6.8, "02.08": 145,
       "03.01": 42, "03.02": 690, "03.03": 72, "03.04": 6.8,
       "04.01": 55, "04.02": 690, "04.03": 690, "04.04": 72, "04.05": 6.8, "04.06": 95, "04.07": 18000,
@@ -303,10 +304,10 @@ PU = {"01.01": 650000, "01.02": 380, "01.03": 185000, "01.04": 3500, "01.05": 28
       "06.01": 68, "06.02": 520, "06.03": 690, "06.04": 6.8,
       "07.01": 40, "07.02": 760, "07.03": 690, "07.04": 690, "07.05": 72, "07.06": 6.8, "07.07": 14.5, "07.08": 120, "07.09": 450,
       "08.01": 4.0 * TC, "08.02": 95000 * TC / 6 * 6 / 6, "08.03": 160000 * TC, "08.04": 180000 * TC,
-      "09.01": 1450000 * TC, "09.02": 320000 * TC, "09.03": 48000 * TC, "09.04": 210000 * TC, "09.05": 380000 * TC,
+      "09.01": 1450000 * TC * (R["Pe"] / 2 / 3598) ** 0.7, "09.02": 320000 * TC * (R["S_T"] / 8) ** 0.6 * 1.4, "09.03": 48000 * TC, "09.04": 210000 * TC, "09.05": 380000 * TC,
       "09.06": 160000 * TC, "09.07": 420000 * TC,
-      "10.01": 520000 * TC, "10.02": 95, "10.03": 7800 * TC, "10.04": 6200 * TC, "10.05": 5200 * TC, "10.06": 260 * TC,
-      "10.07": 1200, "10.08": 900, "10.09": 180000 * TC,
+      "10.01": 950000 * TC, "10.02": 95, "10.03": 26000 * TC, "10.04": 10500 * TC, "10.05": 5200 * TC, "10.06": 520 * TC,
+      "10.07": 8500 * TC, "10.08": 900, "10.09": 350000 * TC,
       "11.01": 450000, "11.02": 180000, "11.03": 520000}
 met["pu"] = met.cod.map(PU)
 met["parcial"] = met.cant * met.pu
@@ -377,7 +378,8 @@ tabla("sensibilidad", sens)
 # =====================================================================================
 act = [("Estudios definitivos, permisos y financiamiento", 1, 6, "Gestión", None),
        ("Movilización e instalaciones provisionales", 4, 5, "Civil", "01"),
-       ("Caminos de acceso y desvío del río", 4, 7, "Civil", None),
+       ("Mejoramiento de vía PU-503 y caminos de acceso", 2, 8, "Civil", "01"),
+       ("Desvío del río (época seca)", 6, 8, "Civil", None),
        ("Bocatoma (época seca)", 6, 11, "Civil", "02"),
        ("Desarenador", 7, 12, "Civil", "03"),
        ("Canal de conducción", 7, 17, "Civil", "04"),
@@ -388,7 +390,7 @@ act = [("Estudios definitivos, permisos y financiamiento", 1, 6, "Gestión", Non
        ("Fabricación de grupos y equipos eléctricos", 6, 16, "Suministro", None),
        ("Montaje de tubería forzada", 13, 19, "Montaje", "08"),
        ("Montaje electromecánico de grupos", 17, 21, "Montaje", "09"),
-       ("Patio de llaves y línea 60 kV", 12, 20, "Montaje", "10"),
+       ("Patio de llaves y línea 138 kV", 12, 20, "Montaje", "10"),
        ("Gestión ambiental, social y SST", 4, 24, "Gestión", "11"),
        ("Pruebas, puesta en servicio y operación comercial", 22, 24, "Montaje", None)]
 col = {"Gestión": GR, "Civil": AMB, "Suministro": AZ2, "Montaje": AZ}
@@ -425,15 +427,11 @@ tabla("desembolsos", [f"{t} & {mes[t]/1e6:.2f} & {acum[t]/1e6:.2f} & {acum[t]/ac
 # 13  GIS: KML y GeoJSON
 # =====================================================================================
 pts = {"Bocatoma": (R["lon_cap"], R["lat_cap"], R["Z_cap"]), "Casa de máquinas": (R["lon_cm"], R["lat_cm"], R["Z_cm"])}
-Ecap, Ncap = to_utm.transform(R["lon_cap"], R["lat_cap"]); Ecm, Ncm = to_utm.transform(R["lon_cm"], R["lat_cm"])
-fr = R["x_cc"] / R["x_cm"]
-Ecc, Ncc = Ecap + fr * (Ecm - Ecap) + 150, Ncap + fr * (Ncm - Ncap) - 120
-lo_cc, la_cc = to_geo.transform(Ecc, Ncc)
-pts["Cámara de carga"] = (lo_cc, la_cc, R["Z_cc"])
-lo_d, la_d = to_geo.transform(Ecap + 0.03 * (Ecc - Ecap), Ncap + 0.03 * (Ncc - Ncap))
-pts["Desarenador"] = (lo_d, la_d, R["Z_cap"] - 0.15)
-canal = [(R["lon_cap"], R["lat_cap"]), (lo_d, la_d), (lo_cc, la_cc)]
-tuberia = [(lo_cc, la_cc), (R["lon_cm"], R["lat_cm"])]
+_can, _tub = obras_lineas()                                     # trazos sobre DEM 30 m (detalle_sitios.py)
+lo_cc, la_cc = _tub[0]; pts["Cámara de carga"] = (lo_cc, la_cc, R["Z_cc"])
+_k = max(1, int(0.03 * len(_can))); lo_d, la_d = _can[_k]; pts["Desarenador"] = (lo_d, la_d, R["Z_cap"] - 0.15)
+canal = [tuple(c) for c in _can]
+tuberia = [tuple(c) for c in _tub]
 linea = [(r.lon, r.lat) for r in plan.itertuples()]
 
 
@@ -442,7 +440,7 @@ def kml_coords(c, z=None):
 
 
 k = ['<?xml version="1.0" encoding="UTF-8"?>', '<kml xmlns="http://www.opengis.net/kml/2.2"><Document>',
-     "<name>PCH Cuyocuyo-Sandia (trazo de gabinete, referencial)</name>",
+     "<name>PCH Inambari-Limbani (trazos de prefactibilidad sobre DEM)</name>",
      '<Style id="canal"><LineStyle><color>ffcc6600</color><width>4</width></LineStyle></Style>',
      '<Style id="tub"><LineStyle><color>ff2828c6</color><width>5</width></LineStyle></Style>',
      '<Style id="lt"><LineStyle><color>ff00a5ff</color><width>2</width></LineStyle></Style>',
@@ -451,29 +449,29 @@ for nm, (x, y, z) in pts.items():
     k.append(f"<Placemark><name>{nm}</name><description>Cota {z:.1f} m s.n.m.</description><Point><coordinates>{x:.6f},{y:.6f},0</coordinates></Point></Placemark>")
 k.append(f"<Placemark><name>Canal de conducción</name><styleUrl>#canal</styleUrl><LineString><coordinates>{kml_coords(canal)}</coordinates></LineString></Placemark>")
 k.append(f"<Placemark><name>Tubería forzada</name><styleUrl>#tub</styleUrl><LineString><coordinates>{kml_coords(tuberia)}</coordinates></LineString></Placemark>")
-k.append("</Folder><Folder><name>Línea 60 kV</name>")
-k.append(f"<Placemark><name>LT 60 kV</name><styleUrl>#lt</styleUrl><LineString><coordinates>{kml_coords(linea)}</coordinates></LineString></Placemark>")
+k.append("</Folder><Folder><name>Línea 138 kV</name>")
+k.append(f"<Placemark><name>LT 138 kV</name><styleUrl>#lt</styleUrl><LineString><coordinates>{kml_coords(linea)}</coordinates></LineString></Placemark>")
 for r in plan.itertuples():
     k.append(f"<Placemark><name>{r.cod}</name><description>{r.desc} - {r.arm} - prog {r.prog:.0f} m</description><Point><coordinates>{r.lon:.6f},{r.lat:.6f},0</coordinates></Point></Placemark>")
 k.append("</Folder></Document></kml>")
-(GIS / "PCH_Cuyocuyo_Sandia.kml").write_text("\n".join(k), encoding="utf-8")
+(GIS / "PCH_Inambari_Limbani.kml").write_text("\n".join(k), encoding="utf-8")
 feats = [{"type": "Feature", "properties": {"nombre": nm, "cota": z}, "geometry": {"type": "Point", "coordinates": [x, y]}} for nm, (x, y, z) in pts.items()]
 feats += [{"type": "Feature", "properties": {"nombre": "Canal"}, "geometry": {"type": "LineString", "coordinates": canal}},
           {"type": "Feature", "properties": {"nombre": "Tubería forzada"}, "geometry": {"type": "LineString", "coordinates": tuberia}},
-          {"type": "Feature", "properties": {"nombre": "LT 60 kV"}, "geometry": {"type": "LineString", "coordinates": linea}}]
+          {"type": "Feature", "properties": {"nombre": "LT 138 kV"}, "geometry": {"type": "LineString", "coordinates": linea}}]
 feats += [{"type": "Feature", "properties": {"codigo": r.cod, "tipo": r.desc, "armado": r.arm, "progresiva": round(r.prog, 1)},
            "geometry": {"type": "Point", "coordinates": [r.lon, r.lat]}} for r in plan.itertuples()]
-json.dump({"type": "FeatureCollection", "features": feats}, open(GIS / "PCH_Cuyocuyo_Sandia.geojson", "w"), ensure_ascii=False, indent=1)
+json.dump({"type": "FeatureCollection", "features": feats}, open(GIS / "PCH_Inambari_Limbani.geojson", "w"), ensure_ascii=False, indent=1)
 # mapa esquemático
 fig, ax = plt.subplots(figsize=(6.2, 6.2))
 L_ = np.array(linea)
-ax.plot(L_[:, 0], L_[:, 1], "-", color=AMB, lw=1.5, label="Línea 60 kV")
+ax.plot(L_[:, 0], L_[:, 1], "-", color=AMB, lw=1.5, label="Línea 138 kV")
 ax.plot(L_[:, 0], L_[:, 1], ".", color=AMB, ms=4)
 C_ = np.array(canal); ax.plot(C_[:, 0], C_[:, 1], "-", color=AZ, lw=2.5, label="Canal")
 T_ = np.array(tuberia); ax.plot(T_[:, 0], T_[:, 1], "-", color=ROJ, lw=3, label="Tubería forzada")
 for nm, (x, y, z) in pts.items():
     ax.plot(x, y, "s", color="k", ms=5); ax.annotate(nm, (x, y), xytext=(5, 5), textcoords="offset points", fontsize=7.5)
-ax.annotate("Hacia SET de conexión\n(Sandia, por definir)", (L_[-1, 0], L_[-1, 1]), xytext=(-110, 5), textcoords="offset points", fontsize=7.5)
+ax.annotate("Hacia SET Ananea\n138/60 kV", (L_[-1, 0], L_[-1, 1]), xytext=(-110, 5), textcoords="offset points", fontsize=7.5)
 ax.set_xlabel("Longitud (°)"); ax.set_ylabel("Latitud (°)"); ax.set_aspect("equal"); ax.legend(fontsize=8, frameon=False, loc="lower right")
 ax.set_title("Ubicación esquemática de obras (trazo de gabinete, WGS84)", fontsize=9)
 fig.tight_layout(); fig.savefig(FIG / "mapa_obras.pdf"); plt.close(fig)
@@ -487,7 +485,7 @@ with pd.ExcelWriter(RES / "Anexo_Hojas_de_Calculo.xlsx", engine="openpyxl") as x
     pd.DataFrame(R["tramos"]).to_excel(xw, sheet_name="Espesores_tuberia", index=False)
     df_q.to_excel(xw, sheet_name="Caudales_diarios", index=False)
     met.rename(columns={"cod": "Código", "des": "Descripción", "und": "Und", "cant": "Metrado", "pu": "P.U. (S/)", "parcial": "Parcial (S/)", "grp": "Grupo"}).to_excel(xw, sheet_name="Metrados_Presupuesto", index=False)
-    plan.drop(columns=["N"]).to_excel(xw, sheet_name="Planilla_LT60kV", index=False)
+    plan.drop(columns=["N"]).to_excel(xw, sheet_name="Planilla_LT138kV", index=False)
     tubdf.to_excel(xw, sheet_name="Planilla_Tuberia", index=False)
     pd.DataFrame(act, columns=["Actividad", "Mes inicio", "Mes fin", "Tipo", "Partida"]).to_excel(xw, sheet_name="Cronograma", index=False)
     pd.DataFrame({"Mes": range(1, 25), "Desembolso (S/)": mes[1:], "Acumulado (S/)": acum[1:]}).to_excel(xw, sheet_name="Desembolsos", index=False)

@@ -1,0 +1,93 @@
+# Bitácora del proyecto
+
+## 2026-12-10 — Sesión 1: análisis del avance y planteamiento
+
+**Hecho**
+- Clonado el repositorio (commit `4c0603c`, avance 50 %) en `~/Downloads/expediente-ch-cuyocuyo-sandia`.
+- Revisión de coherencia con DEM Copernicus 90 m (Open-Meteo) y GloFAS v4 → `revision/REVISION_COHERENCIA_2026-12-10.md`.
+  - Coordenadas de captación y casa de máquinas fuera del cauce (DEM: 3 780 y 3 923 m vs 3 240 y 2 940 m del expediente).
+  - Perfil del talweg: Cuyocuyo ≈3 450 → ‑14.446° ≈3 250 → ‑14.42° ≈2 900 → Sandia ≈2 200 m s.n.m.
+  - Dos brazos a la latitud de la captación (lon ≈ ‑69.531 y ‑69.491), confluencia ≈ ‑14.43°.
+  - Serie de caudales sintética; GloFAS no resuelve la cuenca (sólo orden de magnitud).
+  - Generador 4 000 kVA para 3 998 kVA requeridos (sin margen).
+- Creado el sistema normativo: `normativa/MATRIZ_NORMATIVA.md`, `requisitos.yaml` (31 requisitos),
+  `verificar_normativa.py`, `REPORTE_VERIFICACION.md`.
+- Creados `PLANTEAMIENTO.md` y `CLAUDE.md`.
+
+**Resultado del verificador:** 1 NO CUMPLE (CT-ELE-01 margen del generador); 22 requisitos con texto oficial pendiente;
+componentes sin requisitos: excitación, control, protecciones, transformador.
+
+**Pendiente (siguiente sesión)**
+- Instalar herramientas (FreeCAD, QGIS/GDAL, entorno Python 3.12 con librerías GIS/CAD).
+- F1: descargar DEM GLO-30, delimitar cuenca, perfil, relocalizar obras, capturas satelitales.
+- Descargar textos oficiales prioritarios (caudal ecológico ANA, LCE, DL 1002, CNE-S, COES PR-20).
+- Respuestas del usuario a las decisiones abiertas (PLANTEAMIENTO §9).
+
+## 2026-12-11 — Sesión 2: Fase 1 (sitio real)
+
+**Hecho**
+- Entorno `~/.venvs/pch` (Python 3.12 con GIS/CAD/3D). Los programas de pacman (FreeCAD, QGIS…) aún NO están instalados.
+- DEM GLO-30; `calc/sitio_dem.py` (cauce, cuencas, perfil, alternativas) y `calc/capturas_satelite.py` → `revision/FASE1_SITIO_2026-12-11.md`.
+- Datos SENAMHI en `datos/senamhi/` (PISCOp v2.1 recortado y GR2M subcuenca 3363).
+- Normas leídas en texto oficial: R.J. 267-2019-ANA, LCE art. 3, R.V.M. 000016-2021-VMPCIC/MC. `requisitos.yaml` pasa a 37.
+
+**Hallazgos**
+- Cuenca en la captación: 168.6 km² (no 410). Qd = 3.0 m³/s no es sostenible en ese punto.
+- Caudal ecológico de referencia 15 %, no 10 % (NOR-AGUA-02 NO CUMPLE).
+- Paisaje Cultural Cuyocuyo (Patrimonio de la Nación) en el distrito de la captación original.
+- No se halló SET de 60 kV en Sandia; sí SET Ananea.
+
+**Pendiente**
+- Usuario: elegir alternativa (recomendada C); instalar programas; rúbrica, formato de planos, impresora 3D.
+- F2: serie diaria modelada con la lluvia de estación; reescribir `caudales_diarios.csv`; Qeco 15 %; avenidas; luego `calculos.py`.
+- Normas por descargar: DL 1002, CNE-S, COES PR-20, RPAAE, E.030/E.060, R.M. 0342-2019-MINAGRI.
+
+## 2026-12-11 — Sesión 2 (continuación): Fase 2
+
+El usuario eligió C y luego pidió considerar también D. FreeCAD, QGIS y OpenSCAD ya están instalados.
+
+**Hecho:** serie diaria modelada 1981–2016, caudal ecológico 15 %, avenidas, trazos por ambas márgenes, peligros INGEMMET,
+comparación económica C/D → `revision/FASE2_HIDROLOGIA_Y_CD_2026-12-11.md`. Requisito nuevo CT-GEO-01.
+
+**Hallazgos:** Q medio 2.2 m³/s (1.8–3.3); Q100 = 295 m³/s; ninguna alternativa es rentable con los supuestos actuales;
+D derecha cruza el deslizamiento activo de Ayo. Recomendada C por margen izquierda.
+
+**Pendiente:** confirmar sitio (C, D o evaluar E aguas abajo de Sandia). Después: pasar `caudales_diarios_fase2.csv` a `caudales_diarios.csv`,
+actualizar `calculos.py` (sitio, Qeco 15 %, área, avenidas, margen del generador), recalcular y recompilar.
+
+## 2026-12-11 — Sesión 2 (continuación): Fase 3, barrido completo
+
+El usuario pidió evaluar todas las opciones posibles y elegir la mejor.
+
+**Hecho:** DEM regional de 4 hojas; caudal en cada tramo (GR2M SENAMHI, escenarios conservador y GR2M); inventario INGEMMET de peligros
+(424 registros) y capas oficiales (paisaje cultural, ANP, zona de amortiguamiento, zonas arqueológicas y urbanas, vías, centros poblados,
+catastro minero); barrido de 51 222 esquemas; análisis fino a 30 m de los 6 mejores → `revision/FASE3_BARRIDO_Y_ELECCION_2026-12-11.md`.
+
+**Resultado:** el mejor sitio es el río Inambari bajo (Limbani), margen derecha: 242 m de salto, 17–23 MW, 86–132 GWh, LCOE 50/37 US$/MWh, TIR 13–18 %.
+Es el único rentable aun con el caudal conservador. El mejor sobre el río Sandia (zona C/D) da LCOE 75/57.
+Riesgos: minería aurífera, línea de ~85 km, bosque montano y falta de aforos. Requisito nuevo NOR-MIN-01.
+
+**Pendiente:** que el usuario confirme el cambio de río y nombre (o mantener el Sandia por exigencia del curso).
+Después: hidrología fina del Inambari, pasar al flujo `calculos.py` y recompilar todo.
+
+## 2026-12-11 — Sesión 2 (continuación): diseño completo en el sitio Inambari
+
+**Decisión del usuario:** "si se puede llegar, hazlo completo". El acceso se verificó (PU-503) y se rediseñó todo.
+
+**Hecho**
+- Acceso: rutas MTC + OSM, imágenes de la PU-503 → `revision/ACCESO_INAMBARI_2026-12-11.md`.
+- Hidrología del Inambari (`hidrologia_inambari.py`): 3 escenarios, Q100 930 m³/s por HU SCS tipo II, sedimentos (supuesto).
+- `datos/sitio.json` como fuente única del sitio; `geo_comun.py` reescrito (río del DEM, LT por la vía).
+- `calculos.py`: sitio nuevo, Qeco 15 %, Q100 adoptado, tope RER de 20 MW, optimización de Qd con costos por componente, Pelton vertical
+  multichorro, generador con 10 % de margen, 13.8/138 kV, perfil real del DEM.
+- `turbina_pelton.py`, `complementos.py` (LT 138 kV, AAAC 240, torres, PU-503 en el presupuesto), `mapas.py`, `planos_*.py` adaptados.
+- Generador: D calculado con L/τ = 1.5 (antes fijo en 1.8 m) → D = 4.21 m, J = 117 t·m², sin volante.
+- Vol. 05-C nuevo (`control.py`): modelo dinámico, PID de Hovey, isla, rechazo y regulación primaria; protecciones; SCADA.
+- Volúmenes 00–12 reescritos; Anexo B generado desde `requisitos.yaml` (`normativa/exportar_latex.py`).
+- Requisitos: 46 (0 NO CUMPLE, sin huecos de componentes). `ejecutar_todo.sh` recalcula todo.
+- Modelos 3D (`modelos_3d.py`): rodete, cuchara e inyector en STEP/STL; conjunto vertical en curso.
+
+**Bloqueos:** no se pudo instalar babel-spanish en el árbol de usuario (permiso denegado) → falta compilar los PDF.
+El repo original es de solo lectura para la cuenta del usuario → se sube a un fork propio.
+
+**Pendiente:** DXF, estructural, compilar, leer normas pendientes, validar con el docente el cambio de río.
