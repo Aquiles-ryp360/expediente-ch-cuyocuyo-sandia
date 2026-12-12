@@ -188,8 +188,9 @@ sitios del Vol. 01 usa su propio modelo de costos y no recoge el aumento de la b
 continúa en la rama `continuar-cierre`.
 
 **Hecho**
-- Carátulas para trabajo grupal: `comun/integrantes.tex` define hasta 4 integrantes (`\IntegranteUno` … `\IntegranteCuatro`)
-  y `\AutorCorto`. La carátula muestra "Integrantes:" y omite los vacíos. **Faltan los nombres de 3 integrantes.**
+- Carátulas para trabajo grupal: `comun/integrantes.tex` tiene los 5 integrantes en orden alfabético (Chaña Calizaya, Mamani
+  Galindo, Mayta Lampa, Ramos Yapo, Siguayro Coila), `\AutorCorto` para el encabezado y `\IntegrantesCorto` para el rótulo
+  "INTEGRANTES" de las láminas A3 (antes decía "ALUMNO" con un solo nombre).
 - Textos oficiales descargados a `normativa/textos/` (.pdf + .txt): CNE Suministro 2011, D.S. 014-2019-EM (RPAAE),
   RNE E.050 y E.060 (fuentes en `FUENTES.md`).
 - **Incumplimiento encontrado y corregido (NOR-ELEC-04):** la línea de 138 kV usaba 7.7 m al terreno. Con el CNE, Tabla 232-1
@@ -213,6 +214,6 @@ continúa en la rama `continuar-cierre`.
 **Archivos tocados:** `calc/{complementos,estructural}.py`, `resultados/valores{2,8}.tex`, `tab_normativa.tex`, Vols. 01, 06, 11,
 `comun/{integrantes.tex,estilo_expediente.sty}`, `normativa/{requisitos.yaml,MATRIZ_NORMATIVA.md,REPORTE_VERIFICACION.md,textos/}`.
 
-**Pendiente:** nombres de los integrantes; 14 normas (COES PR-20/PR-21, RESESATAE, LRH y su reglamento, ECA-agua, Ley ANP,
+**Pendiente:** 14 normas (COES PR-20/PR-21, RESESATAE, LRH y su reglamento, ECA-agua, Ley ANP,
 CIRA, Ley Forestal, LGM y los estándares IEC/IEEE, que son de pago y sólo se citan); 232.C.1.c (5 mA) e hipótesis de hielo
 (Regla 250); DXF de desarenador, canal, planta general y unifilar; recompilar los PDF con babel español.

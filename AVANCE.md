@@ -27,7 +27,7 @@
   de 4790 m). Faja de servidumbre de 20 m (Tabla 219).
 - **Categoría ambiental: EIA-sd** (Anexo 1 del D.S. 014-2019-EM), por la línea de más de 20 km.
 - Concreto (E.060) y estudio de suelos (E.050) verificados. Normas: **40 de 54 verificadas, 0 incumplimientos**.
-- Las carátulas ya dicen "Integrantes:" y admiten 4 nombres. **Cada uno debe poner su nombre en `comun/integrantes.tex`.**
+- Carátulas y rótulos de láminas con los **5 integrantes** (`comun/integrantes.tex`, orden alfabético). Revisen que su nombre esté bien escrito.
 
 ## Qué falta (se puede repartir)
 | Tarea | Detalle |

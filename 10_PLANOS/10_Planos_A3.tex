@@ -36,7 +36,8 @@
 \setlength{\parindent}{0pt}
 
 \newcommand{\Proyecto}{PEQUEÑA CENTRAL HIDROELÉCTRICA INAMBARI--LIMBANI (\PeMW~MW)}
-\newcommand{\Alumno}{DILMAR HUMBERTO SIGUAYRO COILA}
+\input{../comun/integrantes.tex}
+\newcommand{\Alumno}{\IntegrantesCorto}
 \newcommand{\Docente}{GREGORIO MEZA MAROCHO}
 \newcommand{\Fecha}{DICIEMBRE 2026}
 
@@ -83,8 +84,8 @@
   \draw[line width=0.4pt] ($(C0)+(70mm,0)$) -- ++(0,18mm);
   \draw[line width=0.4pt] ($(C0)+(122mm,0)$) -- ++(0,18mm);
   \draw[line width=0.6pt] ($(C0)+(168mm,0)$) -- ++(0,29mm);
-  \node[anchor=north west, font=\tiny] at ($(C0)+(1mm,17.6mm)$) {ALUMNO:};
-  \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(1mm,12.2mm)$) {\Alumno};
+  \node[anchor=north west, font=\tiny] at ($(C0)+(1mm,17.6mm)$) {INTEGRANTES:};
+  \node[anchor=west, font=\tiny\bfseries, text width=68mm, align=left, inner sep=0pt] at ($(C0)+(1.5mm,12.0mm)$) {\Alumno};
   \node[anchor=north west, font=\tiny] at ($(C0)+(71mm,17.6mm)$) {DOCENTE:};
   \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(71mm,12.2mm)$) {\Docente};
   \node[anchor=north west, font=\tiny] at ($(C0)+(123mm,17.6mm)$) {ESCALA:};
