@@ -1,4 +1,4 @@
-# Reglas del proyecto — PCH Cuyocuyo–Sandia
+# Reglas del proyecto — PCH Inambari–Limbani (antes Cuyocuyo–Sandia)
 
 Expediente técnico de una pequeña central hidroeléctrica (río Sandia, Puno, Perú). Idioma de trabajo: español.
 
@@ -20,11 +20,11 @@ Expediente técnico de una pequeña central hidroeléctrica (río Sandia, Puno, 
   exigencias en requisitos atómicos (procedimiento en `normativa/MATRIZ_NORMATIVA.md`).
 
 ## Datos
-- La serie `datos/caudales_diarios.csv` actual es SINTÉTICA; las coordenadas de obras actuales NO están
-  sobre el río. Sitio real, alternativas y cuencas: `14_GESTION/revision/FASE1_SITIO_2026-12-11.md`.
-  Hidrología real y comparación C/D: `14_GESTION/revision/FASE2_HIDROLOGIA_Y_CD_2026-12-11.md`; serie nueva en
-  `datos/caudales_diarios_fase2.csv` (modelada, sin aforos). Los volúmenes y `calculos.py` siguen con los datos viejos
-  hasta confirmar el sitio: no mezclar ambos.
+- Sitio vigente: río Inambari aguas abajo de Limbani (PCH Inambari–Limbani). `datos/sitio.json`
+  es la fuente única del sitio; `datos/caudales_diarios.csv` es el escenario medio que escribe `calc/hidrologia_inambari.py`
+  (modelada, sin aforos). `calculos.py`, los volúmenes 00–12 y los PDF ya usan el sitio Inambari.
+- Historia del cambio de sitio: `14_GESTION/revision/FASE1_SITIO_2026-12-11.md` y `FASE2_HIDROLOGIA_Y_CD_2026-12-11.md`
+  (esquema Cuyocuyo–Sandia descartado); `datos/caudales_diarios_fase2.csv` es del río Sandia y ya no se usa.
 - Resumen del avance para el equipo: `AVANCE.md`.
 - Barrido de todos los sitios posibles y elección: `14_GESTION/revision/FASE3_BARRIDO_Y_ELECCION_2026-12-11.md`
   (recomendado: río Inambari bajo, Limbani). Restricciones oficiales descargadas en `datos/ingemmet/`.

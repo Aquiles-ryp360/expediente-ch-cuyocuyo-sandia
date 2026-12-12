@@ -13,6 +13,7 @@
 4. **Conexión**: línea de 138 kV de 112.5 km hasta la SET Ananea (Electro Puno).
 
 ## Qué ya está hecho
+- **PDF recompilados** (12-dic): volúmenes 00–12, 05-B, 05-C, láminas A3 y `EXPEDIENTE_COMPLETO.pdf` (147 p.) con el sitio Inambari.
 - Volúmenes 00 a 12 reescritos al sitio nuevo; nuevo **Vol. 05-C de control y protecciones**, con simulación del regulador.
 - Turbina: 2 Pelton de **eje vertical** de 3 inyectores, 300 rpm, rodete de 1.94 m y 21 cucharas.
 - Generador de 12.5 MVA y 13.8 kV, dimensionado por Esson.
@@ -24,7 +25,6 @@
 ## Qué falta (se puede repartir)
 | Tarea | Detalle |
 |---|---|
-| Compilar los PDF | Instalar `texlive-langspanish` o usar Overleaf; los PDF del repo aún son de la versión anterior |
 | Planos CAD (DXF) | Casa de máquinas vertical, bocatoma, canal, desarenador, tubería, planta, unifilar |
 | Estructural | Estabilidad del barraje y de los muros; anclajes; casa de máquinas (E.030/E.060) |
 | Leer normas | 26 requisitos marcados "Por leer" (lista en `normativa/REPORTE_VERIFICACION.md`) |

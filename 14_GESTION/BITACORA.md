@@ -91,3 +91,27 @@ Después: hidrología fina del Inambari, pasar al flujo `calculos.py` y recompil
 El repo original es de solo lectura para la cuenta del usuario → se sube a un fork propio.
 
 **Pendiente:** DXF, estructural, compilar, leer normas pendientes, validar con el docente el cambio de río.
+
+## 2026-12-12 — Recompilación de los PDF (sitio Inambari)
+
+**Hecho**
+- TeX Live con `texlive-lang-spanish`; compilados con pdfLaTeX (latexmk, pasadas hasta estabilizar) los volúmenes 00–12,
+  05-B, 05-C, `10_Lista_de_Planos` y `10_Planos_A3`, con los resultados ya presentes en el repo (sin recalcular).
+- `EXPEDIENTE_COMPLETO.pdf` regenerado en el orden del índice: 00, 01, 02, 03, 04, 05, 05-B, 05-C, 06, 07, 08, 09,
+  10 lista, 10 láminas A3, 11, 12 → 147 páginas (antes 127, sin 05-C).
+- Vol. 05-C no compilaba: `control.py` emitía la macro `\Ct90` (los dígitos no valen en un nombre de macro). Renombrada a
+  `\CtNoventa` en `calc/control.py` y en el .tex; `valores7.tex` regenerado con `control.py` (mismos valores, solo cambia el nombre).
+- `comun/estilo_expediente.sty`: se declararon los caracteres Unicode −, Ω, Δ, φ y ≤ que escriben los scripts en las tablas.
+- `10_Planos_A3.tex`: el rótulo de las láminas decía "Cuyocuyo–Sandia"; ahora "Inambari–Limbani" y ubicación "Limbani – Sandia – Puno".
+- `CLAUDE.md`, `AVANCE.md` y `LEEME_PRIMERO.txt` actualizados al estado real (sitio Inambari, PDF al día).
+
+**Verificación:** 0 referencias rotas (??) y 0 figuras faltantes. Todas las carátulas y fichas dicen Inambari–Limbani;
+"Cuyocuyo" solo aparece donde se explica el descarte del sitio (Vols. 00, 01) y en la matriz normativa (Vol. 12).
+
+**Advertencias para corregir (cosméticas)**
+- Tildes dentro de subíndices en modo matemático (p. ej. `Q_{río}`): LaTeX descarta la tilde. Vols. 05 (líneas 118, 197, 322–326,
+  393, 405, 547, 563), 05-B (303) y 06 (90). Usar `Q_{\text{río}}`.
+- Líneas que se salen del margen (overfull): Vol. 05 (hasta 2.6 cm), 05-C (hasta 1.8 cm), 12 y 01 (menores).
+- La fecha de carátulas y láminas sigue en "Octubre de 2026" (`\Fecha` en el .sty y en `10_Planos_A3.tex`).
+
+**Pendiente:** DXF, estructural, normas por leer (sin cambios).

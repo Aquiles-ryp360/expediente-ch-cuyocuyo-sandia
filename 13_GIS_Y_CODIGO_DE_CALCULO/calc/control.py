@@ -86,7 +86,7 @@ n_max = b[:, 0].max(); put("CnMaxPct", (n_max - 1) * 100, 1); put("CnMax", n_max
 t3, c = simular(60, 0.002, lambda t: 0.8, conectado=True, f_red=lambda t: f0 - (0.3 if t >= 2 else 0.0))
 dP = (c[-1, 4] - c[0, 4]) * 100; dP_teo = 0.3 / f0 / bp * 100
 i90 = np.where(c[:, 4] - c[0, 4] >= 0.9 * (c[-1, 4] - c[0, 4]))[0]; t90 = t3[i90[0]] - 2 if len(i90) else float("nan")
-put("CdP", dP, 1); put("CdPteo", dP_teo, 1); put("Ct90", t90, 1)
+put("CdP", dP, 1); put("CdPteo", dP_teo, 1); put("CtNoventa", t90, 1)
 
 fig, ax = plt.subplots(1, 3, figsize=(13, 3.6))
 ax[0].plot(t1, f_a, color=AZ); ax[0].axhline(f0, color=GR, lw=.8, ls=":"); ax[0].set_title("a) +10 % de carga en isla"); ax[0].set_ylabel("Frecuencia (Hz)"); ax[0].set_xlabel("t (s)")
