@@ -13,6 +13,8 @@ calc/geo_comun.py                 Geometría común: eje referencial del río y 
 calc/mapas.py                     Planos de ubicación (PU-01) y planta general (PG-01), mapas A4.
 calc/planos_turbina.py            Láminas PT-01 (rodete + 3D), PT-02 (cuchara) y PT-03 (inyector) a escala.
 calc/planos_obras.py              Generador (método de Esson, inercia, volante), PM-01 y PH-01.
+calc/estructural.py               Vol. 05-D: barraje, muros, anclajes de la tubería y casa de máquinas
+                                  (estabilidad, E.030, puente grúa). Solo biblioteca estándar; escribe valores8.tex.
 resultados/                       Macros LaTeX (valores.tex ... valores4.tex, valores_mapa.tex), tablas tab_*.tex, resultados.json, Excel.
 figuras/                          Gráficos y láminas (PDF/PNG) usados en los volúmenes y en el Vol. 10.
 gis/                              PCH_Cuyocuyo_Sandia.kml (abrir en Google Earth) y .geojson (QGIS).
@@ -26,6 +28,7 @@ ORDEN DE EJECUCIÓN:
   python calc/mapas.py
   python calc/planos_turbina.py
   python calc/planos_obras.py
+  python calc/estructural.py   (después de calculos, turbina_pelton y planos_obras)
   -> recompilar los .tex de las carpetas 00 a 12 (incluido 10_PLANOS/10_Planos_A3.tex).
 
 FUENTES GIS: gis/base/FUENTES_GIS.txt (límites INEI vía peru-geojson, ANP SERNANP, Natural Earth).

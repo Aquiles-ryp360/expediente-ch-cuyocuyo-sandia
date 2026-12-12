@@ -399,13 +399,16 @@ requisitos:
   etapa: DISENO
   aplica_a: [bocatoma, camara_carga, casa_maquinas, anclajes]
   requisito: Diseño sismorresistente con el factor de zona del distrito.
-  criterio: "Z según anexo de zonificación para Cuyocuyo y Sandia (extraer)"
-  chequeo: ""
-  evidencia: ""
+  criterio: "Limbani (Sandia, Puno): zona 2, Z = 0.25; categoría A2 (generación de electricidad), U = 1.5"
+  chequeo: "V['EZ'] >= 0.25 and V['EU'] >= 1.5"
+  evidencia: "Vol. 05-D §1 (calc/estructural.py)"
   texto_oficial: ""
   cita: ""
   estado: PENDIENTE_TEXTO
-  nota: ""
+  nota: "2026-12-12: zona 2 para Limbani leída en la traducción al inglés de la E.030-2018 (IISEE, Anexo 2, provincia Sandia).
+    Tabla de Z, U = 1.5 para 'instalaciones de generación y transformación de electricidad' (A2) y art. 7.3 (estructuras
+    hidráulicas) leídos en la NT E.030 2026 publicada en gob.pe; el anexo de zonificación 2026 no se pudo leer completo.
+    Falta guardar el texto oficial en normativa/textos/ y confirmar la zona en el anexo vigente."
 
 - id: NOR-CIV-02
   norma: RNE-E060
@@ -414,9 +417,9 @@ requisitos:
   etapa: DISENO
   aplica_a: [bocatoma, canal, desarenador, camara_carga, casa_maquinas, anclajes]
   requisito: "Concreto armado en contacto con agua: resistencia mínima, recubrimiento y control de fisuración."
-  criterio: "Extraer"
+  criterio: "Adoptado (por verificar en el texto): f'c >= 28 MPa en obras en contacto con agua; recubrimiento 75 mm contra el terreno"
   chequeo: ""
-  evidencia: ""
+  evidencia: "Vol. 05-D §3 (muros) y §6 (materiales)"
   texto_oficial: ""
   cita: ""
   estado: PENDIENTE_TEXTO
@@ -722,6 +725,127 @@ requisitos:
   cita: ""
   estado: PENDIENTE_TEXTO
   nota: ""
+
+# ------------------------------- ESTABILIDAD ESTRUCTURAL (Vol. 05-D, calc/estructural.py) -----
+- id: NOR-CIV-04
+  norma: RNE-E030
+  articulo: "Art. 34.2 (fuerza cortante en la base)"
+  tipo: NORMA_TECNICA
+  etapa: DISENO
+  aplica_a: [casa_maquinas]
+  requisito: En el análisis estático, el cociente C/R no debe ser menor que 0.11.
+  criterio: "C/R >= 0.11"
+  chequeo: "V['ECR'] >= 0.11"
+  evidencia: "Vol. 05-D §5"
+  texto_oficial: ""
+  cita: ""
+  estado: PENDIENTE_TEXTO
+  nota: "Leído en la NT E.030 2026 (gob.pe) el 2026-12-12; falta guardar el texto en normativa/textos/."
+
+- id: CT-EST-01
+  norma: CRIT-PCH
+  articulo: "Estabilidad de presas de gravedad pequeñas (USBR, Design of Small Dams)"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [bocatoma]
+  requisito: El barraje debe ser estable al volteo y al deslizamiento, con la resultante en el núcleo y presiones admisibles, en los casos normal, avenida Q100 y sismo.
+  criterio: "FSV >= 1.5 / 1.2 / 1.1; FSD >= 1.5 / 1.3 / 1.1; |e| <= b/6 (normal), b/4 (avenida, sismo); q <= q_adm (x 4/3 en casos eventuales)"
+  chequeo: "V['EbFSVnormal'] >= 1.5 and V['EbFSVavenida'] >= 1.2 and V['EbFSVsismo'] >= 1.1 and V['EbFSDnormal'] >= 1.5 and V['EbFSDavenida'] >= 1.3 and V['EbFSDsismo'] >= 1.1 and V['Ebenormal'] <= V['Ebelimnormal'] and V['Ebeavenida'] <= V['Ebelimavenida'] and V['Ebesismo'] <= V['Ebelimsismo'] and V['Ebsmaxnormal'] <= V['Eqadmb']"
+  evidencia: "Vol. 05-D §2"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Parámetros de cimentación supuestos (sin EMS). En avenida el deslizamiento depende del empuje pasivo del dentellón aguas abajo."
+
+- id: CT-EST-02
+  norma: CRIT-PCH
+  articulo: "Tubificación: criterio de Lane (recorrido ponderado)"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [bocatoma]
+  requisito: El recorrido de filtración ponderado bajo el barraje y la poza debe ser mayor que C_w por la máxima diferencia de carga.
+  criterio: "L_w = Σ L_v + Σ L_h / 3 >= C_w · ΔH (C_w = 3.0, grava gruesa con bolones)"
+  chequeo: "V['ELw'] >= V['ELwreq']"
+  evidencia: "Vol. 05-D §2"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "C_w supuesto por tipo de material; confirmar granulometría con el EMS."
+
+- id: CT-EST-03
+  norma: CRIT-PCH
+  articulo: "Muros de contención en voladizo"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [bocatoma]
+  requisito: Los muros de encauzamiento deben ser estables al volteo y al deslizamiento en los casos estático, sísmico (Mononobe-Okabe) y de desembalse rápido.
+  criterio: "FSV >= 2.0 / 1.5 / 1.5; FSD >= 1.5 / 1.25 / 1.25"
+  chequeo: "V['EmFSVestatico'] >= 2.0 and V['EmFSDestatico'] >= 1.5 and V['EmFSVsismo'] >= 1.5 and V['EmFSDsismo'] >= 1.25 and V['EmFSVdesembalse'] >= 1.5 and V['EmFSDdesembalse'] >= 1.25"
+  evidencia: "Vol. 05-D §3"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: ""
+
+- id: CT-EST-04
+  norma: CRIT-PCH
+  articulo: "Bloques de anclaje de tuberías forzadas (ESHA, Mosonyi)"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [anclajes, tuberia]
+  requisito: Cada bloque de anclaje debe resistir el deslizamiento con la resultante en el núcleo central y presión admisible en el terreno.
+  criterio: "FSD >= 1.5 (estático) y 1.2 (sismo); e <= a/6; q <= q_adm"
+  chequeo: "V['EancFSDmin'] >= 1.5 and V['EancFSDsmin'] >= 1.2 and V['Eancsmax'] <= V['Equlad'] and V['EanceOK'] == 'SI'"
+  evidencia: "Vol. 05-D §4"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Reemplaza el volumen único de anclaje del Vol. 05 (codo supuesto de 15°) por 4 bloques en el perfil real de 37°."
+
+- id: CT-EST-05
+  norma: CRIT-PCH
+  articulo: "Flotación de estructuras enterradas"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [casa_maquinas, descarga]
+  requisito: La subestructura de la casa de máquinas no debe flotar con el nivel máximo de aguas abajo (NAME de la descarga).
+  criterio: "FS = peso permanente / subpresión >= 1.30"
+  chequeo: "V['EFSflot'] >= 1.30"
+  evidencia: "Vol. 05-D §5"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: ""
+
+- id: CT-EST-06
+  norma: CRIT-PCH
+  articulo: "Cimentación de máquinas rotativas"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [casa_maquinas, turbina, generador]
+  requisito: El bloque de cada unidad debe pesar al menos 3 veces la máquina y su frecuencia natural debe alejarse al menos 20 % de la de operación y de la de embalamiento.
+  criterio: "m_bloque / m_maquina >= 3; |f_n - f| / f >= 0.20"
+  chequeo: "V['Eratio'] >= 3 and V['Esepop'] >= 20 and V['Esepemb'] >= 20"
+  evidencia: "Vol. 05-D §5"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Rigidez del suelo con V_s supuesta (sin EMS)."
+
+- id: CT-EST-07
+  norma: CRIT-PCH
+  articulo: "Puente grúa de la casa de máquinas"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [casa_maquinas, generador]
+  requisito: La capacidad del puente grúa debe superar en 15 % la pieza más pesada a izar (rotor del generador).
+  criterio: "Capacidad >= 1.15 m_rotor"
+  chequeo: "V['Ecapg'] >= V['Ecapreq']"
+  evidencia: "Vol. 05-D §5"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "La lámina PM-01 dice 20 t (horizontal, versión anterior): corregir a 50 t en el plano DXF de la casa de máquinas vertical."
 
 # Componentes válidos para 'aplica_a':
 # proyecto, hidrologia, bocatoma, desarenador, canal, camara_carga, tuberia, anclajes, casa_maquinas,

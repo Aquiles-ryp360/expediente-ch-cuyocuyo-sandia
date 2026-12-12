@@ -1,0 +1,57 @@
+# Plan de cierre del expediente — PCH Inambari–Limbani
+
+> Entrega al Ing. Gregorio Meza Marocho: **sábado 19 de diciembre de 2026** (fecha fijada del curso).
+> Plan armado el 12-dic-2026. Contenido congelado el **jueves 17 a las 20:00**; el viernes 18 es solo para compilar y
+> revisar, y el sábado 19 queda de margen.
+
+## 1. Qué falta
+
+| # | Tarea | Depende de | Volumen | Estado |
+|---|---|---|---|---|
+| 1 | Cálculo estructural (F10): barraje, muros, anclajes, casa de máquinas | — | 05-D | 🟡 en PR, falta revisar y compilar |
+| 2 | Planos CAD en DXF (F9): bocatoma, desarenador, canal, tubería con anclajes, casa de máquinas vertical, planta general, unifilar | 1 (medidas) | 10 | ⏳ |
+| 3 | Actualizar metrados y presupuesto con las cantidades del 05-D (anclajes 440 m³ en vez de 243, muros, barraje, poza) | 1 | 07, 08 | ⏳ |
+| 4 | Leer los 27 requisitos "Por leer" y guardar los textos oficiales | — | 12 | ⏳ |
+| 5 | Forma: tildes en subíndices (`Q_{río}` → `Q_{\text{río}}`) en Vols. 05, 05-B y 06; líneas fuera de margen en 05 y 05-C; fecha "Octubre de 2026" → "Diciembre de 2026" en carátulas y láminas | — | varios | ⏳ |
+| 6 | Carátulas con los nombres de los 4 integrantes (hoy solo figura un estudiante en `\Autor`) | decisión del equipo | todos | ⏳ |
+| 7 | Integración: Vol. 05-D en el índice del Vol. 00 y en `EXPEDIENTE_COMPLETO.pdf`, recompilar todo, revisión cruzada | 1–6 | todos | ⏳ |
+
+**Orden:** el estructural va antes que los planos, porque los planos usan sus medidas. Las normas y la forma no dependen de
+nada y se hacen en paralelo desde el primer día.
+
+## 2. Reparto sugerido (4 personas)
+
+| Integrante | Responsabilidad | Entregables |
+|---|---|---|
+| **A — Renzo (coordinación)** | Revisar y aprobar el Vol. 05-D; tareas 3, 6 y 7; revisión final | PR del estructural fusionado; Vols. 07 y 08 actualizados; expediente completo |
+| **B — Planos de obras de toma** | DXF de bocatoma (barraje, dentellones, poza, muros), desarenador y canal, con las medidas del 05-D y del 05 | 3 láminas DXF + PDF A3 |
+| **C — Planos de casa de máquinas y tubería** | DXF de la casa de máquinas vertical (34 × 15 m, grúa de 50 t, bloques de 7.0 × 7.0 m), perfil de la tubería con los 4 anclajes, planta general y unifilar 13.8/138 kV | 4 láminas DXF + PDF A3 |
+| **D — Normas y forma** | Tareas 4 y 5: leer las normas pendientes (empezar por E.030, E.060, E.050, CNE-S), guardar los textos en `normativa/textos/`, pasar cada uno a VERIFICADO con su cita; corregir tildes, márgenes y fechas | `requisitos.yaml` con citas; volúmenes sin advertencias de forma |
+
+Cada uno trabaja en su propia rama y abre un PR. Quien abre el PR no lo fusiona: lo revisa otro integrante.
+Los números salen solo de `13_GIS_Y_CODIGO_DE_CALCULO/calc/*.py` (regla de `CLAUDE.md`); en los planos se usan las medidas de
+`resultados/estructural.json` y `resultados/resultados.json`.
+
+## 3. Calendario
+
+| Día | A — Renzo | B — Obras de toma | C — Casa de máquinas y tubería | D — Normas y forma |
+|---|---|---|---|---|
+| **Sáb 12** | Revisar el 05-D y los supuestos del terreno; fusionar el PR | Definir formato de lámina y rótulo UNA (con A) | Definir formato de lámina (con A) | E.030 y E.060: citas y zona sísmica de Limbani en el anexo vigente |
+| **Dom 13** | Metrados (Vol. 07) con el 05-D | DXF bocatoma | DXF casa de máquinas vertical | E.050, CNE-S (Tabla 232-1) |
+| **Lun 14** | Presupuesto (Vol. 08); revisar que el VAN/TIR siga bien | DXF desarenador | DXF perfil de tubería con anclajes | D.L. 1002, COES PR-20, RPAAE |
+| **Mar 15** | Nombres en carátulas; Vol. 00 con el 05-D en el índice | DXF canal | DXF planta general | Leyes 29785 y 29763, Ley General de Minería |
+| **Mié 16** | Revisar PR de B y C | Láminas a PDF A3 en el Vol. 10 | Unifilar 13.8/138 kV; láminas a PDF A3 | Tildes, márgenes y fecha "Diciembre de 2026" |
+| **Jue 17** | **Congelar a las 20:00**; recompilar todo y armar `EXPEDIENTE_COMPLETO.pdf` | Revisar el Vol. 05-D contra sus planos | Revisar el Vol. 10 completo | Correr `verificar_normativa.py`; Anexo B del Vol. 12 |
+| **Vie 18** | Compilación final; impresión si se entrega en papel | Revisión cruzada: Vols. 01–04 | Revisión cruzada: Vols. 05–06 | Revisión cruzada: Vols. 07–12 |
+| **Sáb 19** | **Entrega** (margen para imprevistos) | | | |
+
+## 4. Reglas para no fallar la fecha
+1. Después del jueves 17 a las 20:00 solo se corrigen errores; no se agrega contenido nuevo.
+2. Cada PR debe compilar su volumen sin errores y dejar `verificar_normativa.py` con 0 NO CUMPLE.
+3. Si una tarea se atrasa más de un día, se avisa en el grupo y A la reasigna.
+4. Lo que no esté verificado en campo (geotecnia, aforos, topografía) se declara como supuesto o modelado; no se inventan datos.
+
+## 5. Decisiones que tiene que tomar el equipo
+- Formato de los planos: DXF + PDF A3 (propuesto), o A1 con rótulo de la UNA.
+- Nombres y orden de los 4 integrantes en las carátulas.
+- Si la entrega es solo en PDF o también impresa (si es impresa, imprimir el viernes 18).

@@ -1,0 +1,283 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores2.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores3.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores4.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores8.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Cálculo estructural}
+\renewcommand{\VolNum}{05-D}
+
+\begin{document}
+\Caratula{VOLUMEN 05-D}{CÁLCULO ESTRUCTURAL DE LAS OBRAS CIVILES}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{OBJETIVO, ALCANCE Y LIMITACIONES}
+Este volumen verifica la estabilidad y predimensiona las estructuras de concreto de la central:
+\begin{itemize}[nosep]
+\item barraje (azud) de la bocatoma y su poza disipadora;
+\item muros de encauzamiento de la bocatoma;
+\item bloques de anclaje de la tubería forzada;
+\item casa de máquinas de eje vertical: puente grúa, viga carrilera, fuerza sísmica, flotación y bloques de las unidades.
+\end{itemize}
+Todos los valores salen de \texttt{calc/estructural.py} (Vol.~13), que lee los resultados hidráulicos y electromecánicos de
+los Vols.~05 y 05-B. La verificación normativa automática está en el Anexo~B del Vol.~12 (requisitos NOR-CIV y CT-EST).
+
+\begin{nota}
+\textbf{No hay estudio de mecánica de suelos (EMS).} La norma E.050 exige un EMS para cimentar (requisito NOR-CIV-03, Vol.~11).
+Los parámetros del terreno de la Tabla~\ref{tab:sup} son \textbf{supuestos de gabinete} por tipo de material, elegidos del lado
+conservador. Este volumen es un \textbf{predimensionamiento}: antes de construir se debe repetir el cálculo con los valores del
+EMS, en especial cerca de la casa de máquinas, donde la geología regional muestra una falla inferida.
+\end{nota}
+
+\subsection{Normas y criterios}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\textbf{Tema} & \textbf{Referencia}\\
+\midrule
+Acción sísmica & RNE E.030 Diseño sismorresistente (zonificación, categoría, suelo, cortante basal)\\
+Concreto armado & RNE E.060 (combinaciones de carga, flexión, cuantía mínima y recubrimientos; texto por verificar, Vol.~12)\\
+Suelos & RNE E.050 (EMS pendiente)\\
+Barraje & USBR, \emph{Design of Small Dams}: estabilidad de presas de gravedad; criterio de Lane para tubificación\\
+Muros & Rankine y Mononobe-Okabe (empuje sísmico)\\
+Anclajes & ESHA, \emph{Guide on how to develop a small hydropower plant}; Mosonyi, \emph{Water Power Development}\\
+Puente grúa & Impactos de ASCE 7 (25~\% vertical, 20~\% lateral, 10~\% longitudinal); acero A36\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Parámetros supuestos del terreno y materiales}
+\begin{table}[H]
+\centering\small
+\caption{Supuestos geotécnicos y de materiales (reemplazar con el EMS)}\label{tab:sup}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{4.6cm}L@{}}
+\toprule
+\textbf{Elemento} & \textbf{Material supuesto} & \textbf{Parámetros}\\
+\midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_e_supuestos.tex}
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{PARÁMETROS SÍSMICOS}
+El distrito de Limbani (provincia de Sandia) está en la \textbf{zona sísmica 2}. La central es una instalación de generación
+de electricidad, de categoría A2 (edificación esencial). El perfil de suelo se supone S2 mientras no haya EMS.
+\begin{table}[H]
+\centering\small
+\caption{Parámetros sísmicos del proyecto}
+\begin{tabularx}{\textwidth}{@{}p{6.6cm}cL@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Fuente}\\
+\midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_e_sismo.tex}
+\end{tabularx}
+\end{table}
+La E.030 no trae un procedimiento propio para estructuras hidráulicas: su artículo~7.3 pide que el proyectista sustente sus
+valores con normas internacionales, usando $Z$ y $S$ afectados por la importancia de la obra. Por eso se adopta un
+coeficiente pseudoestático $k_h=ZUS/2$ = \Ekhrig{} para las estructuras rígidas y $k_h=0.5\,ZS$ = \Ekhmuro{} para los muros,
+que pueden desplazarse algo sin perder su función.
+
+% =====================================================================
+\section{BARRAJE}
+\subsection{Geometría}
+El barraje tiene \Pbarr~m de altura sobre el lecho y descarga la avenida de diseño $Q_{100}$ = \QcienV~\mtres{} con una carga
+$H_d$ = \Hd~m (Vol.~05). Para la estabilidad se usa una sección equivalente trapecial con el paramento aguas arriba vertical:
+\begin{itemize}[nosep]
+\item empotramiento bajo el lecho $d_f$ = \Edf~m, altura total del cuerpo $H$ = \EHcuerpo~m;
+\item ancho de cresta equivalente (perfil Creager macizo) \Ecres~m y base $b$ = \Ebbase~m;
+\item dentellones de \Edu~m (aguas arriba) y \Edd~m (aguas abajo) de profundidad;
+\item poza disipadora de \Lpoza~m de largo, separada del cuerpo por una junta con sello de PVC.
+\end{itemize}
+El script busca la sección más pequeña que cumple todos los criterios a la vez.
+
+\subsection{Cargas y casos}
+\begin{description}[nosep,leftmargin=0.4cm]
+\item[Normal:] agua a la cota de la cresta, sedimento sumergido hasta la cresta (empuje activo, $K_a$ = \EKas), nivel freático
+en el lecho aguas abajo.
+\item[Avenida $Q_{100}$:] lámina $H_d$ sobre la cresta, tirante $y_1$ = \yuno~m al pie (resalto en la poza), peso del agua sobre
+el paramento y empuje del agua de aguas abajo.
+\item[Sismo:] caso normal más la inercia del cuerpo ($k_h W$) y la presión hidrodinámica de Westergaard
+$P_e=\tfrac{7}{12}k_h\gamma_w H^2$ a $0.4H$.
+\end{description}
+La subpresión se calcula con el método de Lane: la carga se pierde a lo largo del recorrido ponderado de filtración.
+La resistencia al deslizamiento incluye el 50~\% del empuje pasivo del aluvión sobre el dentellón aguas abajo
+($K_p$ = \EKp, $E_p$ = \EPpas~kN/m).
+
+\subsection{Resultados}
+\begin{table}[H]
+\centering\small
+\caption{Estabilidad del barraje por metro de ancho (fuerzas en kN/m, presiones en kPa)}
+\begin{tabularx}{\textwidth}{@{}Lccccccc@{}}
+\toprule
+\textbf{Caso} & $\Sigma V$ & $\Sigma H$ & $U$ & \textbf{FSV} & \textbf{FSD (sin pasivo)} & $|e|$ / límite & $q_{max}$ / $q_{adm}$\\
+\midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_e_barraje.tex}
+\end{tabularx}
+\end{table}
+Criterios: FSV $\geq$ 1.5 / 1.2 / 1.1 y FSD $\geq$ 1.5 / 1.3 / 1.1 para los casos normal / avenida / sismo; resultante en el
+tercio central en el caso normal y en la mitad central en los casos eventuales; presión admisible aumentada en un tercio en los
+casos eventuales.
+
+\begin{nota}
+En la avenida, sin el empuje pasivo del dentellón el factor de deslizamiento baja a menos de 1. La estabilidad depende de que el
+dentellón aguas abajo quede bien empotrado en el aluvión denso. El EMS debe confirmar el ángulo de fricción y que no haya
+socavación bajo la poza.
+\end{nota}
+
+\subsection{Tubificación (Lane)}
+\[
+L_w=\Sigma L_v+\frac{\Sigma L_h}{3}=\ELw\ \text{m}\ \geq\ C_w\,\Delta H_{max}=\ELane\times\EdHmax=\ELwreq\ \text{m}
+\]
+
+\subsection{Espesor de la poza}
+Con la subpresión residual $h'$ al inicio de la poza (sobre el nivel de aguas abajo) y la densidad relativa del concreto
+$G$ = 2.40, el espesor por el criterio de Bligh con factor de seguridad 4/3 es
+\[
+e\geq\frac{4}{3}\,\frac{h'}{G-1}\ \Rightarrow\ e=\boxed{\Eepoza\ \text{m}}
+\]
+Se recomienda colocar drenes (lloraderos con filtro) en la mitad final de la poza: reducen la subpresión y permiten bajar el
+espesor cuando se tenga el EMS.
+
+% =====================================================================
+\section{MUROS DE ENCAUZAMIENTO}
+\subsection{Geometría}
+Los muros protegen las márgenes en la bocatoma. Su corona queda \EBLm~m sobre la avenida y su cimentación \EDfm~m bajo el lecho,
+lo que da una altura total $H$ = \EHm~m. Son muros en voladizo de concreto armado:
+\begin{itemize}[nosep]
+\item pantalla de \Etcor~m en la corona y \Etbase~m en la base;
+\item zapata de \EBz~m de ancho y \Ehz~m de espesor, con punta de \Epunta~m.
+\end{itemize}
+
+\subsection{Empujes}
+Relleno granular con $\phi$ = \Ephir°: $K_a$ = \EKa{} (Rankine). En sismo, $K_{AE}$ = \EKae{} (Mononobe-Okabe, $k_h$ = \Ekhmuro,
+$k_v=0$), con el incremento dinámico aplicado a $0.6H$. En el desembalse rápido el río baja y el relleno queda saturado
+hasta media altura.
+
+\subsection{Resultados}
+\begin{table}[H]
+\centering\small
+\caption{Estabilidad del muro de encauzamiento por metro (empuje en kN/m, presiones en kPa)}
+\begin{tabularx}{\textwidth}{@{}Lcccc@{}}
+\toprule
+\textbf{Caso} & \textbf{Empuje} & \textbf{FSV} & \textbf{FSD} & $q_{max}$ / $q_{adm}$\\
+\midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_e_muro.tex}
+\end{tabularx}
+\end{table}
+
+\subsection{Acero de la pantalla}
+El momento último en la base de la pantalla es el mayor entre $1.7$ veces el del empuje estático y la combinación sísmica
+($1.25$ estático $+$ $1.0$ incremento dinámico): $M_u$ = \EMu~kN$\cdot$m/m. Con $f'_c$ = 28~MPa, $f_y$ = 420~MPa,
+recubrimiento de 75~mm y $\phi$ = 0.9:
+\[
+A_s=\EAs\ \text{cm}^2/\text{m}\ \ (A_{s,min}=0.0018\,b\,h=\EAsmin\ \text{cm}^2/\text{m})\ \Rightarrow\ \boxed{\varnothing\,1''\ @\ \Esuno\ \text{cm}}
+\]
+en la cara del relleno. El acero se puede cortar a media altura, donde el momento baja a la octava parte.
+
+% =====================================================================
+\section{BLOQUES DE ANCLAJE DE LA TUBERÍA FORZADA}
+\subsection{Disposición}
+La tubería baja en línea recta desde la cámara de carga hasta la casa de máquinas, con una inclinación de \Ealfa°. Se colocan
+cuatro bloques: A1 en el codo superior, A2 y A3 intermedios cada \Esanc~m y A4 en el codo inferior, antes de la casa de
+máquinas. Hay una junta de dilatación inmediatamente aguas abajo de cada bloque.
+
+\subsection{Fuerzas consideradas}
+\begin{itemize}[nosep]
+\item Presión en los codos con el golpe de ariete (Vol.~05): $\vec F=p\,A\,(\hat u_{entrada}-\hat u_{salida})$, más la cantidad de
+movimiento $\rho Q V$ en la misma dirección.
+\item Componente axial del peso del acero del tramo aguas arriba. El peso del agua a lo largo del eje no carga el tubo:
+lo equilibra el aumento de presión y llega a los codos.
+\item Fricción en las silletas: $\mu$ = \Emuap{} sobre el peso normal del tubo lleno.
+\item Fricción de la empaquetadura de la junta (\Efjunta~kN/m de perímetro) y presión sobre el borde del tubo en la junta.
+\item Sismo: $k_h W$ del bloque (\Ekhrig).
+\end{itemize}
+Cada bloque se agranda en pasos de 0.5~m hasta cumplir FSD $\geq$ 1.5 (estático) y 1.2 (sismo), excentricidad dentro del
+núcleo central y presión menor que la admisible (\Equlad~kPa, supuesta). Coeficiente de fricción bloque-terreno \Emulad.
+
+\begin{table}[H]
+\centering\small
+\caption{Bloques de anclaje ($s$: distancia desde la cámara de carga; $F_x$ positiva hacia aguas abajo, $F_y$ negativa hacia abajo)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+\textbf{Bloque} & $s$ (m) & Cota & $p$ (MPa) & $F_x$ (kN) & $F_y$ (kN) & Dimensiones (m) & $V$ (m$^3$) & FSD est./sis. & $e$ / $a/6$ & $q$ (kPa)\\
+\midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_e_anclajes.tex}
+\end{tabular}}
+\end{table}
+El volumen total de concreto de los anclajes es \EVancTot~m$^3$. El Vol.~05 estimaba \EVancAnt~m$^3$ para un solo bloque con un
+codo supuesto de 15°: el metrado del Vol.~07 debe usar el valor de este volumen.
+
+% =====================================================================
+\section{CASA DE MÁQUINAS DE EJE VERTICAL}
+\subsection{Disposición}
+Las dos unidades Pelton de eje vertical tienen el generador encima de la turbina. La separación entre ejes es el diámetro de
+la carcasa del generador más 3~m de pasillo: \Esepu~m. La nave mide \ELcm~$\times$~\EBcm~m (interior), con el área de montaje
+en un extremo y la sala de control en el otro.
+
+\subsection{Resumen de resultados}
+\begin{table}[H]
+\centering\small
+\caption{Casa de máquinas: resultados principales}
+\begin{tabularx}{\textwidth}{@{}Lp{3.6cm}p{5.2cm}@{}}
+\toprule
+\textbf{Concepto} & \textbf{Valor} & \textbf{Criterio}\\
+\midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_e_casa.tex}
+\end{tabularx}
+\end{table}
+
+\subsection{Puente grúa}
+La pieza más pesada es el rotor del generador, de \Emrotor~t (Vol.~05-B). Con un 15~\% de margen para el balancín y los
+accesorios se necesitan \Ecapreq~t, así que se adopta un puente grúa de \textbf{\Ecapg~t} con luz de \Eluzg~m. Se suponen pesos de
+catálogo de \Ewpuente~t para el puente y \Ewcarro~t para el carro. La carga por rueda sin impacto es \EPrueda~kN.
+La viga carrilera, de \ELv~m de luz entre pórticos, necesita $Z_x\geq$ \EZx~cm$^3$ e $I_x\geq$ \EIx~cm$^4$ (flecha $L/600$):
+se resuelve con una viga armada de alma llena de unos 1.0~m de peralte.
+
+\begin{nota}
+La lámina PM-01 actual muestra la casa de máquinas horizontal anterior con un puente grúa de 20~t. Esa capacidad no alcanza
+para el rotor del generador vertical. El plano DXF de la casa de máquinas vertical (F9) debe usar las dimensiones y la grúa de
+\Ecapg~t de este volumen.
+\end{nota}
+
+\subsection{Fuerza sísmica (análisis estático E.030)}
+Pórticos de concreto armado, regulares: $R=R_0$ = \ER. Con $h_n$ = \Ehn~m y $C_T$ = \ECT, el período es $T=h_n/C_T$ =
+\ETper~s $\leq T_P$, por lo que $C$ = \EC. El peso sísmico incluye la cubierta, las columnas, las vigas carrileras, el
+cerramiento, el puente grúa y el 50~\% de la carga viva de techo (categoría A): $P$ = \EP~kN.
+\[
+V=\frac{Z\,U\,C\,S}{R}\,P=\EVcoef\,P=\boxed{\EVbas\ \text{kN}},\qquad \frac{C}{R}=\ECR\geq0.11
+\]
+
+\subsection{Flotación y presión en el terreno}
+El foso de descarga tiene su losa de fondo en la cota \EZfondo~m s.n.m. Con el NAME de la descarga la subpresión actúa con
+\EhSub~m de carga. El peso permanente de la subestructura, de los bloques de las unidades, de las máquinas y de la
+superestructura da un factor de seguridad a la flotación de \EFSflot{} ($\geq$ 1.30). La presión media en el terreno es
+\Eqcm~kPa, menor que la admisible supuesta de \Eqadmcm~kPa.
+
+\subsection{Bloque de cada unidad}
+Cada grupo (generador, rodete, carcasa, inyectores y válvula) pesa unas \Emmaq~t. El bloque de concreto de
+\Eablk~$\times$~\Eablk~$\times$~\Ehblk~m pesa \Emblk~t, \Eratio{} veces la máquina ($\geq$ 3). Con $V_s$ = \EVsuelo~m/s
+supuesta, el módulo de corte del suelo es \EGsh~MPa y la rigidez vertical (Lysmer) \Ekz~MN/m. La frecuencia natural vertical es
+\Efz~Hz, lejos de la de operación (\Efop~Hz) y de la de embalamiento (\Efemb~Hz), con separaciones de \Esepop~\% y
+\Esepemb~\%.
+
+% =====================================================================
+\section{CONCLUSIONES}
+\begin{enumerate}[nosep]
+\item Con los supuestos del terreno adoptados, todas las estructuras cumplen los criterios de estabilidad. La matriz normativa
+del Vol.~12 queda sin incumplimientos (requisitos CT-EST-01 a 07, NOR-CIV-01 y 04).
+\item El barraje es bajo, pero la avenida pasa con una lámina de \Hd~m. Por eso manda la subpresión y la estabilidad depende de
+los dentellones de \Edu~m y de una poza gruesa (\Eepoza~m).
+\item Los muros de encauzamiento resultan altos (\EHm~m) porque deben contener la avenida de \QcienV~\mtres.
+\item Los cuatro anclajes suman \EVancTot~m$^3$ de concreto. El metrado del Vol.~07 debe actualizarse con este valor.
+\item La casa de máquinas vertical necesita un puente grúa de \Ecapg~t, no de 20~t como dice la lámina PM-01 anterior.
+\item Todo el volumen debe recalcularse con los parámetros del EMS. Mientras tanto es un predimensionamiento.
+\end{enumerate}
+
+\end{document}

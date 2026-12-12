@@ -115,3 +115,35 @@ El repo original es de solo lectura para la cuenta del usuario → se sube a un 
 - La fecha de carátulas y láminas sigue en "Octubre de 2026" (`\Fecha` en el .sty y en `10_Planos_A3.tex`).
 
 **Pendiente:** DXF, estructural, normas por leer (sin cambios).
+
+## 2026-12-12 — F10 cálculo estructural (predimensionamiento) y plan de cierre
+
+**Hecho**
+- `14_GESTION/PLAN_CIERRE.md`: tareas pendientes, orden (estructural antes que CAD; normas y forma en paralelo), reparto
+  sugerido entre los 4 integrantes y calendario hasta la entrega del sábado 19-dic-2026 (contenido congelado el jueves 17, 20:00).
+- `calc/estructural.py` (nuevo, solo biblioteca estándar): parámetros sísmicos E.030 (Limbani zona 2, Z = 0.25; U = 1.5,
+  categoría A2), barraje de gravedad (volteo, deslizamiento, presiones, Lane, losa de la poza por Bligh) en operación normal,
+  avenida de 100 años y sismo; muros de encauzamiento (Rankine y Mononobe–Okabe, acero por E.060); los 4 anclajes de la
+  tubería en su perfil real; casa de máquinas (puente grúa, cortante basal, flotación, bloque de cimentación de cada grupo).
+  Escribe `resultados/valores8.tex`, `tab_e_*.tex` y `estructural.json`. Agregado a `ejecutar_todo.sh` y `LEEME.txt`.
+- `05_CALCULOS_JUSTIFICATIVOS/05D_Calculo_Estructural.tex`: Vol. 05-D con supuestos, métodos, resultados y conclusiones.
+  El Vol. 05 remite al 05-D en la sección de anclajes.
+- `normativa/requisitos.yaml`: NOR-CIV-01 y 02 con criterio y evidencia; nuevos NOR-CIV-04 (E.030 art. 34.2, C/R ≥ 0.11)
+  y CT-EST-01…07 (chequeos del 05-D). `verificar_normativa.py`: 54 requisitos, 0 NO CUMPLE, 0 errores
+  (27 verificados, 27 por leer). `tab_normativa.tex` regenerada.
+
+**Supuestos (no hay estudio de mecánica de suelos):** aluvión en la bocatoma (γ 21 kN/m³, φ 35°, q_adm 300 kPa,
+C_Lane 3.0), roca meteorizada en la ladera y la casa (q_adm 300 y 250 kPa), concreto f'c 28 MPa, acero fy 420 MPa.
+Todos declarados en la tabla de supuestos del 05-D; se reemplazan por el EMS cuando exista.
+
+**Hallazgos que cambian otros volúmenes**
+- Los anclajes suman 440 m³ de concreto (el Vol. 05 y los metrados usaban 243 m³ de un solo bloque): actualizar Vols. 07 y 08.
+- El rotor pesa 38.1 t: el puente grúa debe ser de 50 t; la lámina PM-01 todavía muestra 20 t y la casa horizontal.
+- En la avenida, el deslizamiento del barraje cumple gracias al empuje pasivo del dentellón de aguas abajo (sin él, FS = 0.54).
+- Muros de 10.8 m de alto y losa de la poza de 2.3 m: revisar en los planos de la bocatoma.
+
+**Compilación:** Vol. 05-D compilado con pdfLaTeX (TeX Live de Ubuntu con `texlive-lang-spanish`): 10 páginas, sin errores
+ni líneas fuera de margen. Se corrigió `comun/estilo_expediente.sty`: el título de las cajas "Nota" y "Criterio de diseño"
+salía en blanco sobre blanco (invisible); ahora es negro. Los demás volúmenes toman la corrección al recompilarlos.
+
+**Pendiente:** agregar el 05-D al índice del Vol. 00 y a `EXPEDIENTE_COMPLETO.pdf`; resto según `PLAN_CIERRE.md`.
