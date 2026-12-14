@@ -65,8 +65,13 @@ def simular(t_fin, dt, carga, conectado=False, rechazo_t=None, f_red=None):
         defl_on = w > 1.02 or (rech and y > 2 * Y_VACIO and w > 1.0)
         xd = min(1.0, xd + dt / Tdefl) if defl_on else max(0.0, xd - dt / 8.0)
         # columna de agua (Pelton: q = y sqrt(h))
-        h = (q / max(y, 1e-3)) ** 2 if y > 1e-3 else 2.0
-        q += (1 - h) / Tw * dt; q = max(q, 0.0)
+        # paso implícito de la columna rígida: Tw (q1 - q0)/dt = 1 - (q1/y)^2  -> cuadrática en q1 (estable aun con y -> 0)
+        if y > 1e-4:
+            a_ = dt / (Tw * y * y); c_ = q + dt / Tw
+            q = (-1 + math.sqrt(1 + 4 * a_ * c_)) / (2 * a_)
+            h = (q / y) ** 2
+        else:
+            q, h = 0.0, 1.0
         Pm = q * h * (1 - xd) * Pm0 / 0.8 + (P_FRIC if not rech and False else 0)   # potencia mecánica al rodete (p.u. de P_u)
         Pe = 0.0 if rech else PL * (1 + D_load * (w - 1))
         Pf = P_FRIC * w ** 3                                          # fricción y ventilación
@@ -121,7 +126,7 @@ prot = [
  ("79", "Reenganche monopolar / tripolar", "1 intento, tiempo muerto 0.8 s", "--"),
  ("25", "Verificación de sincronismo", "Δ$V$ ≤ 5 \\%, Δ$f$ ≤ 0.1 Hz, Δφ ≤ 10°", "--")]
 tabla("protecciones", [f"{a} & {b} & {c} & {d} \\\\" for a, b, c, d in prot])
-put("CTg", CT_g, 0); put("CTl", CT_l, 0); put("CVTRg", V_g / 1e3, 1); put("CVTRl", V_l / 1e3, 0); put("CZl", Zl, 1); put("CZlR", Z_lt.real, 2); put("CZlX", Z_lt.imag, 2)
+put("CTCg", CT_g, 0); put("CTCl", CT_l, 0); put("CVTRg", V_g / 1e3, 1); put("CVTRl", V_l / 1e3, 0); put("CZl", Zl, 1); put("CZlR", Z_lt.real, 2); put("CZlX", Z_lt.imag, 2)
 put("CIg", I_g, 0); put("CIlt", I_lt, 0); put("CZbg", Zb_g, 2)
 
 # ================================ SECUENCIAS (diagrama de estados) ================================
