@@ -21,7 +21,7 @@ Este volumen verifica la estabilidad y predimensiona las estructuras de concreto
 \begin{itemize}[nosep]
 \item barraje (azud) de la bocatoma y su poza disipadora;
 \item muros de encauzamiento de la bocatoma;
-\item bloques de anclaje de la tubería forzada;
+\item bloques de anclaje y silletas (apoyos deslizantes) de la tubería forzada;
 \item casa de máquinas de eje vertical: puente grúa, viga carrilera, fuerza sísmica, flotación y bloques de las unidades.
 \end{itemize}
 Todos los valores salen de \texttt{calc/estructural.py} (Vol.~13), que lee los resultados hidráulicos y electromecánicos de
@@ -213,6 +213,26 @@ núcleo central y presión menor que la admisible (\Equlad~kPa, supuesta). Coefi
 \end{table}
 El volumen total de concreto de los anclajes es \EVancTot~m$^3$. El Vol.~05 estimaba \EVancAnt~m$^3$ para un solo bloque con un
 codo supuesto de 15°. La planilla del Vol.~06, los metrados del Vol.~07 y la lámina PC-02 usan los cuatro bloques de esta tabla.
+
+% =====================================================================
+\section{SILLETAS (APOYOS DESLIZANTES DE LA TUBERÍA)}
+Entre bloques de anclaje la tubería descansa sobre \textbf{\Ensill~silletas} separadas \Esep~m, que toman el peso del tubo
+lleno y permiten el desplazamiento axial sobre una placa deslizante ($\mu$ = \Emuap). Se verifica el tramo entre apoyos
+como una viga continua y se combina la flexión longitudinal con el esfuerzo de aro por la presión interna (von Mises).
+\begin{Caja}[Verificación de las silletas]
+\begin{tabular}{p{9.5cm}p{4.5cm}}
+\toprule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_e_silletas.tex}
+\end{tabular}
+
+\vspace{1mm}
+Resultado: esfuerzo combinado von Mises \Esigvm~MPa $<$ \Esigadms~MPa y deflexión \Edefl~mm $<$ \Edefllim~mm
+($L/360$) $\Rightarrow$ \textbf{\EsillOK}. El espesor medio considerado es \Eeprom~mm (promedio de los cuatro tramos del
+Vol.~05).
+\end{Caja}
+La montura abraza el tubo con un ángulo de contacto de \Eangapoyo$^\circ$ y transmite al terreno una reacción normal de
+\ERsill~kN por silleta sobre una base de \Eabasesill$\times$\Eabasesill~m. La fuerza de fricción por dilatación térmica
+sobre la placa deslizante (\Effric~kN) la reciben los bloques de anclaje (ya incluida en su verificación).
 
 % =====================================================================
 \section{CASA DE MÁQUINAS DE EJE VERTICAL}

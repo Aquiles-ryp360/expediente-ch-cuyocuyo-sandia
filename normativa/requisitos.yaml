@@ -513,6 +513,21 @@ requisitos:
   estado: VERIFICADO
   nota: "Hallazgo I4: considerar 0.15 mm."
 
+- id: CT-HID-07
+  norma: CRIT-PCH
+  articulo: "Geometría hidráulica del desarenador"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [desarenador]
+  requisito: El desarenador debe ser hidráulicamente eficiente, no sólo retener la partícula de diseño.
+  criterio: "Naves alargadas L/b >= 4 (flujo casi pistón); velocidad horizontal con margen v_h <= 0.95 v_lim (Camp); carga superficial q_s < w."
+  chequeo: "R['LB_des'] >= 4 and R['v_h_des'] <= 0.95*R['v_lim_des'] and R['q_sup_des']*100 < V['wsed']"
+  evidencia: "Vol. 05 §Desarenador; Vol. 05-E (CFD)"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Hallazgo I5 (reevaluación dic-2026): el avance tenía naves más anchas que largas (L/b<2), con cortocircuito hidráulico. Corregido a N naves esbeltas."
+
 - id: CT-HID-06
   norma: CRIT-PCH
   articulo: "Revancha de la casa de máquinas"
@@ -843,6 +858,21 @@ requisitos:
   cita: ""
   estado: VERIFICADO
   nota: "La lámina PM-01 dice 20 t (horizontal, versión anterior): corregir a 50 t en el plano DXF de la casa de máquinas vertical."
+
+- id: CT-EST-08
+  norma: CRIT-PCH
+  articulo: "Silletas (apoyos deslizantes) de la tubería forzada"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [tuberia, anclajes]
+  requisito: Entre bloques de anclaje la tubería debe apoyarse en silletas que resistan el tramo como viga continua, con el esfuerzo combinado y la deflexión admisibles.
+  criterio: "von Mises (aro + flexión longitudinal) <= 0.6 fy (A36) y deflexión <= L/360 entre apoyos."
+  chequeo: "R.get('sep_sill') is not None and V['Esigvm'] <= V['Esigadms'] and V['Edefl'] <= V['Edefllim']"
+  evidencia: "Vol. 05-D §Silletas"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Reevaluación dic-2026: el avance solo contaba las silletas; aquí se verifican estructuralmente (viga continua + von Mises)."
 
 # Componentes válidos para 'aplica_a':
 # proyecto, hidrologia, bocatoma, desarenador, canal, camara_carga, tuberia, anclajes, casa_maquinas,

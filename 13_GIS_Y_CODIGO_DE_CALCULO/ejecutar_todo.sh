@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="${PY:-$HOME/.venvs/pch/bin/python}"
-for s in sitio_config hidrologia_inambari calculos turbina_pelton planos_obras control estructural complementos planos_cad mapas planos_turbina tablas_estudio_sitio; do
+for s in sitio_config hidrologia_inambari calculos turbina_pelton planos_obras control estructural complementos cfd_desarenador sistema_electrico planos_cad mapas planos_turbina tablas_estudio_sitio; do
   echo "== $s"; "$PY" "calc/$s.py" 2>&1 | grep -v -i "warning" | tail -3
 done
 cd ..

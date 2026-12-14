@@ -132,6 +132,7 @@ PT-03 & Turbina Pelton: inyector, tobera y aguja & \EscIny\\
 PT-04 & Turbina Pelton: diagramas de diseño y selección & S/E\\
 PM-01 & Casa de máquinas: disposición general (planta y corte) & 1:200\\
 PE-01 & Diagrama unifilar y sistema eléctrico & S/E\\
+PE-02 & Esquema de barras, subestación elevadora y SCADA & S/E\\
 \bottomrule
 \end{tabular}
 \end{minipage}\hspace{12mm}%
@@ -226,7 +227,7 @@ DXF en el Vol.~13: \texttt{dxf/PM-01\_Casa\_maquinas.dxf}.}
 \Lamina{PE-01}{DIAGRAMA UNIFILAR Y SISTEMA ELÉCTRICO DE LA CENTRAL}{S/E}{%
 \begin{minipage}[t][220mm][t]{390mm}\vspace*{4mm}
 \hspace*{8mm}\begin{minipage}[t]{235mm}\vspace{0pt}\centering
-\adjustbox{width=232mm, max totalheight=205mm}{\input{../comun/unifilar_tikz.tex}}
+\includegraphics[width=232mm,max totalheight=205mm,keepaspectratio]{se_unifilar.pdf}
 \end{minipage}\hspace{6mm}%
 \begin{minipage}[t]{132mm}\vspace{0pt}\small
 {\large\bfseries\color{AzulUNO} EQUIPOS PRINCIPALES}\par\vspace{2mm}
@@ -253,7 +254,19 @@ Sincronización & 25 + sincronizador automático\\
 \end{tabular}
 \end{minipage}
 \end{minipage}}%
-{\NotasGen\par Diagrama conceptual. Ajustes de protección, coordinación y flujo de carga en el estudio de pre-operatividad
-del COES. Medición comercial clase 0.2S en el punto de entrega.}
+{\NotasGen\par Unifilar definitivo (Vol.~05-F, \texttt{sistema\_electrico.py}). Ajustes de protección, coordinación y
+flujo de carga en el estudio de pre-operatividad del COES. Medición comercial clase 0.2S en el punto de entrega.}
+
+% =====================================================================
+\Lamina{PE-02}{ESQUEMA DE BARRAS, SUBESTACIÓN ELEVADORA Y ARQUITECTURA SCADA}{S/E}{%
+\begin{minipage}[t][220mm][t]{390mm}\vspace*{3mm}\centering
+\includegraphics[width=250mm,max totalheight=92mm,keepaspectratio]{se_barras.pdf}\\[2mm]
+\begin{tabular}{@{}cc@{}}
+\includegraphics[width=190mm,max totalheight=104mm,keepaspectratio]{se_set_planta.pdf} &
+\includegraphics[width=190mm,max totalheight=104mm,keepaspectratio]{se_scada_niveles.pdf}\\
+\end{tabular}
+\end{minipage}}%
+{\NotasGen\par Barra simple en 138 kV, ampliable a una segunda bahía. Disposición de la SET indicativa; arquitectura de
+control de cuatro niveles (IEC~61850 en la estación, ICCP/IEC~60870-5-104 al COES). Vol.~05-F.}
 
 \end{document}

@@ -222,7 +222,8 @@ tabla("planilla_tub", [("\\rowcolor{AzulFondo}" if r.cod.startswith("AC") else "
 P, Hd, L_b, Lp, y2 = R["P_barr"], R["Hd"], R["B_rio"], R["Lpoza"], R["y2"]
 bc, Hc, Lc = R["b_c"], R["H_canal"], R["L_canal"]
 Bd, Ld, hd = R["B_d"], R["L_d"], R["h_d"]
-Lt_d = 2 * 4.7
+Nn_des = int(R.get("N_nave", 2))                 # naves del desarenador
+Lt_d = R.get("L_cd", 6.0) + R.get("Lt_out", 2 * 4.7)   # camara de distribucion + transicion de salida adoptadas
 M = []  # (código, descripción, unidad, metrado, partida grupo)
 
 
@@ -252,10 +253,10 @@ m("02.06", "Encofrado y desencofrado", "m2", (c_muros + c_capt) / 0.35 + 2 * L_b
 m("02.07", "Acero de refuerzo fy=4200 kg/cm2", "kg", 30 * c_barr + 80 * (c_poza + c_muros + c_capt), "02 BOCATOMA")
 m("02.08", "Enrocado de protección aguas abajo", "m3", L_b * 8 * 1.2, "02 BOCATOMA")
 # 03 desarenador
-c_des = 3 * (Ld + Lt_d) * (hd + 0.8) * 0.30 + (Bd + 0.9) * (Ld + Lt_d) * 0.30
+c_des = (Nn_des + 1) * (Ld + Lt_d) * (hd + 0.8) * 0.30 + (Bd + 0.9) * (Ld + Lt_d) * 0.30   # (N+1) tabiques + losa de fondo
 m("03.01", "Excavación (desarenador)", "m3", (Bd + 3) * (Ld + Lt_d + 4) * (hd + 1.5), "03 DESARENADOR")
 m("03.02", "Concreto f'c=210 kg/cm2 desarenador y transiciones", "m3", c_des, "03 DESARENADOR")
-m("03.03", "Encofrado y desencofrado", "m2", 2 * 3 * (Ld + Lt_d) * (hd + 0.8), "03 DESARENADOR")
+m("03.03", "Encofrado y desencofrado", "m2", 2 * (Nn_des + 1) * (Ld + Lt_d) * (hd + 0.8), "03 DESARENADOR")
 m("03.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", 80 * c_des, "03 DESARENADOR")
 # 04 canal
 c_canal_ml = 2 * Hc * 0.20 + (bc + 0.40) * 0.20

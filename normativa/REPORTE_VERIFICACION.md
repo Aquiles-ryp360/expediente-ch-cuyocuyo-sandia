@@ -1,4 +1,4 @@
-# Reporte de verificación normativa — 2026-12-11
+# Reporte de verificación normativa — 2026-12-14
 
 Generado por `normativa/verificar_normativa.py`. No editar a mano.
 
@@ -36,6 +36,7 @@ Generado por `normativa/verificar_normativa.py`. No editar a mano.
 | CT-HID-03 | ASCE-M79 | PENDIENTE_TEXTO | **CUMPLE** | Espesor de cada tramo no menor que el mínimo por manipulación ni que el calculado por presión + corrosión. |
 | CT-HID-04 | CRIT-PCH | VERIFICADO | **CUMPLE** | La sobrepresión por cierre no debe exceder un porcentaje de la carga estática. |
 | CT-HID-05 | CRIT-PCH | VERIFICADO | **CUMPLE** | Diámetro de partícula a retener compatible con turbinas Pelton de alta caída. |
+| CT-HID-07 | CRIT-PCH | VERIFICADO | **CUMPLE** | El desarenador debe ser hidráulicamente eficiente, no sólo retener la partícula de diseño. |
 | CT-HID-06 | CRIT-PCH | VERIFICADO | **CUMPLE** | Piso de casa de máquinas por encima del nivel de agua de la avenida en la descarga. |
 | CT-MEC-01 | CRIT-PCH | VERIFICADO | **CUMPLE** | Velocidad específica por chorro y relación D/d dentro del rango Pelton. |
 | CT-ELE-01 | CRIT-PCH | VERIFICADO | **CUMPLE** | La potencia aparente nominal del generador debe cubrir la potencia máxima de la turbina con margen. |
@@ -58,7 +59,8 @@ Generado por `normativa/verificar_normativa.py`. No editar a mano.
 | CT-EST-05 | CRIT-PCH | VERIFICADO | **CUMPLE** | La subestructura de la casa de máquinas no debe flotar con el nivel máximo de aguas abajo (NAME de la descarga). |
 | CT-EST-06 | CRIT-PCH | VERIFICADO | **CUMPLE** | El bloque de cada unidad debe pesar al menos 3 veces la máquina y su frecuencia natural debe alejarse al menos 20 % de la de operación y de la de embalamiento. |
 | CT-EST-07 | CRIT-PCH | VERIFICADO | **CUMPLE** | La capacidad del puente grúa debe superar en 15 % la pieza más pesada a izar (rotor del generador). |
+| CT-EST-08 | CRIT-PCH | VERIFICADO | **CUMPLE** | Entre bloques de anclaje la tubería debe apoyarse en silletas que resistan el tramo como viga continua, con el esfuerzo combinado y la deflexión admisibles. |
 
-- Estados: {'VERIFICADO': 40, 'PENDIENTE_TEXTO': 14}
+- Estados: {'VERIFICADO': 42, 'PENDIENTE_TEXTO': 14}
 - NO CUMPLE: 0 — ERRORES: 0
 - Componentes sin requisitos: ninguno

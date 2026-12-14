@@ -1,0 +1,127 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores9.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Simulación CFD del desarenador}
+\renewcommand{\VolNum}{05-E}
+
+\begin{document}
+\Caratula{VOLUMEN 05-E}{SIMULACIÓN CFD DEL DESARENADOR}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{OBJETIVO Y ALCANCE}
+Este volumen verifica por \textbf{dinámica de fluidos computacional (CFD)} el diseño hidráulico del desarenador del
+Vol.~05: no basta con que la geometría cumpla las fórmulas de Camp--Krochin, hay que comprobar que el \emph{campo de
+flujo} sea el supuesto (casi pistón, sin cortocircuito) y que la \emph{eficiencia de retención} de la partícula de
+diseño sea la esperada. Se simulan tres casos:
+\begin{enumerate}[nosep]
+\item \textbf{Planta, geometría del avance} (una sola cámara de \SI{28.6}{m}$\times$\SI{23}{m}): evidencia el error.
+\item \textbf{Planta, geometría corregida} (una nave esbelta de \BdesCam~m$\times$\Ldes~m): flujo casi uniforme.
+\item \textbf{Corte longitudinal--vertical} de una nave corregida: sedimentación y eficiencia de retención de la
+      partícula de \FdPart~mm.
+\end{enumerate}
+El código es \texttt{calc/cfd\_desarenador.py} (Vol.~13); no requiere programas externos (OpenFOAM, ANSYS), solo
+\texttt{numpy/scipy/matplotlib}.
+
+% =====================================================================
+\section{MODELO MATEMÁTICO}
+\subsection{Campo de flujo (Navier--Stokes 2D incompresible)}
+Se resuelven las ecuaciones de Navier--Stokes 2D incompresibles en formulación \textbf{función de corriente--vorticidad}
+$(\psi,\omega)$, que satisface la continuidad de forma exacta:
+\[
+u=\frac{\partial\psi}{\partial y},\qquad v=-\frac{\partial\psi}{\partial x},\qquad
+\nabla^2\psi=-\omega,
+\]
+\[
+\frac{\partial\omega}{\partial t}+u\frac{\partial\omega}{\partial x}+v\frac{\partial\omega}{\partial y}
+=\nu_{ef}\,\nabla^2\omega,
+\]
+con viscosidad turbulenta efectiva $\nu_{ef}=\FnuT\times10^{-3}$~m$^2$/s (orden típico en desarenadores). La vorticidad
+de pared se impone por la fórmula de Thom. La ecuación de Poisson para $\psi$ se factoriza una sola vez (LU dispersa) y
+se resuelve en cada paso; la vorticidad se avanza con un esquema explícito \emph{upwind} hasta el régimen permanente.
+
+\subsection{Transporte de sedimento}
+Sobre el campo de velocidades se resuelve el transporte del sedimento en suspensión por dos métodos independientes:
+\begin{itemize}[nosep]
+\item \textbf{Euleriano}: advección (upwind), difusión turbulenta vertical $D_s\approx\kappa\,u_*\,h/6$ y
+      \emph{sedimentación en forma de flujo conservativa} (flujo descendente $w_s\,C$ entre celdas, flujo nulo en la
+      superficie y depósito en el fondo). La eficiencia es $\eta=1-\dot m_{salida}/\dot m_{entrada}$.
+\item \textbf{Lagrangiano}: se liberan centenares de partículas repartidas en la profundidad de la entrada y se
+      advectan con $(u,\,v-w_s)$ más un paseo aleatorio turbulento; se cuentan las que alcanzan el fondo.
+\end{itemize}
+La velocidad de caída es $w_s=\Fws$~cm/s (partícula de \FdPart~mm, Arkhangelski).
+
+\subsection{Índices de desempeño}
+La calidad del flujo se mide con la \textbf{curva de distribución de tiempos de residencia (RTD)}, obtenida inyectando
+un pulso de trazador en la entrada y registrando la concentración de salida. El \emph{índice de cortocircuito}
+$t_{10}/\tau$ (tiempo en que sale el 10\,\% del trazador, normalizado por el tiempo nominal $\tau=V/Q$) tiende a 1 en
+flujo pistón ideal y cae muy por debajo cuando hay cortocircuito.
+
+% =====================================================================
+\section{OPERACIÓN DE LA SIMULACIÓN}
+\begin{enumerate}[nosep]
+\item Activar el entorno de cálculo y ejecutar \texttt{python calc/cfd\_desarenador.py} (lo hace también
+      \texttt{ejecutar\_todo.sh}). Lee \texttt{resultados/resultados.json} (geometría del desarenador ya corregida).
+\item Mallas: planta \num{110}$\times$\num{95} nodos; corte vertical \num{170}$\times$\num{56}. Paso de tiempo limitado
+      por los números de Courant (convección) y de difusión.
+\item Salidas: figuras \texttt{cfd\_*.pdf}, \texttt{resultados/cfd\_desarenador.json} y las macros de este volumen.
+\item Para repetir con otra partícula o profundidad, cambiar \texttt{d}, \texttt{w} o \texttt{h\_d} en
+      \texttt{calc/calculos.py} (§Desarenador), recalcular y re-ejecutar la CFD.
+\end{enumerate}
+
+% =====================================================================
+\section{RESULTADOS}
+\subsection{Campo de flujo: cortocircuito vs. flujo pistón}
+\begin{figure}[h]\centering
+\includegraphics[width=0.49\linewidth]{cfd_plan_avance.pdf}\hfill
+\includegraphics[width=0.49\linewidth]{cfd_plan_corregida.pdf}
+\caption{Magnitud de velocidad y líneas de corriente en planta. Izquierda: geometría del avance ($L/b=\FLBmalo$), con
+chorro central y amplias recirculaciones laterales (cortocircuito). Derecha: nave corregida ($L/b=\FLBbueno$), flujo
+casi uniforme.}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.72\linewidth]{cfd_rtd.pdf}
+\caption{Curvas de distribución de tiempos de residencia (RTD). La geometría corregida se acerca al flujo pistón
+($t/\tau\approx1$); la del avance presenta un pico temprano (cortocircuito).}
+\end{figure}
+
+\begin{Caja}[Índices hidráulicos de la RTD]
+\begin{tabular}{lccc}
+\toprule
+ & Avance & Corregida & Ideal \\
+\midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_cfd_rtd.tex}
+\end{tabular}
+\end{Caja}
+El índice de cortocircuito pasa de $t_{10}/\tau=\FccAvance$ (muy deficiente) a $\FccCorreg$ (prácticamente pistón): la
+corrección geométrica elimina el cortocircuito.
+
+\subsection{Sedimentación y eficiencia de retención}
+\begin{figure}[h]\centering
+\includegraphics[width=0.92\linewidth]{cfd_sedimento.pdf}
+\caption{Campo de concentración de sedimento (partícula de \FdPart~mm) en una nave corregida. La concentración decae
+hacia la salida al depositarse el material en el fondo.}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.92\linewidth]{cfd_particulas.pdf}
+\caption{Trayectorias lagrangianas: en verde las partículas retenidas (llegan al fondo), en rojo las que escapan por la
+salida.}
+\end{figure}
+
+La eficiencia de retención de la partícula de diseño resulta \textbf{\Fefic~\%} por el método euleriano y
+\textbf{\FeficLag~\%} por el lagrangiano: ambos coinciden y confirman el diseño.
+
+% =====================================================================
+\section{VALIDACIÓN Y CONCLUSIÓN}
+Los dos métodos de transporte (euleriano y lagrangiano), independientes, dan la misma eficiencia ($\approx$98--99\,\%),
+coherente con la teoría de Camp: como la carga superficial de diseño ($q_s<w$) deja a la partícula caer dentro de la
+nave, la eficiencia ideal es $\sim$100\,\% y la turbulencia la reduce ligeramente. La RTD confirma que la nave esbelta
+($L/b=\FLBbueno$) se comporta casi como flujo pistón, mientras que la cámara del avance ($L/b=\FLBmalo$) sufre
+cortocircuito severo. \textbf{La simulación valida el rediseño del desarenador} (Vol.~05, requisito CT-HID-07) y
+descarta la geometría del avance.
+\end{document}

@@ -1,0 +1,137 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores10.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Subestación, sistema eléctrico y SCADA}
+\renewcommand{\VolNum}{05-F}
+
+\begin{document}
+\Caratula{VOLUMEN 05-F}{SUBESTACIÓN, SISTEMA ELÉCTRICO Y SCADA}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{OBJETIVO Y ALCANCE}
+Este volumen define el sistema eléctrico de alta de la central: el \textbf{diagrama unifilar definitivo}, la
+\textbf{configuración de barras} de la subestación elevadora, su \textbf{disposición física}, el \textbf{sistema SCADA}
+(niveles de control, comunicaciones con el COES/SEIN, señales y enclavamientos) y los \textbf{criterios de disparo y
+bloqueo}. Complementa al Vol.~05-C (modelo dinámico, regulador y ajustes de protecciones) y al Vol.~05 (cortocircuito,
+conductores y malla de tierra). El código es \texttt{calc/sistema\_electrico.py} (Vol.~13).
+
+\begin{Caja}[Niveles de tensión y equipos principales]
+Generación \HVg~kV (2 grupos de \SgenNom~kVA) $\rightarrow$ transformador elevador \HST~MVA \HVg/\HVl~kV YNd11
+$\rightarrow$ barra \HVl~kV $\rightarrow$ LT \HVl~kV de \LltV~km a la SET Ananea (Electro Puno / SEIN).
+\end{Caja}
+
+% =====================================================================
+\section{CONFIGURACIÓN Y DIAGRAMA UNIFILAR}
+\subsection{Niveles y configuración de barras}
+\begin{itemize}[nosep]
+\item \textbf{Barra de generación \HVg~kV}: barra simple. Cada generador se conecta por su interruptor \mbox{52-G}; el
+      neutro se pone a tierra por resistencia (limita la corriente de falla a tierra del estátor). La corriente de
+      cortocircuito de diseño en esta barra es \HIccGen~kA (Vol.~05).
+\item \textbf{Barra \HVl~kV}: \textbf{\HconfBarra}. Para una central con un transformador y una línea de salida, la
+      barra simple es la solución económica y suficiente; queda ampliable a una segunda línea o transformador. La
+      corriente de cortocircuito trifásica es \HIccAT~kA.
+\end{itemize}
+Se adopta barra simple (no doble barra ni interruptor y medio) porque el número de bahías (\HnBahias) no justifica el
+costo de esquemas redundantes; la indisponibilidad por mantenimiento de la barra se asume dentro de las paradas
+programadas de la central.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.96\linewidth]{se_unifilar.pdf}
+\caption{Diagrama unifilar definitivo de la central (lámina PE-01).}
+\end{figure}
+
+\subsection{Bahías de la subestación elevadora}
+\begin{figure}[h]\centering
+\includegraphics[width=0.92\linewidth]{se_barras.pdf}
+\caption{Esquema de barras \HVl~kV: bahía de transformador y bahía de línea sobre barra simple.}
+\end{figure}
+Cada bahía de \HVl~kV lleva: seccionador de barra con cuchilla de puesta a tierra, interruptor de potencia en SF$_6$,
+transformadores de corriente (protección y medida), transformadores de tensión en la bahía de línea, seccionador de
+salida con puesta a tierra y pararrayos de óxido metálico. La medición comercial es clase \Hmedicion\ (exigencia del
+COES).
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.92\linewidth]{se_set_planta.pdf}
+\caption{Disposición física indicativa de la subestación elevadora (patio de \HVl~kV, celda de \HVg~kV, sala de
+control y malla de tierra). Distancias mínimas y malla según el CNE y el Vol.~05 (IEEE~80).}
+\end{figure}
+
+% =====================================================================
+\section{SISTEMA SCADA}
+\subsection{Niveles de control y comunicaciones}
+\begin{figure}[h]\centering
+\includegraphics[width=0.98\linewidth]{se_scada_niveles.pdf}
+\caption{Arquitectura jerárquica de control y comunicaciones con el COES/SEIN.}
+\end{figure}
+El control se organiza en cuatro niveles: proceso (nivel~0), bahía/control (nivel~1, PLC de unidad, regulador, AVR e
+IED de protección), estación (nivel~2, SCADA redundante con HMI, historiador, \emph{gateway} y GPS) y
+supervisión/despacho (nivel~3, centro de control del titular y Centro de Control del COES). El bus de estación es
+IEC~61850 sobre fibra con redundancia PRP/HSR; el enlace con el COES es ICCP / IEC~60870-5-104; la ciberseguridad sigue
+IEC~62443 (zonas y conductos, \emph{firewall} entre el SCADA y la red corporativa).
+
+\subsection{Señales de entrada y salida (por unidad)}
+\begin{Caja}[Lista resumida de señales]
+\begin{tabular}{p{6.4cm}ccp{4.2cm}}
+\toprule
+Señal & Tipo & N.º & Uso principal \\ \midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_senales.tex}
+\end{tabular}
+
+{\footnotesize AE: analógica de entrada; AS: analógica de salida; DE: digital de entrada; DS: digital de salida.}
+\end{Caja}
+
+\subsection{Enclavamientos de maniobra}
+\begin{Caja}[Matriz de enclavamientos (interlocks)]
+\begin{tabular}{p{5.2cm}p{9.2cm}}
+\toprule
+Maniobra & Condición para permitirla \\ \midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_enclav.tex}
+\end{tabular}
+\end{Caja}
+
+% =====================================================================
+\section{CRITERIOS DE DISPARO Y BLOQUEO}
+Las protecciones actúan sobre relés de \textbf{bloqueo} (lockout, función ANSI~86), que son los que efectivamente abren
+interruptores y detienen la máquina y que \emph{exigen reposición manual}, de modo que la unidad no rearranque sola tras
+una falla. Se distinguen el bloqueo eléctrico (86E), el mecánico/hidráulico (86M) y los de transformador (86T) y línea
+(86L).
+
+\begin{Caja}[Matriz disparo $\rightarrow$ bloqueo]
+\begin{tabular}{p{5.0cm}p{2.4cm}p{7.0cm}}
+\toprule
+Protección que dispara & Bloqueo & Acción \\ \midrule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_disparo.tex}
+\end{tabular}
+\end{Caja}
+
+\subsection{Qué ocurre cuando una turbina dispara y se bloquea}
+Ante un disparo eléctrico (86E) la secuencia es: \emph{deflector inmediato} (desvía el chorro de la rueda en
+\CTdefl~s, sin golpe de ariete), apertura del \mbox{52-G}, apagado de la excitación y \emph{cierre lento de las agujas}
+en \CTcierre~s. El cierre lento es la clave: al no interrumpir bruscamente el caudal, la sobrepresión en la tubería
+forzada se mantiene acotada (Vol.~05, Michaud/Allievi). Ante un disparo mecánico (86M) por sobrevelocidad de 125~\%,
+cojinetes o aceite, se suma el cierre de la válvula esférica y el freno, y la reposición exige inspección.
+
+\textbf{Efecto sobre la otra unidad.} Como las dos turbinas comparten la tubería forzada (bifurcación en Y), el disparo
+de una podría inducir un transitorio de presión en la otra. El uso del deflector (rápido) junto con el cierre lento de
+agujas evita precisamente ese golpe: el caudal total varía despacio, de modo que la unidad que sigue en servicio solo
+ve una pequeña perturbación de presión y de frecuencia, que su regulador de velocidad absorbe por estatismo (Vol.~05-C).
+Si la que dispara estaba tomando la mitad de la carga, la frecuencia de la isla (o el aporte al SEIN) se reajusta según
+la reserva disponible; conectados al SEIN, el sistema absorbe la pérdida y la unidad restante continúa con su consigna.
+
+% =====================================================================
+\section{CONEXIÓN AL SEIN}
+La conexión requiere el \textbf{estudio de pre-operatividad} aprobado por el COES antes de energizar, y luego el estudio
+de operatividad (procedimiento COES PR-20). De ese estudio saldrán los ajustes definitivos de protecciones, los
+requisitos de telecontrol y telemedida, y la coordinación con la SET Ananea. Los valores de este volumen y del Vol.~05-C
+son \textbf{preliminares} y sirven de base para dicho estudio.
+
+\section{CONCLUSIONES}
+Se define el sistema eléctrico de alta con unifilar, configuración de barras (simple en \HVg\ y \HVl~kV), disposición de
+la subestación elevadora, arquitectura SCADA de cuatro niveles con enlace al COES, y los criterios de disparo y bloqueo
+(86E/86M) incluyendo el comportamiento ante el disparo de una unidad. Queda pendiente el estudio de pre-operatividad del
+COES (PR-20) para los ajustes definitivos.
+\end{document}

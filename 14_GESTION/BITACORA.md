@@ -217,3 +217,40 @@ continúa en la rama `continuar-cierre`.
 **Pendiente:** 14 normas (COES PR-20/PR-21, RESESATAE, LRH y su reglamento, ECA-agua, Ley ANP,
 CIRA, Ley Forestal, LGM y los estándares IEC/IEEE, que son de pago y sólo se citan); 232.C.1.c (5 mA) e hipótesis de hielo
 (Regla 250); DXF de desarenador, canal, planta general y unifilar; recompilar los PDF con babel español.
+
+## 2026-12-14 — Reevaluación: desarenador, CFD, subestación/SCADA y silletas
+**Reevaluación completa del expediente** (auditoría parte por parte) y corrección de errores/huecos.
+
+**Hecho**
+- **Error de diseño del desarenador corregido.** El avance tenía 2 naves de 14.3×23 m (más anchas que largas, L/b=1.6 →
+  cortocircuito hidráulico, no sedimenta). Rediseño a **4 naves esbeltas de 6.40×31 m, h=2.5 m (L/b=4.8)** con velocidad
+  horizontal de diseño al 90 % de la límite de Camp (10 % de margen) y carga superficial 14.2 < 21.6 mm/s. Cámara de
+  distribución con pantalla difusora + transición de salida; purga continua de fondo. `calc/calculos.py` §4; propagado a
+  memoria de cálculo (05), resumen (00), memoria descriptiva (01), metrados (07) y presupuesto (muros a N+1 tabiques).
+- **Nuevo requisito normativo CT-HID-07**: verifica la GEOMETRÍA del desarenador (L/b≥4, v_h≤0.95 v_lim, q_s<w), no solo la
+  partícula. `verificar_normativa.py` ahora lo chequea (antes el error pasaba inadvertido).
+- **Simulación CFD (Vol. 05-E nuevo).** Solver propio `calc/cfd_desarenador.py` (Navier-Stokes 2D función de
+  corriente-vorticidad + transporte de sedimento euleriano y lagrangiano, sin OpenFOAM). Demuestra el cortocircuito del
+  avance (t10/τ=0.14) frente al flujo pistón de la corrección (t10/τ≈1.0) y una retención de la partícula de 0.20 mm del
+  **98 % (euler) / 99 % (lagrangiano)**. Figuras `cfd_*.pdf`, `resultados/cfd_desarenador.json`, `valores9.tex`.
+- **Subestación, sistema eléctrico y SCADA (Vol. 05-F nuevo).** `calc/sistema_electrico.py` genera el **unifilar
+  definitivo**, el **esquema de barras 138 kV** (barra simple, bahía de trafo y de línea), la **disposición de la SET
+  elevadora** y los **niveles de control y comunicaciones con el COES** (IEC 61850 / ICCP), más tablas de señales,
+  enclavamientos y matriz disparo→bloqueo (86E/86M) con el análisis del transitorio en la otra unidad. Láminas PE-01
+  (unifilar) actualizada a `se_unifilar.pdf` y **PE-02 nueva** (barras+SET+SCADA). `valores10.tex`.
+- **Silletas de la tubería forzada (Vol. 05-D).** Antes solo se contaban (43 a 9 m); ahora se diseñan: viga continua +
+  von Mises (116.4 < 150 MPa), deflexión 0.2 < 25 mm (L/360), base 1.0×1.0 m, fricción 64 kN, apoyo 120° → CUMPLE.
+  `calc/estructural.py` §4b; requisito **CT-EST-08**.
+- **Coherencia de planos:** `calc/planos_obras.py` (PH-01) redibuja el desarenador de 4 naves con escala y encuadre
+  automáticos.
+- `verificar_normativa.py`: **42 verificados, 14 por leer, 0 NO CUMPLE, sin duplicados**.
+
+**Archivos tocados:** `calc/{calculos,complementos,estructural,planos_obras}.py` (modificados); `calc/{cfd_desarenador,
+sistema_electrico}.py` (nuevos); `05_CALCULOS_JUSTIFICATIVOS/{05E_Simulacion_CFD,05F_Subestacion_SCADA}.tex` (nuevos);
+`05_.../{05_Calculos_Justificativos,05D_Calculo_Estructural}.tex`, `00_...`, `01_...`, `07_...`, `10_PLANOS/{10_Planos_A3,
+10_Lista_de_Planos}.tex`; `normativa/requisitos.yaml` (CT-HID-07, CT-EST-08); `ejecutar_todo.sh`, `LEEME.txt`,
+`LEEME_PRIMERO.txt`; `resultados/{valores9,valores10,cfd_desarenador.json,tab_*}`; figuras `cfd_*`, `se_*`, `pl_secciones`.
+
+**Pendiente:** DXF de canal y planta general; extender la CFD al barraje/poza (resalto hidráulico) y al inyector Pelton;
+recompilar los PDF con babel español (falta `texlive-langspanish`); estudio de pre-operatividad del COES (PR-20) para los
+ajustes definitivos de protecciones; EMS para los parámetros geotécnicos reales.

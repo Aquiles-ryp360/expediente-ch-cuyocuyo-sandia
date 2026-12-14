@@ -183,7 +183,7 @@ No hay mediciones. Se adopta un rendimiento de 1\,500~t/km$^2$/año, dentro del 
 cuencas andino-amazónicas, lo que da unos \SedT~Mt/año de carga. La minería aurífera aguas arriba la aumenta y
 agrega partículas de cuarzo muy abrasivas para las cucharas Pelton. Esto lleva a adoptar:
 \begin{itemize}[nosep]
-\item un desarenador de dos naves con purga continua y partícula de diseño de \dpart~mm;
+\item un desarenador de \Nnave~naves con purga continua y partícula de diseño de \dpart~mm;
 \item recubrimiento de carburo de tungsteno (HVOF) en cucharas y agujas;
 \item un plan de muestreo de sedimentos en suspensión en el primer año de aforos.
 \end{itemize}
@@ -273,16 +273,31 @@ L_{poza}=5(y_2-y_1)=\boxed{\Lpoza\ \text{m}}
 
 % =====================================================================
 \section{DESARENADOR}
+Desarenador de flujo horizontal con \textbf{\Nnave~naves esbeltas en paralelo} (criterio Camp--Krochin). El avance
+anterior adoptaba una sola cámara \emph{más ancha que larga} ($L/b<2$), geometría en la que el flujo hace
+cortocircuito y la teoría de sedimentación deja de aplicar; aquí se resuelve el número de naves para que cada una
+sea alargada.
 \begin{enumerate}[leftmargin=*]
 \item Partícula de diseño \dpart~mm (turbinas Pelton de alta caída); $w=\wsed$~cm/s (Arkhangelski).
-\item Velocidad horizontal (Camp): $v_h=0.44\sqrt{d}=0.44\sqrt{\dpart}=\vh$~m/s.
-\item Tiempo de sedimentación: $t=h/w=\hdes/0.0216=\tsed$~s.
-\item Longitud: $L=1.25\,v_h\,t=1.25(\vh)(\tsed)\approx\boxed{\Ldes\ \text{m}}$.
-\item Ancho total: $B=Q_{cap}/(h\,v_h)=\QcapV/(\hdes\cdot\vh)=\Bdes$~m $\Rightarrow$ \textbf{2 naves de \BdesCam~m}.
-\item Transición de entrada (12.5°): $L_t=\dfrac{B_{nave}-b_{canal}}{2\tan12.5^\circ}=\Ltrans$~m.
+\item Velocidad \emph{límite} de arrastre (Camp): $v_{lim}=0.44\sqrt{d}=\vlim$~m/s. Se adopta
+      $v_h=0.90\,v_{lim}=\vh$~m/s, dejando \margenV~\% de margen contra la resuspensión (el avance usaba $v_{lim}$ como
+      velocidad de diseño, sin margen).
+\item Tiempo de sedimentación: $t=h/w=\hdes/0.0216=\tsed$~s, con profundidad útil $h=\hdes$~m.
+\item Longitud de sedimentación: $L=K\,v_h\,t$, con $K=\Kturb$ (factor de turbulencia de Camp)
+      $\Rightarrow\boxed{L=\Ldes\ \text{m}}$.
+\item Ancho total por continuidad $B=Q_{cap}/(h\,v_h)=\QcapV/(\hdes\cdot\vh)=\Bdes$~m, repartido en
+      \textbf{\Nnave~naves de \BdesCam~m}, con lo que $L/b=\LBdes\geq 4$ (flujo casi pistón, sin cortocircuito).
+\item Verificación de la carga superficial: $q_s=Q_{cap}/(\Nnave\,b\,L)=\qsupDes$~mm/s $<\;w=\wsed$~cm/s, de modo que la
+      partícula de diseño alcanza el fondo dentro de la nave.
+\item Entrada: cámara de distribución con \emph{pantalla difusora} y tabiques guía (una transición gradual a 12.5°
+      exigiría \Ltrans~m). Salida: transición convergente de \LtransSal~m hacia el canal.
+\item Purga de fondo \emph{continua} (flushing): $q_p=Q_{cap}-Q_c=\qpurga$~m³/s, que evacúa del orden de
+      \VolPurgaDia~m³/día de sólidos (al 1~\% en volumen); la fracción realmente retenida depende de la granulometría
+      (dato de campo pendiente).
 \end{enumerate}
-Cada nave tiene compuerta de purga de fondo y vertedero de salida; pérdida adoptada en desarenador y
-transiciones: \hdesar~m.
+Cada nave lleva tolva de fondo, compuerta de purga y vertedero de salida. El campo de velocidades, la ausencia de
+cortocircuito y la eficiencia de retención se verifican por \textbf{simulación CFD} (Vol.~05-E). Pérdida adoptada en
+desarenador y transiciones: \hdesar~m.
 
 % =====================================================================
 \section{CANAL DE CONDUCCIÓN}
@@ -619,7 +634,7 @@ $C=\frac{P}{V}\,t\,\frac{1.25}{0.8}=\Ahbat$~Ah $\Rightarrow$ \textbf{banco de \A
 Caudal de diseño / de captación & \QdV{} / \QcapV~\mtres\\
 Avenida de diseño $Q_{100}$ & \QcienV~\mtres\\
 Barraje: altura / carga de diseño / poza & \Pbarr~m / \Hd~m / \Lpoza~m\\
-Desarenador & 2 naves de \BdesCam$\times$\Ldes~m, $h=\hdes$~m\\
+Desarenador & \Nnave~naves de \BdesCam$\times$\Ldes~m, $h=\hdes$~m\\
 Canal & $b=\bcanal$~m, $H=\Hcanal$~m, $L=\Lcanal$~m\\
 Tubería forzada & $D=\DV$~m, $e=6$--\eUlt~mm, \Wtub~t\\
 Salto bruto / neto & \HbV{} / \HnV~m\\

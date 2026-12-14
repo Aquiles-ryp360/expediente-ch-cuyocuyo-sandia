@@ -29,12 +29,21 @@
 - Concreto (E.060) y estudio de suelos (E.050) verificados. Normas: **40 de 54 verificadas, 0 incumplimientos**.
 - Carátulas y rótulos de láminas con los **5 integrantes** (`comun/integrantes.tex`, orden alfabético). Revisen que su nombre esté bien escrito.
 
+## Reevaluación del 14-dic-2026 (hecho)
+- **Desarenador corregido**: el avance tenía 2 naves más anchas que largas (cortocircuito). Ahora **4 naves de 6.40×31 m**
+  con márgenes y chequeo normativo nuevo (CT-HID-07). **Vol. 05-E** con **simulación CFD** propia que lo valida (retención
+  98–99 % de la partícula de 0.20 mm; flujo pistón).
+- **Vol. 05-F** nuevo: **unifilar definitivo, esquema de barras 138 kV, SET elevadora y SCADA completo** (niveles,
+  comunicaciones con el COES, señales, enclavamientos, matriz de disparo/bloqueo 86E/86M). Láminas PE-01 y PE-02.
+- **Silletas** de la tubería diseñadas estructuralmente (Vol. 05-D, CT-EST-08). Normas: **42 verificadas, 0 incumplimientos**.
+
 ## Qué falta (se puede repartir)
 | Tarea | Detalle |
 |---|---|
-| Planos CAD (DXF) | Canal, desarenador, planta general y unifilar (bocatoma, tubería y casa de máquinas ya están, de Renzo) |
-| Estructural | Estabilidad del barraje y de los muros; anclajes; casa de máquinas (E.030/E.060) |
+| Planos CAD (DXF) | Canal y planta general (bocatoma, tubería, casa de máquinas, desarenador y unifilar ya están) |
+| CFD adicional | Barraje/poza (resalto hidráulico) e inyector Pelton, si se quiere cubrir todas las obras |
 | Leer normas | 14 requisitos marcados "Por leer" (lista en `normativa/REPORTE_VERIFICACION.md`) |
+| Compilar PDF | Instalar `texlive-langspanish` (o Overleaf) para recompilar los volúmenes |
 | Validar con el docente | ¿Acepta el cambio del río Sandia al Inambari? |
 
 ## Dónde leer más

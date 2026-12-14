@@ -14,6 +14,8 @@ CONTENIDO (cada carpeta tiene su .tex y su .pdf):
  04 Esp. técnicas de montaje          10 Planos: lista de planos + 10 láminas A3 (10_Planos_A3.pdf)
  05 Cálculos justificativos              e imágenes PNG de cada lámina (10_PLANOS/imagenes)
  05-B Diseño de la turbina Pelton     11 Estudios básicos y TdR
+ 05-C Control y protecciones          05-E Simulación CFD del desarenador
+ 05-D Cálculo estructural             05-F Subestación, sistema eléctrico y SCADA
     (en la carpeta 05)                12 Anexos (+ Excel de hojas de cálculo)
                                       13 GIS (KML/GeoJSON) y código de cálculo Python
  EXPEDIENTE_COMPLETO.pdf = todos los volúmenes y las láminas A3 unidos en un solo archivo.
