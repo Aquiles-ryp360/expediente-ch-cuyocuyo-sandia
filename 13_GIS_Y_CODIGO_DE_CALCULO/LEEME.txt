@@ -13,6 +13,7 @@ calc/geo_comun.py                 Geometría común: eje referencial del río y 
 calc/mapas.py                     Planos de ubicación (PU-01) y planta general (PG-01), mapas A4.
 calc/planos_turbina.py            Láminas PT-01 (rodete + 3D), PT-02 (cuchara) y PT-03 (inyector) a escala.
 calc/planos_obras.py              Generador (método de Esson, inercia, volante) y lámina PH-01.
+calc/maqueta_3d.py                Maqueta 3D imprimible: terreno real en 9 piezas (1:10 000) + obras (STL en 16_MODELOS_3D/maqueta).
 calc/planos_cad.py                Planos CAD en DXF (ezdxf): PC-01 bocatoma, PC-02 tubería con anclajes, PC-03 canal/desarenador/cámara, PM-01 casa de máquinas.
 calc/estructural.py               Vol. 05-D: barraje, muros, anclajes de la tubería y casa de máquinas
 calc/cfd_desarenador.py          Vol. 05-E: CFD del desarenador (Navier-Stokes 2D psi-omega, sedimento euleriano+lagrangiano, RTD).
@@ -41,6 +42,7 @@ ORDEN DE EJECUCIÓN:
   python calc/cfd_desarenador.py  (CFD del desarenador; despues de calculos.py)
   python calc/sistema_electrico.py
   python calc/transitorios.py   (después de control.py y estructural_conduccion.py)
+  python calc/maqueta_3d.py     (aparte, no está en ejecutar_todo.sh: reescribe ~33 MB de STL)
   python calc/planos_cad.py    (DXF de PC-01, PC-02, PC-03 y PM-01 en dxf/, y sus PDF en figuras/cad_*.pdf)
   O todo junto, en el orden correcto: bash ejecutar_todo.sh --pdf
   -> recompilar los .tex de las carpetas 00 a 12 (incluido 10_PLANOS/10_Planos_A3.tex).

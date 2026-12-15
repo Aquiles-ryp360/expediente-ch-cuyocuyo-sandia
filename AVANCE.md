@@ -20,6 +20,7 @@
 - **Matriz normativa de 46 requisitos** (`normativa/`), cada uno con su artículo y verificación automática.
   Hoy hay **0 incumplimientos**: el caudal ecológico usa el 15 % de la R.J. 267-2019-ANA y se corrigió el generador sin margen.
 - **Modelos 3D** en `16_MODELOS_3D/`: STEP a escala real y STL verificados como sólidos cerrados (rodete 1:12, cuchara 1:3, inyector 1:15). Guía en `16_MODELOS_3D/LEEME.md`.
+- **Maqueta imprimible** en `16_MODELOS_3D/maqueta/`: terreno real (Copernicus 30 m) a 1:10 000 en 9 piezas de 160 mm con pasadores, pieza general 1:25 000 y todas las obras con las medidas del expediente (bocatoma, canal, desarenador, cámara de carga, tubería forzada, casa de máquinas, subestación); plano de armado en PDF.
 - Mapas, perfiles, capturas satelitales y GIS en `13_GIS_Y_CODIGO_DE_CALCULO/figuras` y `gis/`.
 
 ## Novedades de la tarde del 11-dic

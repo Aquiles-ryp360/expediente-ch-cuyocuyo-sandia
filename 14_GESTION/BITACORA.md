@@ -287,3 +287,19 @@ Continuación en la nube de la sesión del 14-dic (que se cortó en la PC). Rama
 **Pendiente:** que el docente acepte el cambio de río (Inambari); EMS y topografía reales; estudio de pre-operatividad del
 COES (PR-20) para los ajustes definitivos; revisar si se acepta un proyecto con VAN cercano a cero o se optimiza el costo
 (la línea de 138 kV es el 64 % del costo directo); DXF de la planta general.
+
+## 2026-12-15 — Maqueta 3D imprimible (terreno real y obras)
+
+**Hecho**
+- Nuevo `calc/maqueta_3d.py` (manifold3d + trimesh): terreno Copernicus GLO-30 a 1:10 000 (H = V) en 9 piezas de 160 mm
+  con pasadores y código grabado; pieza general 1:25 000; río trazado por D8 desde la bocatoma (coincide con el talweg del
+  GIS a < 50 m), quebradas, canal, tubería, obras y torres de la LT sobre el relieve.
+- Obras con las dimensiones de `resultados.json`, `estructural*.json` y `valores4.tex`: O1 bocatoma, O2 canal (1:100),
+  O3 desarenador (2 piezas), O4 cámara de carga, O5 tubería forzada (1:1000, 3 piezas), O6 casa de máquinas (edificio,
+  techo y puente grúa), O7 subestación. 23 STL, todos sólidos cerrados de un cuerpo y dentro de una cama de 220 mm.
+- `16_MODELOS_3D/maqueta/plano_de_armado.pdf`, vistas PNG y `resumen_maqueta.json`; LEEME actualizado.
+
+**Supuestos:** cama 220 × 220 mm; obras agrandadas en el terreno para que se vean; altura de márgenes de la bocatoma,
+equipos del patio y ubicación de la SET en el terreno son esquemáticos.
+
+**Pendiente:** confirmar la impresora del usuario; imprimir una pieza de prueba (T-B2, la más baja) para calibrar pasadores.
