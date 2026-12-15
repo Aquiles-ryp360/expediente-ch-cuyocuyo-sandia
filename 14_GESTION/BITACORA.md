@@ -254,3 +254,36 @@ sistema_electrico}.py` (nuevos); `05_CALCULOS_JUSTIFICATIVOS/{05E_Simulacion_CFD
 **Pendiente:** DXF de canal y planta general; extender la CFD al barraje/poza (resalto hidráulico) y al inyector Pelton;
 recompilar los PDF con babel español (falta `texlive-langspanish`); estudio de pre-operatividad del COES (PR-20) para los
 ajustes definitivos de protecciones; EMS para los parámetros geotécnicos reales.
+
+## 2026-12-15 — Cierre técnico: control, transitorios, barras, conexión al SEIN, SCADA y obras de conducción
+Continuación en la nube de la sesión del 14-dic (que se cortó en la PC). Rama `claude/project-thread-3j1zkf` del fork.
+
+**Hecho**
+- **Control (Vol. 05-C).** `calc/control.py` integra la columna de agua de forma implícita (antes oscilaba numéricamente con
+  el paso de tiempo usado) y se renombraron macros con nombres ambiguos. Ajustes del regulador: Kp 7.56, Ki 2.578, bp 4 %.
+- **Sistema eléctrico (Vol. 05-F reescrito, 19 p.).** `calc/sistema_electrico.py` ya no tiene números fijos: lee el
+  cortocircuito, los conductores y el regulador. Calcula:
+  barra 13.8 kV en platina Cu 80×10 (1250 A, 16 kA; σ 28.7 MPa; Smín 116 mm²);
+  barra 138 kV en tubo Al 4" sch 40 (1250 A, 31.5 kA; flecha 34 < 50 mm; corona V0 401 kV);
+  coordinación de aislamiento con Ka por altitud (SET y línea a 4790 m: 14 discos); neutro por resistencia (1304 Ω, 6.1 A);
+  flujo de potencia de la LT con modelo π (SIL 49.9 MW, Ferranti 139.4 kV, pérdidas 1.62 %, tensión en ±5 %);
+  curva de capacidad del generador. Diagramas nuevos: celdas 13.8 kV, servicios auxiliares, red SCADA (IEC 61850 PRP,
+  IEC 62443), HMI, lazos de control, P&ID y lógica de disparo. Unifilar también en DXF (`dxf/PE-01_Unifilar.dxf`).
+- **Transitorios con tubería compartida** (`calc/transitorios.py`, nuevo, `valores12.tex`). Dos unidades sobre la misma
+  tubería: disparo de U1 con U2 en el SEIN (324 rpm, +1.5 % de presión, U2 varía 2.2 %); disparo de la línea (329 rpm,
+  +3.0 %); falla del deflector (423 rpm, actúa el relé 12 a 3.8 s y el 86M). Control de nivel de la cámara de carga:
+  sin él la cámara se vacía en 59 s si baja el canal; con él, el nivel baja 44 cm (banda de 50 cm).
+- **Obras de conducción (Vol. 05-D, `calc/estructural_conduccion.py` nuevo, `valores11.tex`).** Muros en voladizo con
+  ACI 350 (Sd 1.3), sismo Seed–Whitman y flotación. Canal 0.20 m; desarenador 0.30 m con losa de 0.40 m y **subdrenaje
+  obligatorio** (FS 1.14); cámara de carga redimensionada a **8 × 15 × 6.20 m** (antes 15 × 6 × 4.5 m, que no dejaba banda
+  de control), muros de 0.60 m.
+- **Metrados y presupuesto** (`complementos.py`) usan esos espesores. **La economía queda marginal: TIR 12.0 %, VAN −0.15
+  MUS$, B/C 1.00** (antes TIR 12.2 %). Textos de los Vol. 00 y 08 ajustados.
+- **Planos:** nueva lámina **PC-03** (canal, desarenador y cámara de carga, DXF); PH-01 con la cámara nueva; lámina PE-01
+  arreglada (no compilaba por `max totalheight`). Imágenes PNG de `10_PLANOS/imagenes/` regeneradas, con PC-01, PC-02, PC-03 y PE-02.
+- `ejecutar_todo.sh --pdf` corre completo; `verificar_normativa.py`: **56 requisitos, 0 NO CUMPLE, 0 errores**. Todos los
+  volúmenes compilan sin errores ni líneas fuera de margen de más de 20 pt. `EXPEDIENTE_COMPLETO.pdf`: **193 páginas**.
+
+**Pendiente:** que el docente acepte el cambio de río (Inambari); EMS y topografía reales; estudio de pre-operatividad del
+COES (PR-20) para los ajustes definitivos; revisar si se acepta un proyecto con VAN cercano a cero o se optimiza el costo
+(la línea de 138 kV es el 64 % del costo directo); DXF de la planta general.

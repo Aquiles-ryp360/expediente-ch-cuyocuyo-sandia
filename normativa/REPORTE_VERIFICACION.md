@@ -1,4 +1,4 @@
-# Reporte de verificación normativa — 2026-12-14
+# Reporte de verificación normativa — 2026-12-15
 
 Generado por `normativa/verificar_normativa.py`. No editar a mano.
 

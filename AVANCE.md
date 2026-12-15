@@ -1,4 +1,4 @@
-# Avance del expediente — resumen para el equipo (11-dic-2026, actualizado en la tarde)
+# Avance del expediente — resumen para el equipo (actualizado el 15-dic-2026)
 
 ## Lo más importante
 1. **Cambiamos de sitio.** El esquema Cuyocuyo–Sandia que traíamos tenía errores de fondo:
@@ -8,7 +8,7 @@
    - la captación caía dentro del **Paisaje Cultural Cuyocuyo**, que es Patrimonio de la Nación.
 2. **Se evaluaron 51 222 esquemas** en toda la provincia de Sandia, con datos oficiales: DEM Copernicus, caudales SENAMHI y
    restricciones de INGEMMET (peligros, patrimonio, áreas protegidas, minería). El mejor sitio es el
-   **río Inambari aguas abajo de Limbani**: 20 MW y 118 GWh/año, con TIR de 12.6 %.
+   **río Inambari aguas abajo de Limbani**: 20 MW y 118 GWh/año. Con los metrados corregidos del 15-dic la TIR es 12.0 % y el VAN queda en cero (proyecto marginal).
 3. **Sí hay acceso**: Juliaca → Limbani (vías existentes) → 28 km de trocha PU-503, que el proyecto mejora a afirmado.
 4. **Conexión**: línea de 138 kV de 112.5 km hasta la SET Ananea (Electro Puno).
 
@@ -37,13 +37,22 @@
   comunicaciones con el COES, señales, enclavamientos, matriz de disparo/bloqueo 86E/86M). Láminas PE-01 y PE-02.
 - **Silletas** de la tubería diseñadas estructuralmente (Vol. 05-D, CT-EST-08). Normas: **42 verificadas, 0 incumplimientos**.
 
+## Cierre técnico del 15-dic-2026 (hecho)
+- **Vol. 05-F reescrito (19 p.)**: barras calculadas (13.8 kV en platina Cu 80×10; 138 kV en tubo Al 4"), aislamiento
+  a 4790 m, neutro de generadores, **conexión al SEIN** con flujo de potencia de la línea, curva de capacidad,
+  protecciones y **qué pasa cuando una turbina se dispara** (simulado con las dos unidades en la misma tubería), control
+  de nivel de la cámara de carga y **SCADA completo** (niveles, red, HMI, lazos, P&ID, señales, enclavamientos).
+- **Vol. 05-D**: muros y losas del canal, desarenador y cámara de carga. La cámara crece a 8 × 15 × 6.20 m.
+- **Lámina PC-03** nueva (DXF). Todo se recalcula con `ejecutar_todo.sh --pdf`; normas: **56 requisitos, 0 incumplimientos**.
+- `EXPEDIENTE_COMPLETO.pdf`: 193 páginas.
+
 ## Qué falta (se puede repartir)
 | Tarea | Detalle |
 |---|---|
-| Planos CAD (DXF) | Canal y planta general (bocatoma, tubería, casa de máquinas, desarenador y unifilar ya están) |
+| Planos CAD (DXF) | Planta general (bocatoma, tubería, canal, desarenador, cámara, casa de máquinas y unifilar ya están) |
 | CFD adicional | Barraje/poza (resalto hidráulico) e inyector Pelton, si se quiere cubrir todas las obras |
 | Leer normas | 14 requisitos marcados "Por leer" (lista en `normativa/REPORTE_VERIFICACION.md`) |
-| Compilar PDF | Instalar `texlive-langspanish` (o Overleaf) para recompilar los volúmenes |
+| Economía | VAN ≈ 0: decidir si se acepta o se optimiza el costo (la línea de 138 kV es el 64 % del costo directo) |
 | Validar con el docente | ¿Acepta el cambio del río Sandia al Inambari? |
 
 ## Dónde leer más

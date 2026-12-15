@@ -347,15 +347,20 @@ def lamina_secciones():
     # ---------------- (4) Cámara de carga (1:100)
     e4 = 0.100
     zw = R["Z_cc"]; D = R["D"]; hs = R["h_sum"]
-    zfondo = zw - (0.30 + D + hs)
-    ax4 = ejes_escala(fig, 205, 12, 96, 108, -2.0, zfondo - 1.6, e4)
-    Lcc = 6.0
-    hatch_rect(ax4, -0.3, zfondo - 0.4, Lcc + 0.6, 0.4, hatch="////")
-    hatch_rect(ax4, -0.3, zfondo, 0.3, zw + 0.6 - zfondo, hatch="////")
-    hatch_rect(ax4, Lcc, zfondo + 0.3 + D, 0.3, zw + 0.6 - (zfondo + 0.3 + D), hatch="////")
-    hatch_rect(ax4, Lcc, zfondo - 0.4, 0.3, 0.7, hatch="////")
+    fe = RES / "estructural_conduccion.json"
+    K = json.load(open(fe))["camara"] if fe.exists() else dict(L=15, t=0.30, e=0.40, banda=0.0)
+    zfondo = zw - (0.30 + D + hs + K["banda"])                 # banda de regulación del control de nivel (Vol. 05-F)
+    ax4 = ejes_escala(fig, 205, 12, 96, 108, -2.0, zfondo - 1.9, e4)
+    Lcc = 6.0                                       # largo dibujado (tramo interrumpido); el real sale del Vol. 05-D
+    tk, ek = K["t"], K["e"]
+    hatch_rect(ax4, -tk, zfondo - ek, Lcc + 2 * tk, ek, hatch="////")
+    hatch_rect(ax4, -tk, zfondo, tk, zw + 0.6 - zfondo, hatch="////")
+    hatch_rect(ax4, Lcc, zfondo + 0.3 + D, tk, zw + 0.6 - (zfondo + 0.3 + D), hatch="////")
+    hatch_rect(ax4, Lcc, zfondo - ek, tk, 0.3 + ek, hatch="////")
+    for xb in (1.0, 1.3):                                               # símbolo de tramo interrumpido
+        ax4.plot([xb, xb + 0.15, xb - 0.15, xb], [zfondo - ek - 0.1, zfondo + 1.0, zfondo + 2.0, zw + 0.7], color="k", lw=0.5)
     ax4.add_patch(Rectangle((0, zfondo), Lcc, zw - zfondo, fc=AGUA, ec="none", alpha=0.6))
-    ax4.add_patch(Rectangle((Lcc + 0.3, zfondo + 0.3), 2.5, D, fc=AGUA, ec="k", lw=0.8))
+    ax4.add_patch(Rectangle((Lcc + tk, zfondo + 0.3), 2.5, D, fc=AGUA, ec="k", lw=0.8))
     ax4.plot([Lcc + 0.3, Lcc + 2.8], [zfondo + 0.3 + D / 2] * 2, ls=CL, lw=0.4, color="#444")
     ax4.plot([3.6, 3.6 + (zw + 0.4 - zfondo) / math.tan(math.radians(75))], [zfondo, zw + 0.4], color="k", lw=1.2)
     ax4.text(3.0, zw + 0.5, "Rejilla fina 75°", fontsize=5.6, ha="right")
@@ -366,10 +371,10 @@ def lamina_secciones():
     ax4.text(Lcc + 0.7, zw + 1.0, "Tubo de\naireación", fontsize=5.4)
     nivel(ax4, -1.5, zw, f"N. agua {zw:.2f}", e4, color="#1e6fb0")
     nivel(ax4, 1.0, zfondo, f"Fondo {zfondo:.2f}", e4)
-    cota(ax4, (Lcc - 0.4, zfondo + 0.3 + D), (Lcc - 0.4, zw), 8, f"hs = {hs:.2f}", e4)
+    cota(ax4, (Lcc - 0.4, zfondo + 0.3 + D), (Lcc - 0.4, zw), 8, f"hs + banda = {zw - zfondo - 0.3 - D:.2f}", e4)
     cota(ax4, (Lcc + 1.6, zfondo + 0.3), (Lcc + 1.6, zfondo + 0.3 + D), 0, f"Ø {D:.2f}", e4)
-    cota(ax4, (0, zfondo - 0.4), (Lcc, zfondo - 0.4), -6, f"{Lcc:.2f}", e4)
-    ax4.text(2.6, zfondo - 1.55, "4. CÁMARA DE CARGA (CORTE) — ESC. 1:100", fontsize=7.5, weight="bold", ha="center", va="bottom")
+    cota(ax4, (0, zfondo - ek), (Lcc, zfondo - ek), -6, f"L = {K['L']:.2f} (ver PC-03)", e4)
+    ax4.text(2.6, zfondo - 1.85, "4. CÁMARA DE CARGA (CORTE) — ESC. 1:100", fontsize=7.5, weight="bold", ha="center", va="bottom")
     ax4.text(1.2, zw + 1.25, f"Aliviadero lateral L = {R['L_alv']:.0f} m\nVolumen útil ≥ {R['Vol_cc']:.0f} m³", fontsize=5.6)
 
     filas = [["Q diseño / captación", f"{R['Qd']:.2f} / {R['Qcap']:.2f} m³/s"], ["Q100 (diseño bocatoma)", f"{R['Q100']:.1f} m³/s"],
