@@ -30,6 +30,8 @@ R = json.load(open(RES / "resultados.json"))
 # Vol. 05-D: geometría estructural (anclajes, barraje, muros, casa). Ejecutar calc/estructural.py ANTES de este script.
 EST = json.load(open(RES / "estructural.json", encoding="utf-8"))
 ME = EST["metrado"]
+# Vol. 05-D (obras de conducción): espesores y volúmenes de canal, desarenador y cámara. Ejecutar calc/estructural_conduccion.py ANTES.
+EC = json.load(open(RES / "estructural_conduccion.json", encoding="utf-8"))
 plt.rcParams.update({"font.family": "serif", "font.size": 9.5, "axes.grid": True, "grid.alpha": 0.3,
                      "axes.spines.top": False, "axes.spines.right": False})
 AZ, AZ2, AMB, ROJ, VER, GR = "#0B3D91", "#1E88E5", "#FF8F00", "#C62828", "#2E7D32", "#6b7280"
@@ -253,26 +255,28 @@ m("02.06", "Encofrado y desencofrado", "m2", (c_muros + c_capt) / 0.35 + 2 * L_b
 m("02.07", "Acero de refuerzo fy=4200 kg/cm2", "kg", 30 * c_barr + 80 * (c_poza + c_muros + c_capt), "02 BOCATOMA")
 m("02.08", "Enrocado de protección aguas abajo", "m3", L_b * 8 * 1.2, "02 BOCATOMA")
 # 03 desarenador
-c_des = (Nn_des + 1) * (Ld + Lt_d) * (hd + 0.8) * 0.30 + (Bd + 0.9) * (Ld + Lt_d) * 0.30   # (N+1) tabiques + losa de fondo
+ED = EC["desarenador"]
+c_des = ED["c"] * (Ld + Lt_d) / Ld          # muros, tabiques y losa del Vol. 05-D, más la cámara de distribución y la transición
 m("03.01", "Excavación (desarenador)", "m3", (Bd + 3) * (Ld + Lt_d + 4) * (hd + 1.5), "03 DESARENADOR")
 m("03.02", "Concreto f'c=210 kg/cm2 desarenador y transiciones", "m3", c_des, "03 DESARENADOR")
-m("03.03", "Encofrado y desencofrado", "m2", 2 * (Nn_des + 1) * (Ld + Lt_d) * (hd + 0.8), "03 DESARENADOR")
-m("03.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", 80 * c_des, "03 DESARENADOR")
+m("03.03", "Encofrado y desencofrado", "m2", 2 * (Nn_des + 1) * (Ld + Lt_d) * ED["H"], "03 DESARENADOR")
+m("03.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", ED["kg_m3"] * c_des, "03 DESARENADOR")
 # 04 canal
-c_canal_ml = 2 * Hc * 0.20 + (bc + 0.40) * 0.20
+c_canal_ml = EC["canal"]["c_ml"]             # Vol. 05-D: muros y losa por metro
 m("04.01", "Excavación en ladera (canal)", "m3", Lc * (bc + 1.4) * (Hc + 0.5) * 1.5, "04 CANAL DE CONDUCCIÓN")
 m("04.02", "Concreto f'c=210 kg/cm2 canal", "m3", Lc * c_canal_ml, "04 CANAL DE CONDUCCIÓN")
 m("04.03", "Concreto f'c=210 kg/cm2 losa de cubierta (30 % de la longitud)", "m3", 0.30 * Lc * 0.15 * (bc + 0.4), "04 CANAL DE CONDUCCIÓN")
 m("04.04", "Encofrado y desencofrado", "m2", Lc * 2 * 2 * Hc, "04 CANAL DE CONDUCCIÓN")
-m("04.05", "Acero de refuerzo fy=4200 kg/cm2", "kg", 60 * Lc * c_canal_ml, "04 CANAL DE CONDUCCIÓN")
+m("04.05", "Acero de refuerzo fy=4200 kg/cm2", "kg", EC["canal"]["kg_m3"] * Lc * c_canal_ml, "04 CANAL DE CONDUCCIÓN")
 m("04.06", "Juntas de dilatación con water-stop (cada 6 m)", "m", (Lc / 6) * (2 * Hc + bc), "04 CANAL DE CONDUCCIÓN")
 m("04.07", "Alcantarillas y pases de quebrada", "u", 8, "04 CANAL DE CONDUCCIÓN")
 # 05 cámara de carga
-c_cc = 2 * (15 + 6) * 4.5 * 0.30 + 15 * 6 * 0.40 + 25
-m("05.01", "Excavación (cámara de carga)", "m3", 18 * 9 * 5.5, "05 CÁMARA DE CARGA")
+CC = EC["camara"]
+c_cc = CC["c"]                               # Vol. 05-D: muros, losa, aliviadero y canal de demasías
+m("05.01", "Excavación (cámara de carga)", "m3", (CC["B"] + 2 * CC["t"] + 3) * (CC["L"] + 3) * (CC["H"] + CC["e"] + 0.5), "05 CÁMARA DE CARGA")
 m("05.02", "Concreto f'c=210 kg/cm2 cámara, aliviadero y canal de demasías", "m3", c_cc, "05 CÁMARA DE CARGA")
-m("05.03", "Encofrado y desencofrado", "m2", 2 * 2 * (15 + 6) * 4.5, "05 CÁMARA DE CARGA")
-m("05.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", 80 * c_cc, "05 CÁMARA DE CARGA")
+m("05.03", "Encofrado y desencofrado", "m2", 2 * 2 * (CC["B"] + CC["L"]) * CC["H"], "05 CÁMARA DE CARGA")
+m("05.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", CC["kg_m3"] * c_cc, "05 CÁMARA DE CARGA")
 # 06 tubería forzada (obra civil)
 m("06.01", "Excavación para anclajes y silletas", "m3", 1.3 * (V_anc_tot + 1.2 * len(s_pos)), "06 TUBERÍA FORZADA -- OBRA CIVIL")
 m("06.02", "Concreto ciclópeo f'c=175 kg/cm2 + 30 % PG en bloques de anclaje", "m3", V_anc_tot, "06 TUBERÍA FORZADA -- OBRA CIVIL")
