@@ -135,7 +135,8 @@ def construir(M, S=None):
     Lp = (pc["n"] - 1) * pc["paso"]
     borde_p = np.vstack([np.c_[Xp, np.full(len(Xp), Yp[0]), Zp[0]], np.c_[np.full(len(Yp), Xp[-1]), Yp, Zp[:, -1]],
                          np.c_[Xp[::-1], np.full(len(Xp), Yp[-1]), Zp[-1, ::-1]], np.c_[np.full(len(Yp), Xp[0]), Yp[::-1], Zp[::-1, 0]]])
-    O["faldon"] = M.agregar(G.pared(borde_p, borde_p[:, 2] - 8.0, borde_p[:, 2], (0.36, 0.33, 0.27)), grupo="sitio", recorte=False)
+    O["faldon"] = M.agregar(G.pared(borde_p, borde_p[:, 2] - 30.0, borde_p[:, 2], (0.32, 0.25, 0.18)), grupo="sitio", recorte=False, sombra=False, modo=2, emis=1.0)
+    O["faldon"].huecos = 1                         # su cara de atrás se ve como talud de tierra
     M.huecos.append((pc["x0"] + Lp / 2, pc["y0"] + Lp / 2, 0.0, -Lp / 2 + 1, Lp / 2 - 1, -Lp / 2 + 1, Lp / 2 - 1, 2))
 
     # ---- río ---------------------------------------------------------------------------------

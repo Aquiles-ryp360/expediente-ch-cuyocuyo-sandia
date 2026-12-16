@@ -173,7 +173,7 @@ def guion(X):
                            "hacia una ventana lateral protegida por una rejilla."]),
                (9.0, 17.6, ["El desripiador y el canal de limpia devuelven al río piedras y grava;",
                             f"en la avenida de diseño ({f0(R['Q100'])} m³/s) el agua pasa sobre el barraje."])]
-        return dict(cam=(o, c), fov=42, grupos=["sitio", "techo", "lt"], etiquetas=et, textos=txt, sombra=(boc_c, 170), sin_lt=True,
+        return dict(cam=(o, c), fov=42, grupos=["sitio", "techo", "lt"], etiquetas=et, textos=txt, sombra=(boc_c, 170), sin_lt=True, cerca_parche=True,
                     panel=("Bocatoma", [("Caudal captado", f"{f2(R['Qcap'])} m³/s"), ("Altura del barraje", f"{f1(R['P_barr'])} m"),
                                         ("Ancho del cauce", f"{f0(Bw)} m"), ("Avenida de diseño", f"{f0(R['Q100'])} m³/s"),
                                         ("Muros de encauzamiento", f"{f1(Hm)} m"), ("Cota de captación", f"{f0(R['Z_cap'])} msnm")], (0.6, 17.6)))
@@ -207,13 +207,13 @@ def guion(X):
         X.sedimento(t)
         dg = O["des_geo"]
         et = [(S.m_des.a_mundo([[dg["xe"] / 2, 0, 0.5]])[0], "Transición de entrada", 1.5, 15.5, -1),
-              (S.m_des.a_mundo([[(dg["xe"] + dg["xs"]) / 2, -dg["Bt"] / 2 + 3, 0.5]])[0], "4 naves de decantación", 2.5, 15.5, 1),
+              (S.m_des.a_mundo([[(dg["xe"] + dg["xs"]) / 2, -dg["Bt"] / 2 + 3, 0.5]])[0], "4 naves de decantación", 2.5, 15.5, -1, 1.6),
               (S.m_des.a_mundo([[dg["xs"] + 4, 0, 0.5]])[0], "Vertedero de salida", 3.5, 15.5, 1)]
         txt = [(0.6, 7.8, [f"En el desarenador el agua se frena a {f2(R['v_h_des'])} m/s: la arena",
                            f"de {f2(D_MM)} mm o más cae al fondo antes de salir (vista acelerada)."]),
                (8.0, 15.6, ["Así no desgasta las cucharas de las turbinas. Cada nave",
                             "se purga por el fondo sin parar la central."])]
-        return dict(cam=(o, c), fov=42, grupos=["sitio", "techo", "lt"], textos=txt, etiquetas=et, sombra=(des_c, 110), sin_lt=True,
+        return dict(cam=(o, c), fov=42, grupos=["sitio", "techo", "lt"], textos=txt, etiquetas=et, sombra=(des_c, 110), sin_lt=True, cerca_parche=True,
                     panel=("Desarenador", [("Naves", f"{int(R['N_nave'])} × {f2(R['B_d_nave'])} m"), ("Longitud de decantación", f"{f0(R['L_d'])} m"),
                                            ("Profundidad útil", f"{f1(R['h_d'])} m"), ("Velocidad horizontal", f"{f2(R['v_h_des'])} m/s"),
                                            ("Partícula de diseño", f"{f2(D_MM)} mm"), ("Caída de la partícula", f"{f2(W_SED * 100)} cm/s")], (0.6, 15.6)))
@@ -523,6 +523,7 @@ def render_cuadro(X, c, ic, t, u, lista):
     M = X.M
     X.nube.poner(np.zeros((0, 3)), None, None); X.sed.poner(np.zeros((0, 3)), None, None)
     d = c["fn"](t, u)
+    X.O["terreno"].sombra = not d.get("cerca_parche", False)   # el borde del terreno grueso dejaba una sombra fina sobre el parche de 2 m
     if d.get("sin_lt") and d.get("grupos"):
         d["grupos"] = [g for g in d["grupos"] if g != "lt"]
     X.ambiente(d.get("ambiente", "sitio"))

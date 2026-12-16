@@ -8,7 +8,7 @@ ayuda, un gráfico (sección del canal, presión en la tubería con golpe de ari
 |---|---|
 | `PCH_Inambari-Limbani_recorrido_del_agua.mp4` | Video completo, 1920 × 1080, 24 cuadros/s, ≈ 3 min 25 s, sin audio |
 | `PCH_Inambari-Limbani_recorrido_del_agua.srt` | Los textos del video como subtítulos (para leerlos aparte o traducirlos) |
-| `capitulos/capNN.mp4` | Cada capítulo por separado, para insertarlo en una exposición |
+| `capitulos/capNN.mp4` | Cada capítulo por separado (no se sube al repositorio por su peso; se generan con `--caps`) |
 | `fotos/NN_*.png` | Una imagen fija de cada capítulo, para el informe o las diapositivas |
 
 ## Capítulos
