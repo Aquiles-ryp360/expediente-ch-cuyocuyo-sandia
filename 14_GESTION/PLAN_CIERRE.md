@@ -1,12 +1,13 @@
 # Plan de cierre del expediente — PCH Inambari–Limbani
 
-> Entrega al Ing. Gregorio Meza Marocho: **sábado 19 de diciembre de 2026** (fecha fijada del curso).
-> Plan armado el 12-dic-2026. Contenido congelado el **jueves 17 a las 20:00**; el viernes 18 es solo para compilar y
-> revisar, y el sábado 19 queda de margen.
+> Entrega al Ing. Gregorio Meza Marocho: **cierre del Aula Virtual el viernes 18 de diciembre de 2026 a las 23:00**
+> (1 solo intento, archivo de 100 MB como máximo). Renzo lo confirmó el 12-dic (antes se había anotado sábado 19).
+> Contenido congelado el **miércoles 16 a las 20:00**; el jueves 17 es solo para compilar y revisar, y el viernes 18 se sube
+> el archivo con margen (antes de las 18:00), porque hay un solo intento.
 >
 > **Actualización 12-dic (compilación adelantada):** a pedido de Renzo, el expediente completo ya se compiló el 12-dic
-> (rama `cierre-adelantado`, 159 páginas) para que el equipo tenga del 13 al 17 para revisarlo. Las tareas 1, 3, 5 y 7
-> están hechas, la 2 en parte y la 4 en parte (ver la tabla). Del 13 al 17 el trabajo es **revisar**, completar lo marcado
+> (rama `cierre-adelantado`, 159 páginas) para que el equipo tenga del 13 al 16 para revisarlo. Las tareas 1, 3, 5 y 7
+> están hechas, la 2 en parte y la 4 en parte (ver la tabla). Del 13 al 16 el trabajo es **revisar**, completar lo marcado
 > como pendiente y volver a compilar solo si algo cambia.
 
 ## 1. Qué falta
@@ -45,13 +46,12 @@ Los números salen solo de `13_GIS_Y_CODIGO_DE_CALCULO/calc/*.py` (regla de `CLA
 | **Dom 13** | Metrados (Vol. 07) con el 05-D | DXF bocatoma | DXF casa de máquinas vertical | E.050, CNE-S (Tabla 232-1) |
 | **Lun 14** | Presupuesto (Vol. 08); revisar que el VAN/TIR siga bien | DXF desarenador | DXF perfil de tubería con anclajes | D.L. 1002, COES PR-20, RPAAE |
 | **Mar 15** | Nombres en carátulas; Vol. 00 con el 05-D en el índice | DXF canal | DXF planta general | Leyes 29785 y 29763, Ley General de Minería |
-| **Mié 16** | Revisar PR de B y C | Láminas a PDF A3 en el Vol. 10 | Unifilar 13.8/138 kV; láminas a PDF A3 | Tildes, márgenes y fecha "Diciembre de 2026" |
-| **Jue 17** | **Congelar a las 20:00**; recompilar todo y armar `EXPEDIENTE_COMPLETO.pdf` | Revisar el Vol. 05-D contra sus planos | Revisar el Vol. 10 completo | Correr `verificar_normativa.py`; Anexo B del Vol. 12 |
-| **Vie 18** | Compilación final; impresión si se entrega en papel | Revisión cruzada: Vols. 01–04 | Revisión cruzada: Vols. 05–06 | Revisión cruzada: Vols. 07–12 |
-| **Sáb 19** | **Entrega** (margen para imprevistos) | | | |
+| **Mié 16** | Revisar PR de B y C; **congelar a las 20:00** | Láminas a PDF A3 en el Vol. 10 | Unifilar 13.8/138 kV; láminas a PDF A3 | Correr `verificar_normativa.py`; Anexo B del Vol. 12 |
+| **Jue 17** | Recompilar todo y armar `EXPEDIENTE_COMPLETO.pdf`; comprobar que pese menos de 100 MB (hoy pesa 16 MB) | Revisión cruzada: Vols. 01–04 y 05-D contra sus planos | Revisión cruzada: Vols. 05–06 y Vol. 10 | Revisión cruzada: Vols. 07–12 |
+| **Vie 18** | **Subir al Aula Virtual antes de las 18:00** (cierra a las 23:00, un solo intento); impresión si se entrega en papel | Comprobar que el archivo subido abre | | |
 
 ## 4. Reglas para no fallar la fecha
-1. Después del jueves 17 a las 20:00 solo se corrigen errores; no se agrega contenido nuevo.
+1. Después del miércoles 16 a las 20:00 solo se corrigen errores; no se agrega contenido nuevo.
 2. Cada PR debe compilar su volumen sin errores y dejar `verificar_normativa.py` con 0 NO CUMPLE.
 3. Si una tarea se atrasa más de un día, se avisa en el grupo y A la reasigna.
 4. Lo que no esté verificado en campo (geotecnia, aforos, topografía) se declara como supuesto o modelado; no se inventan datos.
@@ -59,9 +59,9 @@ Los números salen solo de `13_GIS_Y_CODIGO_DE_CALCULO/calc/*.py` (regla de `CLA
 ## 5. Decisiones que tiene que tomar el equipo
 - Formato de los planos: DXF + PDF A3 (propuesto), o A1 con rótulo de la UNA.
 - Nombres y orden de los 4 integrantes en las carátulas.
-- Si la entrega es solo en PDF o también impresa (si es impresa, imprimir el viernes 18).
+- Si la entrega es solo en PDF o también impresa (si es impresa, imprimir el jueves 17).
 
-## 6. Revisión del equipo (13 al 17 de diciembre)
+## 6. Revisión del equipo (13 al 16 de diciembre)
 Con el expediente ya compilado, cada integrante revisa su parte en `EXPEDIENTE_COMPLETO.pdf` y anota errores en un PR:
 - **A (Renzo):** Vols. 00, 07 y 08. El resultado económico quedó marginal (VAN 0.89 M US$, TIR 12.3 %; negativo con +20 %
   de inversión, −20 % de precio o año seco). Decidir si se acepta así o se revisa algún supuesto de costo.

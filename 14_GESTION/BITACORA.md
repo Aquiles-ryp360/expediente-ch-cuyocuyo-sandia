@@ -218,6 +218,12 @@ continúa en la rama `continuar-cierre`.
 CIRA, Ley Forestal, LGM y los estándares IEC/IEEE, que son de pago y sólo se citan); 232.C.1.c (5 mA) e hipótesis de hielo
 (Regla 250); DXF de desarenador, canal, planta general y unifilar; recompilar los PDF con babel español.
 
+## 2026-12-12 (3) — Plan de cierre para un cierre el viernes 18 (rama `plan-cierre-viernes`, sin fusionar)
+- El evento de entrega del calendario de Renzo dice que el Aula Virtual cierra el **viernes 18-dic a las 23:00**, con un solo
+  intento y 100 MB como máximo; el plan usaba el sábado 19. Versión alternativa de `PLAN_CIERRE.md`: congelar el miércoles 16
+  a las 20:00, compilar el jueves 17 y subir el viernes 18 antes de las 18:00. `EXPEDIENTE_COMPLETO.pdf` pesa 16 MB.
+- Renzo confirmó el 12-dic que el cierre es el viernes 18 a las 23:00.
+
 ## 2026-12-14 — Reevaluación: desarenador, CFD, subestación/SCADA y silletas
 **Reevaluación completa del expediente** (auditoría parte por parte) y corrección de errores/huecos.
 
@@ -315,6 +321,8 @@ equipos del patio y ubicación de la SET en el terreno son esquemáticos.
   carga, tubería forzada (gráfico de presión con golpe de ariete), casa de máquinas, turbina y generador, regulación ante
   un disparo (deflector y cierre de aguja en 20 s), restitución, subestación y SEIN, resumen de potencia y créditos.
   Cifras leídas de `resultados/*.json`, sin valores escritos a mano.
+- Integrado el `main` de Renzo (gaelrenzo, commit 3052873): plan de cierre con entrega en el Aula Virtual el **viernes 18 a
+  las 23:00** (un intento, 100 MB máx.). No toca datos del diseño, así que el video no cambia.
 - Salida en `17_ANIMACIONES/`: video completo, capítulos sueltos, subtítulos `.srt`, una imagen por capítulo y `LEEME.md`.
 
 **Supuestos:** textura del terreno ilustrativa (sin imagen satelital); desarenador y casa movidos unos metros para asentar en
