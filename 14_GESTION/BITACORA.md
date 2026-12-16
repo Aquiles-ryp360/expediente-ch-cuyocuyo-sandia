@@ -303,3 +303,21 @@ COES (PR-20) para los ajustes definitivos; revisar si se acepta un proyecto con 
 equipos del patio y ubicación de la SET en el terreno son esquemáticos.
 
 **Pendiente:** confirmar la impresora del usuario; imprimir una pieza de prueba (T-B2, la más baja) para calibrar pasadores.
+
+## 2026-12-16 — Animaciones de toda la central (video 1080p)
+
+**Hecho**
+- Nuevo paquete `calc/animacion/` (motor 3D propio con moderngl sin pantalla, ffmpeg): terreno Copernicus ajustado a las
+  cotas de diseño (parche fino de 2 m en la bocatoma), río con agua animada, todas las obras desde los sólidos de la maqueta,
+  tubería con silletas y anclajes, casa de máquinas sin techo, grupo Pelton con los STL del rodete y del inyector,
+  generador, subestación y LT 138 kV.
+- Guion de 14 capítulos (3 min 25 s) siguiendo el agua: bocatoma, canal, desarenador (sedimentación acelerada), cámara de
+  carga, tubería forzada (gráfico de presión con golpe de ariete), casa de máquinas, turbina y generador, regulación ante
+  un disparo (deflector y cierre de aguja en 20 s), restitución, subestación y SEIN, resumen de potencia y créditos.
+  Cifras leídas de `resultados/*.json`, sin valores escritos a mano.
+- Salida en `17_ANIMACIONES/`: video completo, capítulos sueltos, subtítulos `.srt`, una imagen por capítulo y `LEEME.md`.
+
+**Supuestos:** textura del terreno ilustrativa (sin imagen satelital); desarenador y casa movidos unos metros para asentar en
+el relieve; patio de llaves, torres y compuertas esquemáticos; giro del rodete ralentizado y caída de la arena acelerada ×12.
+
+**Pendiente:** narración en audio si se quiere proyectar sin texto; foto satelital real cuando haya acceso al servidor de imágenes.
