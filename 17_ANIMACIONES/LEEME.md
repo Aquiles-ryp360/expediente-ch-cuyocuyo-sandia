@@ -8,6 +8,9 @@ ayuda, un gráfico (sección del canal, presión en la tubería con golpe de ari
 |---|---|
 | `PCH_Inambari-Limbani_recorrido_del_agua.mp4` | Video completo, 1920 × 1080, 24 cuadros/s, ≈ 3 min 25 s, sin audio |
 | `PCH_Inambari-Limbani_recorrido_del_agua.srt` | Los textos del video como subtítulos (para leerlos aparte o traducirlos) |
+| `PCH_Inambari-Limbani_recorrido_del_agua_narrado.mp4` | **Versión con narración en español y fondo suave**, 1920 × 1080, ≈ 3 min 32 s, 71 MB (cabe en el límite de 100 MB del Aula Virtual) |
+| `PCH_Inambari-Limbani_recorrido_del_agua_narrado.srt` | Subtítulos de lo que dice la voz, sincronizados con la versión narrada |
+| `PCH_Inambari-Limbani_narracion.mp3` | Solo el audio (voz + fondo) de la versión narrada |
 | `capitulos/capNN.mp4` | Cada capítulo por separado (no se sube al repositorio por su peso; se generan con `--caps`) |
 | `fotos/NN_*.png` | Una imagen fija de cada capítulo, para el informe o las diapositivas |
 
@@ -69,3 +72,14 @@ Los archivos intermedios (`datos/animacion/`) se regeneran solos y no se suben a
 - **El giro del rodete está ralentizado** (a 300 rpm no se vería) y **la caída de la arena está acelerada ×12**.
 - Las partículas luminosas que viajan por la ruta y por la línea son una ayuda visual del sentido del flujo, no una
   velocidad real.
+
+## Versión narrada
+
+- Voz: **Alvaro** (español latino, clara), generada con ElevenLabs (modelo `eleven_v4`), una toma por capítulo.
+- Cada capítulo lleva su propia narración, que empieza 0.6 s después de que el capítulo arranca. Donde la voz dura más
+  que la escena (capítulos 1, 2, 3 y 10), la escena se alarga congelando un cuadro justo antes del fundido a negro
+  (entre 1.6 y 2.4 s); la voz **no** se aceleró. Por eso el video narrado dura ≈ 3 min 32 s en vez de 3 min 25 s.
+- **Los capítulos 8 (Casa de máquinas), 11 (Restitución al río) y 14 (Créditos) no tienen voz**: ElevenLabs bloqueó la
+  cuenta gratuita a mitad del trabajo. En esos tramos se escucha solo el fondo y se leen los textos en pantalla.
+- Fondo: acorde suave con rumor de agua, generado con ffmpeg (sin música de terceros), que baja de volumen cuando habla
+  la voz.

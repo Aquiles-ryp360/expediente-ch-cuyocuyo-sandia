@@ -1,0 +1,99 @@
+1
+00:00:00,500 --> 00:00:05,410
+Central hidroeléctrica Inambari Limbani, en Puno: veinte megavatios.
+
+2
+00:00:05,460 --> 00:00:09,932
+Este es el recorrido del agua, desde la bocatoma hasta la red.
+
+3
+00:00:11,280 --> 00:00:19,330
+El agua del río Inambari se capta en la bocatoma y avanza por un canal de 2.44 kilómetros, casi sin pendiente.
+
+4
+00:00:19,380 --> 00:00:27,504
+Desde la cámara de carga cae 238 metros por la tubería forzada hasta las turbinas, y luego vuelve al mismo río.
+
+5
+00:00:28,850 --> 00:00:38,564
+En la bocatoma, un barraje fijo de 1.5 metros eleva el río y desvía el agua hacia una ventana lateral protegida por una rejilla.
+
+6
+00:00:38,614 --> 00:00:42,683
+El desripiador devuelve al río las piedras y la grava.
+
+7
+00:00:42,733 --> 00:00:47,869
+En la avenida de diseño, de 930 m³/s, el agua pasa sobre el barraje.
+
+8
+00:00:49,220 --> 00:00:59,937
+El canal rectangular de concreto conduce 10.76 m³/s, a casi 2 m/s: rápido para no sedimentar, y lento para no erosionar.
+
+9
+00:00:59,987 --> 00:01:03,616
+Sigue la ladera con una pendiente mínima.
+
+10
+00:01:05,220 --> 00:01:11,649
+En el desarenador, de cuatro naves, el agua se frena y la arena fina cae al fondo antes de salir.
+
+11
+00:01:11,699 --> 00:01:17,526
+Así no desgasta las cucharas de las turbinas, y cada nave se purga sin parar la central.
+
+12
+00:01:21,220 --> 00:01:27,801
+La cámara de carga mantiene la entrada de la tubería sumergida 2.60 metros, para que no entre aire.
+
+13
+00:01:27,851 --> 00:01:31,619
+El agua que sobra sale por un aliviadero y vuelve al río.
+
+14
+00:01:33,220 --> 00:01:39,515
+La tubería forzada de acero, de casi dos metros de diámetro, baja 238 metros.
+
+15
+00:01:39,565 --> 00:01:43,965
+La altura se convierte en presión: unos 23 bar al pie.
+
+16
+00:01:44,015 --> 00:01:48,086
+Se apoya en 43 silletas y en 4 bloques de anclaje.
+
+17
+00:02:03,220 --> 00:02:08,632
+Un anillo distribuidor reparte el agua entre tres inyectores.
+
+18
+00:02:08,682 --> 00:02:14,453
+Cada aguja regula un chorro de 18 centímetros, que sale a 66 m/s.
+
+19
+00:02:14,503 --> 00:02:21,080
+Los chorros golpean las 21 cucharas del rodete y lo hacen girar a 300 rpm.
+
+20
+00:02:21,130 --> 00:02:26,811
+El mismo eje mueve el generador de 24 polos: 12.5 MVA por grupo.
+
+21
+00:02:29,220 --> 00:02:36,109
+Si la red se desconecta de golpe, el deflector desvía el chorro en un instante y el rodete no se embala.
+
+22
+00:02:36,159 --> 00:02:41,448
+Luego la aguja cierra despacio, en 20 segundos, para limitar el golpe de ariete.
+
+23
+00:02:50,800 --> 00:02:56,695
+En la subestación, el transformador eleva la tensión de 13.8 a 138 kilovoltios.
+
+24
+00:02:56,745 --> 00:03:06,554
+La línea recorre 112.5 kilómetros hasta la subestación Ananea, donde la energía entra al Sistema Eléctrico Interconectado Nacional.
+
+25
+00:03:08,800 --> 00:03:18,624
+En total, 20 megavatios de energía renovable: unos 118 GWh al año, con un factor de planta de 67 %.
