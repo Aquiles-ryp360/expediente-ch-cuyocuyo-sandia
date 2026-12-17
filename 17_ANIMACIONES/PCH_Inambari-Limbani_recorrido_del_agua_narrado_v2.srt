@@ -1,0 +1,219 @@
+1
+00:00:00,500 --> 00:00:05,410
+Central hidroeléctrica Inambari Limbani, en Puno: veinte megavatios.
+
+2
+00:00:05,460 --> 00:00:09,932
+Este es el recorrido del agua, desde la bocatoma hasta la red.
+
+3
+00:00:11,280 --> 00:00:19,330
+El agua del río Inambari se capta en la bocatoma y avanza por un canal de 2.44 kilómetros, casi sin pendiente.
+
+4
+00:00:19,380 --> 00:00:27,504
+Desde la cámara de carga cae 238 metros por la tubería forzada hasta las turbinas, y luego vuelve al mismo río.
+
+5
+00:00:28,850 --> 00:00:36,850
+El primer trazo captaba el río Sandia en Cuyocuyo, dentro del Paisaje Cultural Cuyocuyo, patrimonio cultural de la Nación.
+
+6
+00:00:36,890 --> 00:00:43,010
+Además, su cuenca era de 169 km², no de 410 km².
+
+7
+00:00:43,050 --> 00:00:50,610
+Se evaluaron más de 51 000 esquemas en la provincia de Sandia; el tramo bajo del Inambari fue el único rentable.
+
+8
+00:00:50,650 --> 00:01:03,010
+La captación queda a 16.7 km del Parque Nacional Bahuaja-Sonene y a 8.4 km de su zona de amortiguamiento: ninguna obra está dentro de un área protegida.
+
+9
+00:01:04,767 --> 00:01:14,480
+En la bocatoma, un barraje fijo de 1.5 metros eleva el río y desvía el agua hacia una ventana lateral protegida por una rejilla.
+
+10
+00:01:14,530 --> 00:01:18,599
+El desripiador devuelve al río las piedras y la grava.
+
+11
+00:01:18,649 --> 00:01:23,786
+En la avenida de diseño, de 930 m³/s, el agua pasa sobre el barraje.
+
+12
+00:01:25,137 --> 00:01:33,217
+La bocatoma está en la margen derecha del Inambari, distrito de Limbani, a 1 263 m de altitud.
+
+13
+00:01:33,297 --> 00:01:35,937
+El barraje levanta el nivel del río.
+
+14
+00:01:36,017 --> 00:01:44,577
+El agua entra por una ventana lateral con rejilla, y dos compuertas de admisión regulan hasta 11.28 m³/s.
+
+15
+00:01:44,617 --> 00:01:52,737
+El canal de limpia se abre en las crecidas para arrastrar la arena; el agua que no se capta pasa sobre el barraje y sigue por el río.
+
+16
+00:01:54,512 --> 00:02:02,112
+Antes de captar, la bocatoma deja pasar siempre el caudal ecológico, por un orificio regulable y una escala de peces.
+
+17
+00:02:02,432 --> 00:02:12,432
+Según la R.J. 267-2019-ANA, es el 15 % del caudal medio de cada mes: de 0.76 a 4.20 m³/s.
+
+18
+00:02:13,072 --> 00:02:20,512
+De mayo a noviembre en el río queda justo ese caudal; en lluvias, además, vierte el excedente sobre el barraje.
+
+19
+00:02:21,072 --> 00:02:25,712
+El tramo derivado mide unos 3 km, y toda el agua vuelve al Inambari.
+
+20
+00:02:26,192 --> 00:02:30,512
+El valor definitivo lo fija el estudio de hábitat del EIA.
+
+21
+00:02:32,345 --> 00:02:43,062
+El canal rectangular de concreto conduce 10.76 m³/s, a casi 2 m/s: rápido para no sedimentar, y lento para no erosionar.
+
+22
+00:02:43,112 --> 00:02:46,741
+Sigue la ladera con una pendiente mínima.
+
+23
+00:02:48,345 --> 00:02:54,774
+En el desarenador, de cuatro naves, el agua se frena y la arena fina cae al fondo antes de salir.
+
+24
+00:02:54,824 --> 00:03:00,651
+Así no desgasta las cucharas de las turbinas, y cada nave se purga sin parar la central.
+
+25
+00:03:04,345 --> 00:03:10,926
+La cámara de carga mantiene la entrada de la tubería sumergida 2.60 metros, para que no entre aire.
+
+26
+00:03:10,976 --> 00:03:14,744
+El agua que sobra sale por un aliviadero y vuelve al río.
+
+27
+00:03:16,345 --> 00:03:22,640
+La tubería forzada de acero, de casi dos metros de diámetro, baja 238 metros.
+
+28
+00:03:22,690 --> 00:03:27,090
+La altura se convierte en presión: unos 23 bar al pie.
+
+29
+00:03:27,140 --> 00:03:31,211
+Se apoya en 43 silletas y en 4 bloques de anclaje.
+
+30
+00:03:34,345 --> 00:03:36,884
+La casa de máquinas está junto al río.
+
+31
+00:03:36,934 --> 00:03:42,811
+Adentro hay dos grupos iguales: una turbina Pelton de eje vertical bajo cada generador.
+
+32
+00:03:46,345 --> 00:03:49,145
+¿Y si todo fuera subterráneo, como en San Gabán II?
+
+33
+00:03:49,785 --> 00:03:53,985
+Un túnel en lugar del canal costaría unos 12 millones de dólares más.
+
+34
+00:03:54,265 --> 00:04:01,145
+Una tubería en pique no pierde menos carga, y una caverna para las turbinas suma unos 7 millones.
+
+35
+00:04:01,545 --> 00:04:08,225
+En total: 55 % más de inversión para ganar apenas 0.4 % de energía.
+
+36
+00:04:08,585 --> 00:04:13,785
+San Gabán II tiene 5 veces nuestra potencia y está en un cañón sin terrazas.
+
+37
+00:04:13,905 --> 00:04:18,265
+Aquí la casa de máquinas queda por encima de la crecida de 500 años.
+
+38
+00:04:18,305 --> 00:04:23,145
+Por eso las obras se quedan afuera, con el canal cubierto en las laderas más empinadas.
+
+39
+00:04:24,887 --> 00:04:30,299
+Un anillo distribuidor reparte el agua entre tres inyectores.
+
+40
+00:04:30,349 --> 00:04:36,120
+Cada aguja regula un chorro de 18 centímetros, que sale a 66 m/s.
+
+41
+00:04:36,170 --> 00:04:42,746
+Los chorros golpean las 21 cucharas del rodete y lo hacen girar a 300 rpm.
+
+42
+00:04:42,796 --> 00:04:48,477
+El mismo eje mueve el generador de 24 polos: 12.5 MVA por grupo.
+
+43
+00:04:50,887 --> 00:04:57,776
+Si la red se desconecta de golpe, el deflector desvía el chorro en un instante y el rodete no se embala.
+
+44
+00:04:57,826 --> 00:05:03,114
+Luego la aguja cierra despacio, en 20 segundos, para limitar el golpe de ariete.
+
+45
+00:05:04,467 --> 00:05:07,512
+El agua turbinada vuelve al río Inambari.
+
+46
+00:05:07,562 --> 00:05:10,608
+La central usa su energía, no la consume.
+
+47
+00:05:12,467 --> 00:05:24,947
+Las compuertas se manejan en tres niveles: a mano junto a cada equipo, a distancia desde el SCADA, y en automático.
+
+48
+00:05:25,427 --> 00:05:35,507
+Para el mantenimiento no se desvía el río: delante de cada compuerta se bajan vigas de ataguía y sólo esa parte queda en seco, con candado y tarjeta.
+
+49
+00:05:35,747 --> 00:05:41,427
+Una compuerta, una nave del desarenador o un grupo se revisan con la central generando.
+
+50
+00:05:41,667 --> 00:05:46,467
+El canal y la tubería, en una parada corta en agosto, el mes de menos agua.
+
+51
+00:05:48,217 --> 00:05:54,112
+En la subestación, el transformador eleva la tensión de 13.8 a 138 kilovoltios.
+
+52
+00:05:54,162 --> 00:06:03,971
+La línea recorre 112.5 kilómetros hasta la subestación Ananea, donde la energía entra al Sistema Eléctrico Interconectado Nacional.
+
+53
+00:06:06,217 --> 00:06:16,041
+En total, 20 megavatios de energía renovable: unos 118 GWh al año, con un factor de planta de 67 %.
+
+54
+00:06:20,217 --> 00:06:23,488
+Expediente técnico de la central Inambari Limbani.
+
+55
+00:06:23,538 --> 00:06:27,873
+Universidad Nacional del Altiplano, Ingeniería Mecánica Eléctrica.
