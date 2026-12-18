@@ -245,11 +245,33 @@ put("hrg", h_rg * 100, 2); put("vrg", v_rg); put("sbar", s_b * 1000, 0); put("bb
 b_limp = max(2.0, B / 10); put("blimp", b_limp, 1)
 
 # ================================ 4. DESARENADOR ====================================
-d_mm, w = 0.20, 0.0216
-v_h = 0.44 * math.sqrt(d_mm); h_d = 2.0; t_s = h_d / w
-L_d = math.ceil(1.25 * v_h * t_s); B_d = Q_cap / (h_d * v_h)
-put("dpart", d_mm); put("wsed", w * 100); put("vh", v_h, 3); put("hdes", h_d); put("tsed", t_s, 1)
-put("Ldes", L_d, 0); put("Bdes", B_d); put("BdesCam", B_d / 2)
+# Desarenador de flujo horizontal con varias naves esbeltas (criterio Camp-Krochin).
+# Corrige el error del avance (una sola camara mas ancha que larga -> cortocircuito hidraulico):
+# se resuelve el numero de naves para que cada una sea alargada (L/b >= 4) y la velocidad
+# horizontal conserve margen contra el arrastre (v_h < velocidad limite de Camp).
+d_mm, w = 0.20, 0.0216                                   # particula de diseno (Pelton alta caida); vel. de caida (Arkhangelski)
+v_lim = 0.44 * math.sqrt(d_mm)                           # velocidad limite de arrastre (Camp), m/s
+v_h = 0.90 * v_lim                                       # velocidad horizontal de diseno: 10 % de margen
+h_d = 2.5                                                # profundidad util de sedimentacion (m)
+K_turb = 1.5                                             # factor de Camp por turbulencia / cortocircuito
+t_s = h_d / w                                            # tiempo de sedimentacion de la particula (s)
+L_d = math.ceil(K_turb * v_h * t_s)                      # longitud de la zona de sedimentacion (m)
+B_tot = Q_cap / (h_d * v_h)                              # ancho total necesario por continuidad (m)
+LB_OBJ = 4.0                                             # esbeltez minima por nave (L/b)
+N_nave = max(2, math.ceil(B_tot / (L_d / LB_OBJ)))       # numero de naves para lograr L/b >= LB_OBJ
+b_nave = math.ceil(B_tot / N_nave / 0.05) * 0.05         # ancho constructivo de cada nave (m)
+v_real = Q_cap / (N_nave * b_nave * h_d)                 # velocidad horizontal efectiva (m/s)
+LB = L_d / b_nave                                        # esbeltez lograda
+q_sup = Q_cap / (N_nave * b_nave * L_d)                  # carga superficial (m/s); debe ser < w
+B_d = N_nave * b_nave                                    # ancho total adoptado (m)
+q_purga = Q_cap - Qc                                     # purga continua de fondo (flushing), m3/s = exceso captado
+sed_t = HID["sedimentos"]["carga_t_anio"]                # carga solida total de la cuenca (t/ano, referencial)
+Vol_purga_dia = q_purga * 0.01 * 86400                   # solidos que evacua la purga continua al 1 % en volumen (m3/dia)
+put("dpart", d_mm); put("wsed", w * 100, 2); put("vlim", v_lim, 3); put("vh", v_h, 3); put("vhreal", v_real, 3)
+put("hdes", h_d); put("tsed", t_s, 1); put("Kturb", K_turb, 2); put("Nnave", N_nave, 0)
+put("Ldes", L_d, 0); put("Bdes", B_d, 2); put("BdesCam", b_nave, 2); put("LBdes", LB, 1)
+put("qsupDes", q_sup * 1000, 2); put("margenV", (1 - v_real / v_lim) * 100, 0)
+put("qpurga", q_purga, 3); put("VolPurgaDia", Vol_purga_dia, 0)
 
 # ================================ 5. CANAL ==========================================
 n, Sc = S["n_man"], S["S_canal"]
@@ -260,8 +282,10 @@ Vc = Qc / (b_c * yc); Fr = Vc / math.sqrt(g * yc); BL = max(0.30, yc / 3)
 put("bcanal", b_c); put("ycanal", yc, 3); put("Vcanal", Vc); put("Frcanal", Fr); put("BLcanal", BL)
 put("Hcanal", math.ceil((yc + BL) / 0.05) * 0.05); put("hcanal", h_canal); put("Lcanal", S["L_canal"], 0)
 put("Scanal", Sc, 3); put("nman", n, 3); put("ycero", y0, 3)
-Lt = (B_d / 2 - b_c) / (2 * math.tan(math.radians(12.5)))
-put("Ltrans", Lt, 1)
+Lt = (B_d - b_c) / (2 * math.tan(math.radians(12.5)))       # transicion divergente ideal a 12.5 grados (referencia)
+Lt_out = (B_d - b_c) / (2 * math.tan(math.radians(22.5)))   # transicion de salida (convergente, admite mayor angulo)
+L_cd = max(6.0, math.ceil(1.5 * b_nave))                    # camara de distribucion de entrada con pantalla difusora (m)
+put("Ltrans", Lt, 1); put("LtransSal", Lt_out, 1); put("Lcamdist", L_cd, 1)
 
 # ================================ 6. TUBERÍA FORZADA ================================
 sig_y, sig_adm, k_sold, e_corr = 250e6, 0.60 * 250e6, 0.90, 2.0  # A36
@@ -677,6 +701,8 @@ R = dict(Qd=Qd, Qcap=Q_cap, Qc=Qc, Q100=Q100, D=D, L_tub=S["L_tub"], Lh_tub=Lh, 
          z_iny=int(sel.z), polos=int(sel.polos), dj=dj, c1=c1, u=u, Pt_u=Pt_u, ns=sel.ns, eta_t=S["eta_t"], eta_g=S["eta_g"],
          eta_m=S["eta_m"], Vt=Vt, Tw=Tw, Ta_req=Ta_req, J_req=J_req, GD2=GD2, NAME_desc=NAME_desc, Z_lecho=S["Z_lecho_desc"],
          y_desc=y_desc, Ig=Ig, fp=S["fp"], dH=dH, T_cierre=T_cierre, Q_jet=Qd / 2 / sel.z, h_canal=h_canal, Lt_trans=Lt,
-         h_sum=h_sum, y1=y1, Fr1=Fr1, yc=yc, BL=BL, B_d_nave=B_d / 2, Hsmax=Hs_max, emin=max((D * 1000 + 508) / 400, 6.0))
+         h_sum=h_sum, y1=y1, Fr1=Fr1, yc=yc, BL=BL, B_d_nave=b_nave, N_nave=N_nave, q_purga=q_purga,
+         v_h_des=v_real, LB_des=LB, Lt_out=Lt_out, L_cd=L_cd, v_lim_des=v_lim, q_sup_des=q_sup,
+         Hsmax=Hs_max, emin=max((D * 1000 + 508) / 400, 6.0))
 with open(RES / "resultados.json", "w") as fh:
     json.dump(R, fh, indent=1, default=float)

@@ -34,7 +34,7 @@ Estado: ✅ texto oficial descargado y leído · 🟡 identificado, falta descar
 | LEY28832 | Ley 28832, desarrollo eficiente de la generación | MINEM | Contratos, licitaciones, mercado | 🟡 |
 | COES-PR20 | Procedimiento Técnico COES PR-20: ingreso, modificación y retiro de instalaciones en el SEIN | COES | Pre-operatividad, operatividad, requisitos de conexión | 🟡 |
 | COES-OTROS | Procedimientos COES de regulación primaria de frecuencia, telecontrol y registros | COES | Gobernador, SCADA, medición | ❓ identificar números |
-| CNE-S-2011 | Código Nacional de Electricidad – Suministro 2011 (R.M. 214-2011-MEM/DM) | MINEM | Distancias de seguridad, puesta a tierra, subestaciones, líneas | 🟡 |
+| CNE-S-2011 | Código Nacional de Electricidad – Suministro 2011 (R.M. 214-2011-MEM/DM) | MINEM | Distancias de seguridad, puesta a tierra, subestaciones, líneas | ✅ Reglas 036, 219, 232, 234, 235 leídas (2026-12-11) |
 | CNE-U-2006 | Código Nacional de Electricidad – Utilización (R.M. 037-2006-MEM/DM) | MINEM | Instalaciones interiores de la casa de máquinas | 🟡 |
 | NTCSE | Norma Técnica de Calidad de los Servicios Eléctricos (D.S. 020-97-EM y modificatorias) | MINEM / OSINERGMIN | Tolerancias de tensión, frecuencia, interrupciones | ✅ num. 5.1.2 leído por web (2026-12-12) |
 | RESESATAE | Reglamento de Seguridad y Salud en el Trabajo con Electricidad (R.M. 111-2013-MEM/DM) | MINEM | Seguridad en montaje y operación | 🟡 |
@@ -53,7 +53,7 @@ Estado: ✅ texto oficial descargado y leído · 🟡 identificado, falta descar
 |---|---|---|---|---|
 | LGA | Ley 28611, Ley General del Ambiente | MINAM | Principios, responsabilidad ambiental | 🟡 |
 | SEIA | Ley 27446 del SEIA y su Reglamento (D.S. 019-2009-MINAM) | MINAM | Certificación ambiental obligatoria | ✅ art. 3 leído por web (2026-12-12, parcial) |
-| RPAAE | Reglamento de Protección Ambiental en Actividades Eléctricas (D.S. 014-2019-EM) y modificatorias | MINEM-DGAAE | Categoría del instrumento, contenido del EIA | 🟡 art. 7.1 leído; Anexo 1 sin leer (la modificatoria citada en el expediente, D.S. 011-2026-EM, ❓) |
+| RPAAE | Reglamento de Protección Ambiental en Actividades Eléctricas (D.S. 014-2019-EM) y modificatorias | MINEM-DGAAE | Categoría del instrumento, contenido del EIA | ✅ Anexo 1 leído (2026-12-11): EIA-sd · modificatorias sin descargar (D.S. 011-2026-EM ❓) |
 | LEY-ANP | Ley 26834 de Áreas Naturales Protegidas y su reglamento | SERNANP | Compatibilidad si hay superposición con ANP o zona de amortiguamiento | 🟡 |
 | LEY-FORESTAL | Ley 29763, Ley Forestal y de Fauna Silvestre, y reglamentos | SERFOR | Desbosque en trazo de canal, tubería y línea | 🟡 |
 | CULTURA-CIRA | Reglamento de Intervenciones Arqueológicas vigente; CIRA / certificado vigente | Min. Cultura | Certificado y monitoreo arqueológico | ❓ (expediente cita R.V.M. 356-2024-VMPCIC/MC) |
@@ -68,8 +68,8 @@ Estado: ✅ texto oficial descargado y leído · 🟡 identificado, falta descar
 |---|---|---|---|
 | RNE-E020 | E.020 Cargas | Cargas de diseño | 🟡 |
 | RNE-E030 | E.030 Diseño sismorresistente | Zona sísmica, espectro | ✅ Z, U, C/R (2026) y zona de Limbani (anexo 2016) leídos por web |
-| RNE-E050 | E.050 Suelos y cimentaciones | EMS, capacidad portante | 🟡 |
-| RNE-E060 | E.060 Concreto armado | Diseño de concreto, durabilidad | 🟡 solo la propuesta 2019 leída; recubrimiento sin verificar |
+| RNE-E050 | E.050 Suelos y cimentaciones | EMS, capacidad portante | ✅ art. 3 leído (2026-12-11) |
+| RNE-E060 | E.060 Concreto armado | Diseño de concreto, durabilidad | ✅ texto vigente 2009: Tabla 4.2 y art. 7.7 leídos (2026-12-11) |
 | RNE-E090 | E.090 Estructuras metálicas | Puente grúa, estructuras de la LT | 🟡 |
 | RNE-A130 | A.130 Seguridad (evacuación, incendio) | Casa de máquinas | 🟡 |
 

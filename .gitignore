@@ -14,3 +14,8 @@ __pycache__/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+# Animaciones: intermedios regenerables y vista previa
+13_GIS_Y_CODIGO_DE_CALCULO/datos/animacion/
+17_ANIMACIONES/previa/
+17_ANIMACIONES/previa.mp4
+17_ANIMACIONES/capitulos/

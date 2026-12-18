@@ -1,0 +1,385 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores7.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores10.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores11.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores12.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Subestación, sistema eléctrico y SCADA}
+\renewcommand{\VolNum}{05-F}
+
+\begin{document}
+\Caratula{VOLUMEN 05-F}{SUBESTACIÓN, BARRAS, CONEXIÓN AL SEIN, PROTECCIONES Y SCADA}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{OBJETIVO Y ALCANCE}
+Este volumen define y calcula el sistema eléctrico de la central desde los bornes del generador hasta la SET Ananea:
+\begin{itemize}[nosep]
+\item el \textbf{diagrama unifilar definitivo} (lámina PE-01) y la \textbf{configuración de barras};
+\item el \textbf{dimensionamiento de las barras} de \HVg~kV y de \HVl~kV (corriente, cortocircuito térmico y
+      electrodinámico, corona, flecha y esfuerzo), la \textbf{coordinación de aislamiento} corregida por altitud y la
+      puesta a tierra del neutro de los generadores;
+\item la \textbf{conexión al SEIN}: modelo de la línea, flujo de potencia, efecto Ferranti, curva de capacidad de los
+      generadores y requisitos del COES;
+\item las \textbf{protecciones, la lógica de disparo y bloqueo} y la simulación de \textbf{qué hace la central cuando
+      una turbina se dispara o se bloquea} (las dos unidades comparten la tubería forzada);
+\item el \textbf{sistema SCADA completo}: niveles, red de comunicaciones y ciberseguridad, pantalla del HMI, lazos de
+      control, diagrama de instrumentación (P\&ID), señales y enclavamientos, y los servicios auxiliares.
+\end{itemize}
+Los valores salen de \texttt{calc/sistema\_electrico.py} y \texttt{calc/transitorios.py} (Vol.~13), que leen el
+cortocircuito y los conductores del Vol.~05 y los ajustes del regulador del Vol.~05-C. Todo es \textbf{ingeniería
+preliminar}: los ajustes definitivos salen del estudio de pre-operatividad del COES.
+
+\begin{Caja}[Niveles de tensión y equipos principales]
+2 generadores de \HSg~MVA, \HVg~kV, \HIg~A $\rightarrow$ barra \HVg~kV en celdas metal-clad $\rightarrow$
+transformador elevador \HST~MVA \HVg/\HVl~kV YNd11 $\rightarrow$ barra \HVl~kV (\HconfBarra) $\rightarrow$
+LT \HVl~kV de \HLlt~km a la SET Ananea (SEIN). Potencia en bornes: \HPe~MW. Subestación a \Hzset~m s.n.m.
+\end{Caja}
+
+% =====================================================================
+\section{DIAGRAMA UNIFILAR Y CONFIGURACIÓN DE BARRAS}
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{se_unifilar.pdf}
+\caption{Diagrama unifilar definitivo con las zonas de protección diferencial (lámina PE-01; también en DXF).}
+\end{figure}
+
+\subsection{Barras que se utilizan}
+\begin{itemize}[nosep]
+\item \textbf{Barra de generación \HVg~kV: barra simple en celdas metal-clad} (interior, en la casa de máquinas). A ella
+      llegan los dos generadores por sus interruptores extraíbles 52-G1 y 52-G2, y de ella salen el transformador
+      elevador (52-T1) y el transformador de servicios auxiliares (52-SA). Conductor: \textbf{platina de cobre
+      \Hbb$\times$\Hhb~mm} por fase.
+\item \textbf{Barra de \HVl~kV: barra simple al exterior (AIS)} con dos bahías: transformador y línea. Conductor:
+      \textbf{tubo de aluminio 6063-T6 de \Hatubo{} (Ø~\HDtubo~mm)} sobre aisladores soporte, con bajantes a los equipos en
+      AAAC 240~mm$^2$. Queda espacio para una segunda línea.
+\end{itemize}
+Con solo dos bahías, la doble barra o el interruptor y medio no se justifican: duplicarían interruptores y seccionadores
+sin mejorar la disponibilidad, porque la central tiene un único transformador y una única línea. El mantenimiento de
+la barra se hace dentro de las paradas programadas.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{se_barras.pdf}
+\caption{Esquema de barras de la subestación elevadora de \HVl~kV.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{se_celdas13.pdf}
+\caption{Frente de las celdas de \HVg~kV (barra de generación).}
+\end{figure}
+
+% =====================================================================
+\section{DIMENSIONAMIENTO DE LAS BARRAS}
+\subsection{Barra de \HVg~kV (platina de cobre)}
+\begin{enumerate}[nosep]
+\item \textbf{Corriente.} La barra lleva la corriente del transformador: $I=S_T/(\sqrt3\,V)=\HITbt$~A. Con 10~\% de
+      margen se adopta la corriente normalizada de \Hibar~A. La platina \Hbb$\times$\Hhb~mm conduce \Hibtab~A al aire
+      (DIN~43671); dentro de la celda se reduce por \Hfcelda{} $\Rightarrow$ \Hibcorr~A $\geq$ \Hibar~A.
+\item \textbf{Cortocircuito térmico} (IEC~60949, calentamiento adiabático de 65 a 200~°C):
+      $k=K\sqrt{\ln\frac{\beta+\theta_f}{\beta+\theta_i}}=\Hkcu$ (Cu). Con la corriente asignada de la celda,
+      \Hiccasig~kA durante 1~s, la sección mínima es $S=I\sqrt t/k=\Hsmin$~mm$^2$ $<$ \Hsbar~mm$^2$.
+\item \textbf{Esfuerzo electrodinámico} (IEC~60865-1), con la corriente de pico $i_p=\Hipgen$~kA, fases a
+      $a=\Hasep$~mm y aisladores cada $l=\Hlap$~m:
+      \[F'=\frac{\mu_0}{2\pi}\,\frac{\sqrt3}{2}\,\frac{i_p^2}{a}=\Hfuerza~\text{N/m},\qquad
+        \sigma=\beta\frac{F' l^2}{8Z}=\Hsig~\text{MPa}<q\,R_{p0.2}=\Hsigadm~\text{MPa}.\]
+      Fuerza sobre cada aislador soporte: \Hfais~kN, menor que los 4~kN de un aislador de 17.5~kV.
+\end{enumerate}
+Resultado: \textbf{\Hokbar}.
+
+\subsection{Barra de \HVl~kV (tubo de aluminio)}
+La barra rígida en tubo se prefiere al conductor tendido porque no tiene flecha variable, soporta mejor el sismo y no
+tiene corona a esta altitud. Se verifican, para vanos de \Hvano~m y fases a \Hafase~m:
+\begin{enumerate}[nosep]
+\item \textbf{Corona} (Peek). La densidad relativa del aire en la SET es $\delta=\Hdelta$ (presión \Hpset~kPa a
+      \Hzset~m). Tensión disruptiva $V_0=21.1\,m\,\delta\,r\ln(D/r)=\HVcero$~kV eficaces fase-tierra, \Hrazcorona{} veces
+      la tensión de fase máxima (\Hvfase~kV). Para el AAAC 240 de las bajantes y de la línea, $V_0=\HVceroaaac$~kV
+      (\Hrazaaac{} veces): por eso en la línea a gran altitud no conviene un conductor más delgado.
+\item \textbf{Corriente}: \Hiamp~A de catálogo $\gg$ \Hibarat~A asignados (la de cálculo es solo \HITat~A).
+\item \textbf{Cortocircuito térmico}: $k_{Al}=\Hkal$; con \Hiccasigat~kA en 1~s hace falta \Hsminat~mm$^2$ $<$
+      \HAtubo~mm$^2$.
+\item \textbf{Flecha} por peso propio: \Hftubo~mm $<$ L/200 = \Hflim~mm. \textbf{Esfuerzo} por peso y viento de
+      \Hvviento~m/s (\Hqviento~Pa): \Hsigtubo~MPa $<$ \Hsigadmtubo~MPa.
+\end{enumerate}
+\begin{table}[H]\centering\small
+\caption{Tubos evaluados para la barra de \HVl~kV (se adopta el primero que cumple todo).}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Tubo & Ø (mm) & e (mm) & A (mm$^2$) & $V_0$ (kV) & Flecha (mm) & $\sigma$ (MPa) & Resultado\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_tubos.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Resumen de las barras.}
+\begin{tabular}{@{}p{4.0cm}p{5.3cm}p{5.3cm}@{}}
+\toprule
+ & \textbf{Barra \HVg~kV} & \textbf{Barra \HVl~kV}\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_barras.tex}
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{COORDINACIÓN DE AISLAMIENTO Y PUESTA A TIERRA DEL NEUTRO}
+\subsection{Subestación y celdas}
+Según IEC~60071-2, la soportabilidad requerida al impulso es
+$U_{rw}=U_{res}\cdot K_c\cdot K_s\cdot K_a$ con $K_c=1.20$ (margen de coordinación), $K_s=1.05$ y la corrección por
+altitud $K_a=e^{(H-1000)/8150}=\HKaset$ a \Hzset~m. En \HVl~kV el pararrayos de óxido de zinc se elige por la
+sobretensión temporal de una falla a tierra en un sistema efectivamente aterrado (\mbox{YN} del transformador):
+$U_r=\HUr$~kV, con tensión residual de \HUres~kV a 10~kA. El nivel básico normalizado de 650~kV queda \HMarg~\%
+por encima de esa tensión residual.
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Coordinación de aislamiento (IEC~60071). Tensiones en kV.}
+\begin{tabular}{@{}p{2.6cm}cp{1.4cm}p{2.5cm}p{1.4cm}ccc@{}}
+\toprule
+Nivel & $U_m$ & LIWL / 60 Hz & Neutro & MCOV / $U_r$ & $U_{res}$ & $U_{rw}$ req. & Resultado\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_aislamiento.tex}
+\end{tabular}
+\end{table}
+
+\subsection{Aislamiento de la línea en la puna}
+La línea sube hasta 4\,790~m s.n.m., donde la densidad relativa del aire baja a \Hdeltalt. Allí
+$K_a=\HKalt$ y la cadena debe resistir $650\times\HKalt=\Hreqlt$~kV al impulso. Con una tensión crítica de
+flameo de unos 560~kV/m, la distancia de arco necesaria es \Hdarco~m (a nivel del mar bastarían \Hdarcosl~m), es decir,
+unos \textbf{\Hndiscos{} discos} de 146~mm o el aislador polimérico de longitud equivalente. Este dato completa la
+planilla de estructuras (Vol.~06).
+
+\subsection{Neutro de los generadores}
+Cada neutro se pone a tierra a través de una resistencia (alta resistencia, IEEE~C62.92.2). La capacitancia a tierra
+por fase del sistema de \HVg~kV (estátores, capacitores de protección, cables y devanado del transformador) es
+$C_0\approx\HCcero~\mu$F, de modo que $3I_{C0}=\Hitrescc$~A. Para evitar sobretensiones transitorias por arcos
+intermitentes, la corriente resistiva debe superar a $3I_{C0}$: se adopta $I_R=\HIRN$~A en total, \HIRNu~A por
+generador, con $R_N=\HRN~\Omega$ referida al primario (en la práctica, un transformador de distribución con su
+resistencia en el secundario). Con esta corriente la protección 64G (100~\% del estátor) detecta la falla sin daño al
+núcleo.
+
+\begin{table}[H]\centering\small
+\caption{Características asignadas de los equipos principales.}
+\begin{tabular}{@{}p{4.6cm}p{7.4cm}p{2.6cm}@{}}
+\toprule
+Equipo & Características asignadas & Verificado con\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_equipos.tex}
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{DISPOSICIÓN DE LA SUBESTACIÓN Y SERVICIOS AUXILIARES}
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{se_set_planta.pdf}
+\caption{Disposición en planta del patio de \HVl~kV. Malla de tierra según el Vol.~05 (IEEE~80).}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{se_ssaa.pdf}
+\caption{Servicios auxiliares en corriente alterna y continua.}
+\end{figure}
+
+% =====================================================================
+\section{CONEXIÓN AL SEIN}
+\subsection{Modelo de la línea y flujo de potencia}
+La línea de \HLlt~km se representa con el modelo $\pi$ exacto (constantes ABCD). Con $r=\Hrlkm$ y $x=\Hxlkm~\Omega$/km
+(Vol.~05), $L=\HLmh$~mH/km y $C=\HCnf$~nF/km (velocidad de la onda $\approx0.98c$): impedancia característica
+$Z_c=\HZc~\Omega$, potencia natural $SIL=\HSIL$~MW y potencia reactiva de carga de la línea en vacío \HQcarga~Mvar.
+La central entrega \HPenv~MW en \HVl~kV (bornes menos servicios auxiliares de \HPss~kW y pérdidas del transformador de
+unos \HPtr~kW), es decir, el \HPsil~\% de la SIL: la línea trabaja por debajo de su potencia natural y \emph{genera}
+reactiva, que llega a Ananea.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Flujo de potencia a plena carga con la SET Ananea a 1.00~p.u. ($P$ en MW, $Q$ en Mvar; subíndice $s$: central, $r$: Ananea).}
+\begin{tabular}{@{}p{3.2cm}ccp{2.4cm}cccc@{}}
+\toprule
+Caso & $P_s$ & $Q_s$ & $V_s$ (kV) & $P_r$ & $Q_r$ & $\delta$ (°) & Pérd. (\%)\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_flujo.tex}
+\end{tabular}
+\end{table}
+Las pérdidas en la línea son \HPperd~MW (\HPperdpct~\%) y la tensión en la barra de la central queda dentro de
+$\pm5$~\% (NTCSE) en los tres casos: \HVsind, \HVsunit{} y \HVscap~kV. El \textbf{efecto Ferranti} es pequeño: con la
+línea abierta en la central y energizada desde Ananea, la tensión en el extremo abierto sube a \HVferr~kV
+(\HVferrpu~p.u.). La relación de cortocircuito de la red ($S_{cc}/P=\HSccred/\HPe\approx\HSCR$) indica una conexión
+fuerte, sin problemas de estabilidad de tensión.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{se_perfil_lt.pdf}
+\caption{Perfil de tensión a lo largo de la línea.}
+\end{figure}
+
+\subsection{Capacidad de los generadores}
+\begin{figure}[H]\centering
+\includegraphics[width=0.58\linewidth]{se_capacidad.pdf}
+\caption{Curva de capacidad P-Q de cada generador ($x_d=\Hxd$~p.u.).}
+\end{figure}
+El generador (\HSg~MVA, fp~0.90) puede entregar hasta \HQnom~Mvar a potencia nominal; la turbina limita la potencia
+activa a \HPmaxturb~p.u., de modo que siempre queda margen para la reactiva que pida el COES. Para absorber reactiva
+(fp 0.95 capacitivo, \HQcap~Mvar) el límite es el de subexcitación (UEL), que el AVR respeta.
+
+\subsection{Requisitos del COES y de la SET Ananea}
+\begin{itemize}[nosep]
+\item \textbf{Estudio de pre-operatividad} (procedimiento técnico COES PR-20) antes de la conexión, y \textbf{estudio
+      de operatividad} antes de la operación comercial. De ellos salen los ajustes de protecciones, la regulación de
+      tensión y el aporte a la regulación primaria de frecuencia (PR-21: estatismo \Cbp~\%, banda muerta).
+\item \textbf{Telecontrol y telemedida} hacia el Centro de Coordinación del COES por ICCP / IEC~60870-5-104, con
+      medición comercial clase 0.2S en la bahía de línea.
+\item \textbf{Teleprotección} con Ananea por OPGW: diferencial de línea (87L) con distancia (21) de respaldo, y
+      disparo directo transferido (DTT) para que la central no quede alimentando una isla cuando Ananea abre su
+      interruptor.
+\item \textbf{Regulación de tensión}: el OLTC del transformador ($\pm$10~\%) y la reactiva de los generadores
+      mantienen la tensión pedida por el COES en la barra de \HVl~kV.
+\item \textbf{Sincronización}: solo por el 52-G de cada unidad, con verificación de sincronismo (25). La línea se
+      energiza desde Ananea (línea viva, barra muerta) según la maniobra que autorice el COES.
+\end{itemize}
+
+% =====================================================================
+\section{PROTECCIONES Y LÓGICA DE DISPARO Y BLOQUEO}
+Las protecciones actúan sobre relés de \textbf{bloqueo} (lockout, ANSI~86), que abren interruptores, detienen la
+máquina y \emph{exigen reposición manual}, de modo que la unidad no vuelve a arrancar sola tras una falla. Se distinguen
+el bloqueo eléctrico (86E), el mecánico o hidráulico (86M), el del transformador (86T) y el de la línea (86L). La lógica
+es cableada y está en los IED: no depende del SCADA, que solo registra la secuencia de eventos con resolución de 1~ms.
+Los ajustes preliminares de cada función están en el Vol.~05-C.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{se_logica.pdf}
+\caption{Lógica de disparo y bloqueo.}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Matriz disparo $\rightarrow$ bloqueo $\rightarrow$ acción.}
+\begin{tabular}{@{}p{5.0cm}p{2.2cm}p{7.3cm}@{}}
+\toprule
+Protección que dispara & Bloqueo & Acción\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_disparo.tex}
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{QUÉ PASA CUANDO UNA TURBINA SE DISPARA O SE BLOQUEA}
+Las dos Pelton toman agua de la \textbf{misma tubería forzada}, de modo que lo que haga una afecta a la otra. Por eso
+se simula la central completa: columna de agua rígida común ($T_w=\CTw$~s), cada rotor con su inercia ($T_a=\CTa$~s),
+el par de la Pelton que cae con la velocidad (embalamiento a \Ywemb~$n$, unos \Yrpmemb~rpm), el regulador del Vol.~05-C
+y la lógica de bloqueo de la sección anterior. El deflector desvía el chorro de la rueda pero \emph{no corta el
+caudal}; las agujas sí lo cortan, y por eso se cierran despacio (\CTcierre~s).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{y_disparos.pdf}
+\caption{Disparo de una unidad, disparo de la línea y disparo con falla del deflector.}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Resultados de los transitorios.}
+\begin{tabular}{@{}p{6.4cm}ccc@{}}
+\toprule
+Caso & Velocidad máx. (rpm) & $\Delta h$ máx. (\%) & $\Delta h$ mín. (\%)\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_y_casos.tex}
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{Disparo de la unidad 1 (86E) con la U2 en el SEIN.} Se abre el 52-G1, se desexcita, el deflector entra
+      en \CTdefl~s y las agujas cierran en \CTcierre~s. La U1 llega a \Yrpmuno~rpm (+\Ynmaxuno~\%), lejos del 125~\%
+      del relé 12, y luego desacelera hasta el frenado. Como el caudal total baja despacio, la presión en la tubería
+      sube solo \Yhuno~\%; la U2 ve una variación de potencia de \YdPdos~\% (\YdPMW~MW) que su regulador absorbe. Para
+      el SEIN la pérdida es de \YPdispMW~MW, que la reserva rotante del sistema cubre sin que la frecuencia se mueva de
+      forma apreciable; la U2 sigue con su consigna.
+\item \textbf{Disparo de la línea de \HVl~kV (86L o DTT desde Ananea).} Las dos unidades pierden toda su carga a la vez.
+      Entran los dos deflectores y las agujas bajan a la apertura de vacío: las unidades suben a \Yrpmdos~rpm
+      (+\Ynmaxdos~\%), la presión sube \Yhdos~\% (\YhuncomaMca~m) y luego las dos quedan girando en vacío,
+      listas para volver a sincronizar cuando el COES reponga la línea. La central no queda energizando la línea en
+      isla: el DTT y la protección 81/27 lo impiden.
+\item \textbf{Disparo con falla del deflector.} Si el deflector de la U1 no entra, solo las agujas frenan el chorro y la
+      unidad se acelera: a los \Ytdoce~s pasa el 125~\%, actúa el relé 12 y el bloqueo 86M cierra la válvula esférica
+      (\YTvalv~s) y aplica el contrachorro de frenado. La velocidad máxima es \Yrpmtres~rpm (+\Ynmaxtres~\%). Por eso
+      el generador y la turbina se diseñan para la velocidad de embalamiento y por eso el deflector se prueba en cada
+      mantenimiento. Cerrar las agujas más rápido no es solución, porque aumentaría el golpe de ariete.
+\end{enumerate}
+
+\subsection{Control de nivel de la cámara de carga}
+Si la central siguiera ciegamente la consigna de potencia y el canal trajera menos agua, vaciaría la cámara de carga
+y entraría aire a la tubería. Por eso el control conjunto turbina el \emph{mínimo} entre lo que pide el despacho y lo
+que pide un regulador PI de nivel ($K_p=\YKpn$~m$^3$/s por m, $K_i=\YKin$). La cámara tiene \YAcc~m$^2$ de superficie
+(Vol.~05-D) y la onda del canal tarda unos \YTcanal~s en recorrerlo.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{y_camara.pdf}
+\caption{Nivel en la cámara de carga: caída del caudal del canal a plena carga y disparo de una unidad.}
+\end{figure}
+\begin{itemize}[nosep]
+\item Si el caudal del canal baja de \QdV~a \YQseco~m$^3$/s a plena carga, \textbf{sin} control de nivel la cámara
+      llega al nivel mínimo en \Ytvac~s. \textbf{Con} control el nivel baja como máximo \Ydzmin~cm, dentro de la banda
+      de regulación de \Ubanda~m que se dejó sobre la sumergencia mínima.
+\item Si una unidad se dispara a plena carga, el canal sigue trayendo \QdV~m$^3$/s: el exceso (\YQvcinco~m$^3$/s)
+      sale por el aliviadero lateral con \Yhvcinco~cm de carga, menos que los \Yhalv~cm de diseño.
+\end{itemize}
+
+% =====================================================================
+\section{SISTEMA SCADA}
+\subsection{Niveles de control}
+\begin{figure}[H]\centering
+\includegraphics[width=0.98\linewidth]{se_scada_niveles.pdf}
+\caption{Arquitectura jerárquica de control y comunicaciones con el COES/SEIN.}
+\end{figure}
+El control se organiza en cuatro niveles: proceso (nivel~0: sensores y actuadores), bahía o control (nivel~1: PLC de
+unidad, regulador de velocidad, AVR, IED de protección, PLC de obras de toma y controlador conjunto), estación
+(nivel~2: SCADA redundante con HMI, historiador, \emph{gateway} y reloj GPS) y supervisión o despacho (nivel~3: centro de
+control del titular y COES). La central puede operarse desde el COES, desde la sala de control o, en emergencia, en modo
+local desde el tablero de cada unidad.
+
+\subsection{Red de comunicaciones y ciberseguridad}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{se_scada_red.pdf}
+\caption{Arquitectura de la red SCADA (zonas y conductos IEC~62443).}
+\end{figure}
+El bus de estación es IEC~61850 (MMS para supervisión y GOOSE para enclavamientos entre bahías) sobre fibra óptica con
+dos redes en paralelo (PRP, IEC~62439-3): si se corta un cable o falla un switch no se pierde ningún mensaje. Las obras
+de toma, a 2.4~km, se enlazan por fibra tendida a lo largo del canal con radio de respaldo. Hacia afuera, todo pasa
+por cortafuegos redundantes y una zona desmilitarizada (DMZ); el COES y el centro de control del titular solo ven el
+\emph{gateway}. Los disparos no viajan por la red: van cableados del IED al relé 86 y de este al interruptor.
+
+\subsection{Pantalla principal del HMI}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{se_hmi.pdf}
+\caption{Mímico principal del HMI (valores de diseño; en operación muestra los medidos).}
+\end{figure}
+
+\subsection{Lazos de control}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{se_lazos.pdf}
+\caption{Lazos de control: control conjunto (potencia y nivel), regulador de velocidad y regulación de tensión.}
+\end{figure}
+
+\subsection{Instrumentación del circuito hidráulico}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{se_pid.pdf}
+\caption{Diagrama de instrumentación (P\&ID simplificado, nomenclatura ISA-5.1).}
+\end{figure}
+
+\subsection{Señales y enclavamientos}
+\begin{table}[H]\centering\small
+\caption{Señales principales por unidad (AE/AS: analógica de entrada/salida; DE/DS: digital de entrada/salida).}
+\begin{tabular}{@{}p{6.2cm}ccp{4.6cm}@{}}
+\toprule
+Señal & Tipo & N.º & Uso principal\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_senales.tex}
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Matriz de enclavamientos de maniobra.}
+\begin{tabular}{@{}p{4.6cm}p{9.9cm}@{}}
+\toprule
+Maniobra & Condición para permitirla\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_se_enclav.tex}
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{CONCLUSIONES}
+\begin{itemize}[nosep]
+\item Barra simple en \HVg~kV (celdas metal-clad, platina Cu \Hbb$\times$\Hhb~mm, \Hibar~A, \Hiccasig~kA) y barra simple
+      en \HVl~kV (tubo Al \Hatubo, \Hibarat~A, \Hiccasigat~kA). Ambas cumplen corriente, cortocircuito, esfuerzos, flecha
+      y corona.
+\item Aislamiento: LIWL 650~kV en la SET con pararrayos de \HUr~kV; en la línea, a 4\,790~m, unos \Hndiscos{}
+      discos. Neutro de cada generador por resistencia de \HRN~$\Omega$.
+\item La línea transporta \HPenv~MW con \HPperdpct~\% de pérdidas y tensión dentro de $\pm5$~\%; la conexión al SEIN
+      es fuerte (relación de cortocircuito $\approx$ \HSCR).
+\item Ante el disparo de una turbina, la otra sigue en servicio y la sobrevelocidad (\Ynmaxuno~\%) y la sobrepresión
+      (\Yhuno~\%) son pequeñas gracias al deflector y al cierre lento de agujas. El caso crítico es la falla del
+      deflector (+\Ynmaxtres~\%), que cubren el relé 12 y el bloqueo 86M.
+\item El SCADA tiene cuatro niveles, red IEC~61850 redundante y ciberseguridad IEC~62443; el control de nivel de la
+      cámara de carga protege la tubería cuando baja el caudal del canal.
+\item Queda para el titular el estudio de pre-operatividad del COES (PR-20), que fija los ajustes definitivos.
+\end{itemize}
+\end{document}

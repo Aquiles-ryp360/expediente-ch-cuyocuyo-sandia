@@ -30,6 +30,8 @@ R = json.load(open(RES / "resultados.json"))
 # Vol. 05-D: geometría estructural (anclajes, barraje, muros, casa). Ejecutar calc/estructural.py ANTES de este script.
 EST = json.load(open(RES / "estructural.json", encoding="utf-8"))
 ME = EST["metrado"]
+# Vol. 05-D (obras de conducción): espesores y volúmenes de canal, desarenador y cámara. Ejecutar calc/estructural_conduccion.py ANTES.
+EC = json.load(open(RES / "estructural_conduccion.json", encoding="utf-8"))
 plt.rcParams.update({"font.family": "serif", "font.size": 9.5, "axes.grid": True, "grid.alpha": 0.3,
                      "axes.spines.top": False, "axes.spines.right": False})
 AZ, AZ2, AMB, ROJ, VER, GR = "#0B3D91", "#1E88E5", "#FF8F00", "#C62828", "#2E7D32", "#6b7280"
@@ -153,8 +155,30 @@ for nom, t2, wv in hip:
 tabla("cambio_estado", fil)
 put("Trot", Tr / 1000, 1); put("EDS", EDS * 100, 0); put("pviento", p_viento, 0); put("vanoRef", a, 0)
 put("wcond", w_c, 3)
-h_min = 7.7 + float(V["flechaMax"].replace("\\,", "")) + 1.5          # distancia al terreno 7.7 m: VERIFICAR con CNE-S Tabla 232-1 (NOR-ELEC-04)
-put("hlibre", 7.7, 1); put("hpostemin", h_min, 2)
+# ---- Distancia vertical de seguridad: CNE-S 2011, Regla 232.B.1 (Tabla 232-1) + Regla 232.C.1 (NOR-ELEC-04) ----
+# Tabla 232-1, columna "conductores de suministro expuestos de 750 V a 23 kV" (valores base, m):
+CNE_BASE = {"vias_ferreas": 8.0, "carreteras": 7.0, "caminos": 6.5, "otros_terrenos": 6.5, "agua_no_navegable": 7.0, "peatonal": 5.0}
+V_MAX_LT = 145.0                 # kV, máxima tensión de operación del sistema 138 kV (232.C.1.a: >33 kV se usa la máxima)
+z_lt_max = float(plan.z.max())   # la altitud más alta de la línea gobierna 232.C.1.b
+adic_kv = 0.010 * (V_MAX_LT - 23.0)                                        # 232.C.1.a: 10 mm por kV sobre 23 kV
+adic_alt = adic_kv * 0.03 * max(0.0, z_lt_max - 1000.0) / 300.0            # 232.C.1.b: +3 % del adicional por cada 300 m sobre 1000 m
+d_cne = {k: v + adic_kv + adic_alt for k, v in CNE_BASE.items()}
+# NOTA 1 de la Tabla 232-1a: se usa el mayor entre el cálculo y la tabla (138 kV, válida hasta 3000 m)
+T232_1a = {"carreteras": 8.1, "caminos": 8.1, "otros_terrenos": 8.1, "agua_no_navegable": 7.5, "peatonal": 6.6}
+for k, v in T232_1a.items():
+    d_cne[k] = max(d_cne[k], v)
+h_seg = math.ceil(max(d_cne["carreteras"], d_cne["caminos"], d_cne["otros_terrenos"]) * 10) / 10   # el trazo cruza la PU-503
+h_min = h_seg + float(V["flechaMax"].replace("\\,", "")) + 1.5
+put("hlibre", h_seg, 1); put("hpostemin", h_min, 2)
+put("CNEadicKV", adic_kv, 2); put("CNEadicAlt", adic_alt, 2); put("zLTmax", z_lt_max, 0); put("VmaxLT", V_MAX_LT, 0)
+put("dCNEcarr", d_cne["carreteras"], 2); put("dCNEterr", d_cne["otros_terrenos"], 2); put("dCNErio", d_cne["agua_no_navegable"], 2)
+put("dCNEpeat", d_cne["peatonal"], 2); put("dCNEfer", d_cne["vias_ferreas"], 2)
+put("hTorreS", 24, 0); put("hTorreA", 27, 0)
+# Distancias a edificaciones: CNE-S Regla 234.C, Tabla 234-1 (750 V a 23 kV: horizontal 2.5 m a paredes; vertical 4.0 m sobre techos)
+# más 234.G.1 (10 mm/kV sobre 23 kV, tensión máxima) y 234.G.2 (+3 % por cada 300 m sobre 1000 m)  (NOR-ELEC-05)
+put("dCNEedifH", 2.5 + adic_kv + adic_alt, 2); put("dCNEedifV", 4.0 + adic_kv + adic_alt, 2)
+FAJA_LT = 20.0                   # CNE-S 2011, Regla 219.B, Tabla 219: 115-145 kV -> 20 m (NOR-ELEC-09)
+put("fajaLT", FAJA_LT, 0); put("fajaArea", FAJA_LT * L_lt / 1e4, 1)
 
 # =====================================================================================
 # 06-B  TUBERÍA FORZADA: planilla de anclajes y silletas
@@ -200,7 +224,8 @@ tabla("planilla_tub", [("\\rowcolor{AzulFondo}" if r.cod.startswith("AC") else "
 P, Hd, L_b, Lp, y2 = R["P_barr"], R["Hd"], R["B_rio"], R["Lpoza"], R["y2"]
 bc, Hc, Lc = R["b_c"], R["H_canal"], R["L_canal"]
 Bd, Ld, hd = R["B_d"], R["L_d"], R["h_d"]
-Lt_d = 2 * 4.7
+Nn_des = int(R.get("N_nave", 2))                 # naves del desarenador
+Lt_d = R.get("L_cd", 6.0) + R.get("Lt_out", 2 * 4.7)   # camara de distribucion + transicion de salida adoptadas
 M = []  # (código, descripción, unidad, metrado, partida grupo)
 
 
@@ -230,26 +255,28 @@ m("02.06", "Encofrado y desencofrado", "m2", (c_muros + c_capt) / 0.35 + 2 * L_b
 m("02.07", "Acero de refuerzo fy=4200 kg/cm2", "kg", 30 * c_barr + 80 * (c_poza + c_muros + c_capt), "02 BOCATOMA")
 m("02.08", "Enrocado de protección aguas abajo", "m3", L_b * 8 * 1.2, "02 BOCATOMA")
 # 03 desarenador
-c_des = 3 * (Ld + Lt_d) * (hd + 0.8) * 0.30 + (Bd + 0.9) * (Ld + Lt_d) * 0.30
+ED = EC["desarenador"]
+c_des = ED["c"] * (Ld + Lt_d) / Ld          # muros, tabiques y losa del Vol. 05-D, más la cámara de distribución y la transición
 m("03.01", "Excavación (desarenador)", "m3", (Bd + 3) * (Ld + Lt_d + 4) * (hd + 1.5), "03 DESARENADOR")
 m("03.02", "Concreto f'c=210 kg/cm2 desarenador y transiciones", "m3", c_des, "03 DESARENADOR")
-m("03.03", "Encofrado y desencofrado", "m2", 2 * 3 * (Ld + Lt_d) * (hd + 0.8), "03 DESARENADOR")
-m("03.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", 80 * c_des, "03 DESARENADOR")
+m("03.03", "Encofrado y desencofrado", "m2", 2 * (Nn_des + 1) * (Ld + Lt_d) * ED["H"], "03 DESARENADOR")
+m("03.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", ED["kg_m3"] * c_des, "03 DESARENADOR")
 # 04 canal
-c_canal_ml = 2 * Hc * 0.20 + (bc + 0.40) * 0.20
+c_canal_ml = EC["canal"]["c_ml"]             # Vol. 05-D: muros y losa por metro
 m("04.01", "Excavación en ladera (canal)", "m3", Lc * (bc + 1.4) * (Hc + 0.5) * 1.5, "04 CANAL DE CONDUCCIÓN")
 m("04.02", "Concreto f'c=210 kg/cm2 canal", "m3", Lc * c_canal_ml, "04 CANAL DE CONDUCCIÓN")
 m("04.03", "Concreto f'c=210 kg/cm2 losa de cubierta (30 % de la longitud)", "m3", 0.30 * Lc * 0.15 * (bc + 0.4), "04 CANAL DE CONDUCCIÓN")
 m("04.04", "Encofrado y desencofrado", "m2", Lc * 2 * 2 * Hc, "04 CANAL DE CONDUCCIÓN")
-m("04.05", "Acero de refuerzo fy=4200 kg/cm2", "kg", 60 * Lc * c_canal_ml, "04 CANAL DE CONDUCCIÓN")
+m("04.05", "Acero de refuerzo fy=4200 kg/cm2", "kg", EC["canal"]["kg_m3"] * Lc * c_canal_ml, "04 CANAL DE CONDUCCIÓN")
 m("04.06", "Juntas de dilatación con water-stop (cada 6 m)", "m", (Lc / 6) * (2 * Hc + bc), "04 CANAL DE CONDUCCIÓN")
 m("04.07", "Alcantarillas y pases de quebrada", "u", 8, "04 CANAL DE CONDUCCIÓN")
 # 05 cámara de carga
-c_cc = 2 * (15 + 6) * 4.5 * 0.30 + 15 * 6 * 0.40 + 25
-m("05.01", "Excavación (cámara de carga)", "m3", 18 * 9 * 5.5, "05 CÁMARA DE CARGA")
+CC = EC["camara"]
+c_cc = CC["c"]                               # Vol. 05-D: muros, losa, aliviadero y canal de demasías
+m("05.01", "Excavación (cámara de carga)", "m3", (CC["B"] + 2 * CC["t"] + 3) * (CC["L"] + 3) * (CC["H"] + CC["e"] + 0.5), "05 CÁMARA DE CARGA")
 m("05.02", "Concreto f'c=210 kg/cm2 cámara, aliviadero y canal de demasías", "m3", c_cc, "05 CÁMARA DE CARGA")
-m("05.03", "Encofrado y desencofrado", "m2", 2 * 2 * (15 + 6) * 4.5, "05 CÁMARA DE CARGA")
-m("05.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", 80 * c_cc, "05 CÁMARA DE CARGA")
+m("05.03", "Encofrado y desencofrado", "m2", 2 * 2 * (CC["B"] + CC["L"]) * CC["H"], "05 CÁMARA DE CARGA")
+m("05.04", "Acero de refuerzo fy=4200 kg/cm2", "kg", CC["kg_m3"] * c_cc, "05 CÁMARA DE CARGA")
 # 06 tubería forzada (obra civil)
 m("06.01", "Excavación para anclajes y silletas", "m3", 1.3 * (V_anc_tot + 1.2 * len(s_pos)), "06 TUBERÍA FORZADA -- OBRA CIVIL")
 m("06.02", "Concreto ciclópeo f'c=175 kg/cm2 + 30 % PG en bloques de anclaje", "m3", V_anc_tot, "06 TUBERÍA FORZADA -- OBRA CIVIL")

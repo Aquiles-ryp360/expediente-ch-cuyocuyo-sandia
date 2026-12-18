@@ -36,7 +36,8 @@
 \setlength{\parindent}{0pt}
 
 \newcommand{\Proyecto}{PEQUEÑA CENTRAL HIDROELÉCTRICA INAMBARI--LIMBANI (\PeMW~MW)}
-\newcommand{\Alumno}{DILMAR HUMBERTO SIGUAYRO COILA}
+\input{../comun/integrantes.tex}
+\newcommand{\Alumno}{\IntegrantesCorto}
 \newcommand{\Docente}{GREGORIO MEZA MAROCHO}
 \newcommand{\Fecha}{DICIEMBRE 2026}
 
@@ -83,8 +84,8 @@
   \draw[line width=0.4pt] ($(C0)+(70mm,0)$) -- ++(0,18mm);
   \draw[line width=0.4pt] ($(C0)+(122mm,0)$) -- ++(0,18mm);
   \draw[line width=0.6pt] ($(C0)+(168mm,0)$) -- ++(0,29mm);
-  \node[anchor=north west, font=\tiny] at ($(C0)+(1mm,17.6mm)$) {ALUMNO:};
-  \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(1mm,12.2mm)$) {\Alumno};
+  \node[anchor=north west, font=\tiny] at ($(C0)+(1mm,17.6mm)$) {INTEGRANTES:};
+  \node[anchor=west, font=\tiny\bfseries, text width=68mm, align=left, inner sep=0pt] at ($(C0)+(1.5mm,12.0mm)$) {\Alumno};
   \node[anchor=north west, font=\tiny] at ($(C0)+(71mm,17.6mm)$) {DOCENTE:};
   \node[anchor=west, font=\scriptsize\bfseries] at ($(C0)+(71mm,12.2mm)$) {\Docente};
   \node[anchor=north west, font=\tiny] at ($(C0)+(123mm,17.6mm)$) {ESCALA:};
@@ -125,12 +126,16 @@ L-00 & Índice de láminas y datos generales & S/E\\
 PU-01 & Plano de ubicación y localización & Indicada\\
 PG-01 & Planta general de obras, trazo de la LT 138 kV y perfil longitudinal & Indicada\\
 PH-01 & Obras hidráulicas: secciones típicas & 1:100 / 1:50 / 1:250\\
+PC-01 & Bocatoma: corte del barraje y planta & 1:250\\
+PC-02 & Tubería forzada: perfil con anclajes y silletas & 1:1500\\
+PC-03 & Canal, desarenador y cámara de carga: estructuras & 1:150\\
 PT-01 & Turbina Pelton: rodete (vista frontal, corte y modelo 3D) & \EscRod\\
 PT-02 & Turbina Pelton: cuchara (vista y cortes) & \EscCuch\\
 PT-03 & Turbina Pelton: inyector, tobera y aguja & \EscIny\\
 PT-04 & Turbina Pelton: diagramas de diseño y selección & S/E\\
 PM-01 & Casa de máquinas: disposición general (planta y corte) & 1:200\\
 PE-01 & Diagrama unifilar y sistema eléctrico & S/E\\
+PE-02 & Esquema de barras, subestación elevadora y SCADA & S/E\\
 \bottomrule
 \end{tabular}
 \end{minipage}\hspace{12mm}%
@@ -183,6 +188,12 @@ Predimensionamiento sin estudio de mecánica de suelos: los supuestos del terren
 (\EVancTot~m$^3$ en total) y planilla de silletas del Vol.~06. Perfil recto de diseño; el trazo definitivo sale de la topografía.}
 
 % =====================================================================
+\Lamina{PC-03}{CANAL, DESARENADOR Y CÁMARA DE CARGA: ESPESORES, ACERO Y SUBDRENAJE (VOL. 05-D)}{1:150}{\includegraphics[width=390mm,height=220mm]{cad_pc03.pdf}}%
+{\NotasGen\par Dibujo CAD (DXF en el Vol.~13: \texttt{dxf/PC-03\_Obras\_conduccion.dxf}). Muros en voladizo según ACI~350 ($S_d$ = 1.3) y
+E.060; acero vertical en la cara mojada con recubrimiento de 50~mm. El subdrenaje del desarenador y de la cámara es obligatorio
+(flotación). Concreto f'c 280~kg/cm$^2$, acero fy 4200~kg/cm$^2$.}
+
+% =====================================================================
 \Lamina{PT-01}{TURBINA PELTON: RODETE -- VISTA FRONTAL, CORTE A-A Y MODELO 3D}{\EscRod}{\includegraphics[width=390mm,height=220mm]{pl_rodete.pdf}}%
 {\NotasGen\par Diseño hidráulico según el Vol.~05-B: $c_1 = 0.98\sqrt{2gH_n}$ = \Tcuno~m/s, $k_u$ = 0.46, $D_p$ = \Dpsel~m, \Tzb~cucharas.
 Rodete de fundición integral en acero inoxidable martensítico CA6NM; equilibrado dinámico grado G2.5 (ISO 21940).}
@@ -225,7 +236,7 @@ DXF en el Vol.~13: \texttt{dxf/PM-01\_Casa\_maquinas.dxf}.}
 \Lamina{PE-01}{DIAGRAMA UNIFILAR Y SISTEMA ELÉCTRICO DE LA CENTRAL}{S/E}{%
 \begin{minipage}[t][220mm][t]{390mm}\vspace*{4mm}
 \hspace*{8mm}\begin{minipage}[t]{235mm}\vspace{0pt}\centering
-\adjustbox{width=232mm, max totalheight=205mm}{\input{../comun/unifilar_tikz.tex}}
+\includegraphics[width=232mm,height=205mm,keepaspectratio]{se_unifilar.pdf}
 \end{minipage}\hspace{6mm}%
 \begin{minipage}[t]{132mm}\vspace{0pt}\small
 {\large\bfseries\color{AzulUNO} EQUIPOS PRINCIPALES}\par\vspace{2mm}
@@ -252,7 +263,19 @@ Sincronización & 25 + sincronizador automático\\
 \end{tabular}
 \end{minipage}
 \end{minipage}}%
-{\NotasGen\par Diagrama conceptual. Ajustes de protección, coordinación y flujo de carga en el estudio de pre-operatividad
-del COES. Medición comercial clase 0.2S en el punto de entrega.}
+{\NotasGen\par Unifilar definitivo (Vol.~05-F, \texttt{sistema\_electrico.py}). Ajustes de protección, coordinación y
+flujo de carga en el estudio de pre-operatividad del COES. Medición comercial clase 0.2S en el punto de entrega.}
+
+% =====================================================================
+\Lamina{PE-02}{ESQUEMA DE BARRAS, SUBESTACIÓN ELEVADORA Y ARQUITECTURA SCADA}{S/E}{%
+\begin{minipage}[t][220mm][t]{390mm}\vspace*{3mm}\centering
+\includegraphics[width=250mm,height=92mm,keepaspectratio]{se_barras.pdf}\\[2mm]
+\begin{tabular}{@{}cc@{}}
+\includegraphics[width=190mm,height=104mm,keepaspectratio]{se_set_planta.pdf} &
+\includegraphics[width=190mm,height=104mm,keepaspectratio]{se_scada_niveles.pdf}\\
+\end{tabular}
+\end{minipage}}%
+{\NotasGen\par Barra simple en 138 kV, ampliable a una segunda bahía. Disposición de la SET indicativa; arquitectura de
+control de cuatro niveles (IEC~61850 en la estación, ICCP/IEC~60870-5-104 al COES). Vol.~05-F.}
 
 \end{document}

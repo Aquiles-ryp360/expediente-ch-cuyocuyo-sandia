@@ -6,6 +6,7 @@ Dibuja en DXF (ezdxf), en metros y a partir de los resultados de los scripts:
   dxf/PC-01_Bocatoma.dxf            corte del barraje y planta de la bocatoma (Vol. 05 y 05-D)
   dxf/PC-02_Tuberia_anclajes.dxf    perfil de la tubería forzada con tramos, anclajes y silletas (Vols. 05, 05-D y 06)
   dxf/PM-01_Casa_maquinas.dxf       casa de máquinas de eje vertical: planta y corte A-A (Vols. 05-B y 05-D)
+  dxf/PC-03_Obras_conduccion.dxf    canal, desarenador y cámara de carga con espesores y acero (Vol. 05-D)
 y los exporta a PDF a escala exacta para las láminas A3 del Vol. 10 (figuras/cad_*.pdf).
 
 Lee : resultados/resultados.json, resultados/estructural.json, resultados/valores4.tex
@@ -30,6 +31,7 @@ RES, FIG, DXF = BASE / "resultados", BASE / "figuras", BASE / "dxf"
 DXF.mkdir(exist_ok=True)
 R = json.load(open(RES / "resultados.json", encoding="utf-8"))
 E = json.load(open(RES / "estructural.json", encoding="utf-8"))
+EC = json.load(open(RES / "estructural_conduccion.json", encoding="utf-8"))
 G4 = {k: float(v.replace("\\,", "")) for k, v in
       re.findall(r"\\newcommand\{\\(G\w+)\}\{([\d.,\\]+)\}", (RES / "valores4.tex").read_text(encoding="utf-8"))}
 W_MM, H_MM = 390.0, 220.0                       # área de dibujo de la lámina A3 (igual que las demás láminas)
@@ -237,6 +239,115 @@ def casa():
     exportar(doc, "PM-01_Casa_maquinas", (Lc / 2 + 12, 3.0), es)
 
 
+# =====================================================================================
+# PC-03  OBRAS DE CONDUCCIÓN: CANAL, DESARENADOR Y CÁMARA DE CARGA (Esc. 1:100)
+# =====================================================================================
+BARRA = {12.7: '1/2"', 15.9: '5/8"', 19.1: '3/4"', 25.4: '1"'}
+REC = 0.05
+
+
+def acero_muro(msp, x_cara, z0, z1, lado, m, es, dx_txt=0.0, dz_txt=0.0):
+    """Barra vertical a REC de la cara mojada (lado=+1 si el muro está a la derecha de la cara) y su rótulo."""
+    xa = x_cara + lado * REC
+    msp.add_line((xa, z0 + REC), (xa, z1 - REC), dxfattribs={"layer": "ACERO"})
+    msp.add_line((xa, z0 + REC), (xa - lado * 0.35, z0 + REC), dxfattribs={"layer": "ACERO"})   # pata de anclaje
+    zt = (z0 + z1) / 2 + dz_txt
+    msp.add_line((xa, zt), (xa - lado * 0.6 + dx_txt, zt + 0.4), dxfattribs={"layer": "COTAS"})
+    al = TextEntityAlignment.BOTTOM_RIGHT if lado > 0 else TextEntityAlignment.BOTTOM_LEFT
+    texto(msp, f"Ø{BARRA[m['barra']]}@{m['s']:.1f}", xa - lado * 0.6 + dx_txt, zt + 0.45, 1.6 * es, "ACERO", al)
+
+
+def conduccion():
+    doc, msp = nuevo()
+    es = 0.15
+    M = EC["muros"]
+    # ---------------- (1) DESARENADOR, CORTE TRANSVERSAL
+    D_ = EC["desarenador"]; N = int(R["N_nave"]); Bn = R["B_d_nave"]; H = D_["H"]; e = D_["e"]
+    te, ti = D_["t_ext"], D_["t_int"]; ox, oz = 2.0, 16.0
+    Btot = N * Bn + (N - 1) * ti
+    rect(msp, ox - te, oz - e, Btot + 2 * te, e)                                 # losa
+    rect(msp, ox - te, oz, te, H); rect(msp, ox + Btot, oz, te, H)              # muros exteriores
+    x = ox
+    for k in range(N):
+        ht = 0.50                                                                # tolva de sedimentos
+        poli(msp, [(x, oz + ht), (x + Bn / 2, oz), (x + Bn, oz + ht)], "CONCRETO", cerrada=False)
+        msp.add_line((x, oz + R["h_d"]), (x + Bn, oz + R["h_d"]), dxfattribs={"layer": "AGUA"})
+        texto(msp, f"Nave {k + 1}", x + Bn / 2, oz + 1.2, 2.0 * es)
+        x += Bn
+        if k < N - 1:
+            rect(msp, x, oz, ti, H); x += ti
+    msp.add_line((ox - te - 1.5, oz + H), (ox - te, oz + H), dxfattribs={"layer": "TERRENO"})
+    msp.add_line((ox + Btot + te, oz + H), (ox + Btot + te + 1.5, oz + H), dxfattribs={"layer": "TERRENO"})
+    rect(msp, ox - te, oz - e - 0.30, Btot + 2 * te, 0.30, "OCULTO")
+    texto(msp, "Subdrenaje: grava 0.30 m, tubo perforado Ø4\" y válvulas de alivio al canal de purga", ox + Btot / 2, oz - e - 0.75, 1.6 * es)
+    acero_muro(msp, ox, oz, oz + H, -1, M["des_ext"], es)
+    acero_muro(msp, ox + Bn + ti, oz, oz + H, -1, M["des_int"], es, dz_txt=0.6)
+    nivel(msp, ox + Btot + te + 0.3, oz + R["h_d"], f"Agua +{R['h_d']:.2f}", es)
+    cota(msp, (ox - te, oz + H), (ox + Btot + te, oz + H), (0, oz + H + 0.9), txt=f"{Btot + 2 * te:.2f}", esc=es)
+    cota(msp, (ox, oz + H), (ox + Bn, oz + H), (0, oz + H + 0.4), txt=f"{Bn:.2f}", esc=es)
+    cota(msp, (ox - te - 0.6, oz), (ox - te - 0.6, oz + H), (ox - te - 0.6, 0), ang=90, txt=f"{H:.2f}", esc=es)
+    texto(msp, f"Muros exteriores {te:.2f} m, tabiques {ti:.2f} m, losa {e:.2f} m", ox + Btot / 2, oz + H + 1.6, 1.8 * es)
+    rotulo_grafico(msp, ox - te, oz + H + 2.3, f"1. DESARENADOR DE {N} NAVES, CORTE TRANSVERSAL   Esc. 1:150", es)
+    # ---------------- (2) CANAL, SECCIÓN TÍPICA
+    C_ = EC["canal"]; b, Hc, t, ec = C_["b"], C_["H"], C_["t"], C_["e"]; ox, oz = 37.0, 16.0
+    poli(msp, [(ox - t, oz - ec), (ox + b + t, oz - ec), (ox + b + t, oz + Hc), (ox + b, oz + Hc), (ox + b, oz),
+               (ox, oz), (ox, oz + Hc), (ox - t, oz + Hc)])
+    msp.add_line((ox, oz + R["yc"]), (ox + b, oz + R["yc"]), dxfattribs={"layer": "AGUA"})
+    msp.add_line((ox - t - 2.0, oz + Hc + 1.0), (ox - t, oz + Hc), dxfattribs={"layer": "TERRENO"})
+    msp.add_line((ox + b + t, oz + Hc), (ox + b + t + 1.2, oz + Hc), dxfattribs={"layer": "TERRENO"})
+    acero_muro(msp, ox + b, oz, oz + Hc, +1, M["canal"], es, dx_txt=-0.4, dz_txt=-0.9)
+    nivel(msp, ox + 0.3, oz + R["yc"], f"y = {R['yc']:.2f}", es)
+    cota(msp, (ox, oz - ec), (ox + b, oz - ec), (0, oz - ec - 0.6), txt=f"{b:.2f}", esc=es)
+    cota(msp, (ox + b + t + 0.4, oz), (ox + b + t + 0.4, oz + Hc), (ox + b + t + 0.4, 0), ang=90, txt=f"{Hc:.2f}", esc=es)
+    texto(msp, f"Muros {t:.2f} m, losa {ec:.2f} m", ox + b / 2, oz - ec - 1.3, 1.8 * es)
+    rotulo_grafico(msp, ox - t - 1.0, oz + Hc + 2.3, "2. CANAL, SECCIÓN TÍPICA   Esc. 1:150", es)
+    # ---------------- (3) CÁMARA DE CARGA, CORTE LONGITUDINAL
+    K = EC["camara"]; L, Bk, Hk, y, tk, ek = K["L"], K["B"], K["H"], K["y"], K["t"], K["e"]
+    Dt = R["D"]; ox, oz = 5.0, 1.0
+    rect(msp, ox - tk, oz - ek, L + 2 * tk, ek)
+    z_can = oz + y - R["yc"]                                                     # fondo del canal de llegada
+    rect(msp, ox - tk, oz, tk, z_can - oz)                                      # muro de entrada (umbral = fondo del canal)
+    poli(msp, [(ox + L, oz), (ox + L + tk, oz), (ox + L + tk, oz + 0.30), (ox + L, oz + 0.30)])
+    rect(msp, ox + L, oz + 0.30 + Dt, tk, Hk - 0.30 - Dt)                         # muro de salida sobre la tubería
+    rect(msp, ox + L + tk, oz + 0.30, 2.5, Dt, "EQUIPOS")                          # tubería forzada
+    msp.add_line((ox + L - 0.5, oz + 0.30 + Dt / 2), (ox + L + tk + 3.0, oz + 0.30 + Dt / 2), dxfattribs={"layer": "EJES"})
+    msp.add_line((ox, oz + y), (ox + L, oz + y), dxfattribs={"layer": "AGUA"})
+    msp.add_line((ox, oz + y - K["banda"]), (ox + L, oz + y - K["banda"]), dxfattribs={"layer": "OCULTO"})
+    xr = ox + L - 3.0
+    msp.add_line((xr, oz), (xr + (Hk - 0.2) / 3.73, oz + Hk - 0.2), dxfattribs={"layer": "ACERO"})   # rejilla fina 75°
+    texto(msp, "Rejilla fina 75°", xr - 0.2, oz + Hk + 0.2, 1.6 * es, al=TextEntityAlignment.BOTTOM_RIGHT)
+    rect(msp, ox - tk - 3.0, z_can - 0.20, 3.0, 0.20)                             # losa del canal de llegada
+    msp.add_line((ox - tk - 3.0, oz + y), (ox, oz + y), dxfattribs={"layer": "AGUA"})
+    texto(msp, "Canal", ox - tk - 1.5, z_can - 0.7, 1.8 * es)
+    acero_muro(msp, ox + L, oz + 0.30 + Dt, oz + Hk, +1, M["cc"], es, dx_txt=-0.2)
+    nivel(msp, ox + 0.4, oz + y, f"N. normal +{y:.2f}", es)
+    nivel(msp, ox + 4.5, oz + y - K["banda"], f"N. mínimo de control +{y - K['banda']:.2f}", es)
+    nivel(msp, ox + 0.4, oz, "Fondo ±0.00", es)
+    cota(msp, (ox, oz - ek), (ox + L, oz - ek), (0, oz - ek - 0.6), txt=f"{L:.2f}", esc=es)
+    cota(msp, (ox + L + tk + 2.8, oz + 0.30 + Dt), (ox + L + tk + 2.8, oz + y), (ox + L + tk + 2.8, 0), ang=90,
+         txt=f"hs+banda {y - 0.30 - Dt:.2f}", esc=es)
+    cota(msp, (ox + L + tk + 1.4, oz + 0.30), (ox + L + tk + 1.4, oz + 0.30 + Dt), (ox + L + tk + 1.4, 0), ang=90, txt=f"Ø{Dt:.2f}", esc=es)
+    texto(msp, f"Muros {tk:.2f} m, losa {ek:.2f} m; volumen útil {K['Vol']:.0f} m³", ox + L / 2, oz - ek - 1.3, 1.8 * es)
+    rotulo_grafico(msp, ox - tk - 3.0, oz + Hk + 1.0, "3. CÁMARA DE CARGA, CORTE LONGITUDINAL   Esc. 1:150", es)
+    # ---------------- (4) CÁMARA DE CARGA, PLANTA
+    ox, oz = 32.0, 0.5
+    rect(msp, ox - tk, oz - tk, L + 2 * tk, Bk + 2 * tk); rect(msp, ox, oz, L, Bk)
+    poli(msp, [(ox - tk - 3.0, oz + Bk / 2 - b / 2), (ox - tk, oz + Bk / 2 - b / 2)], "CONCRETO", cerrada=False)
+    poli(msp, [(ox - tk - 3.0, oz + Bk / 2 + b / 2), (ox - tk, oz + Bk / 2 + b / 2)], "CONCRETO", cerrada=False)
+    texto(msp, "Canal", ox - tk - 1.5, oz + Bk / 2, 1.8 * es)
+    rect(msp, ox + 1.5, oz + Bk, R["L_alv"] * 0 + L - 3.0, tk, "AGUA")
+    texto(msp, f"Aliviadero lateral L = {R['L_alv']:.0f} m (cresta en el muro y canal de demasías)", ox + L / 2, oz + Bk + tk + 0.4, 1.6 * es)
+    msp.add_line((ox + L - 3.0, oz), (ox + L - 3.0, oz + Bk), dxfattribs={"layer": "ACERO"})
+    texto(msp, "Rejilla", ox + L - 3.4, oz + Bk / 2, 1.6 * es, rot=90)
+    rect(msp, ox + L + tk, oz + Bk / 2 - Dt / 2, 2.5, Dt, "EQUIPOS")
+    texto(msp, "Tubería", ox + L + tk + 1.25, oz + Bk / 2 - Dt / 2 - 0.4, 1.6 * es)
+    rect(msp, ox + 0.5, oz + 0.3, 1.2, 1.2, "OCULTO"); texto(msp, "Purga", ox + 1.1, oz + 1.9, 1.6 * es)
+    cota(msp, (ox, oz - tk), (ox + L, oz - tk), (0, oz - tk - 0.6), txt=f"{L:.2f}", esc=es)
+    cota(msp, (ox + L + tk + 3.0, oz), (ox + L + tk + 3.0, oz + Bk), (ox + L + tk + 3.0, 0), ang=90, txt=f"{Bk:.2f}", esc=es)
+    rotulo_grafico(msp, ox - tk - 3.0, oz + Bk + tk + 1.2, "4. CÁMARA DE CARGA, PLANTA   Esc. 1:150", es)
+    exportar(doc, "PC-03_Obras_conduccion", (26.0, 11.5), es)
+
+
 if __name__ == "__main__":
-    bocatoma(); tuberia(); casa()
+    bocatoma(); tuberia(); casa(); conduccion()
     print("DXF:", ", ".join(sorted(p.name for p in DXF.glob("*.dxf"))))

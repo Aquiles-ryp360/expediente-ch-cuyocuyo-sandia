@@ -56,6 +56,9 @@ GEO = dict(
 SED = dict(gam_sum=11.0, phi=30)                 # sedimento sumergido aguas arriba del barraje
 GC_SIMPLE, GC_ARM = 23.5, 24.0                   # kN/m³ concreto simple / armado
 FC, FY = 28.0, 420.0                             # MPa, concreto en contacto con agua / acero ASTM A615 G60
+AC_MAX = 0.50                                    # E.060 Tabla 4.2: baja permeabilidad en exposición al agua -> a/mc <= 0.50 y f'c >= 28 MPa
+REC = 0.075                                      # m; E.060 art. 7.7.1(a): concreto contra el suelo >= 70 mm
+put("Efc", FC, 0); put("Eacmax", AC_MAX, 2); put("Erec", REC * 1000, 0)
 GS_ACERO = 77.0                                  # kN/m³
 
 # ================================ 1. PARÁMETROS SÍSMICOS (E.030) ================================
@@ -240,7 +243,7 @@ Ea_s = 0.5 * Ka * Gr["gam"] * hp ** 2
 dE_s = 0.5 * (Kae - Ka) * Gr["gam"] * hp ** 2
 Mu = max(1.7 * Ea_s * hp / 3, 1.25 * Ea_s * hp / 3 + 1.0 * dE_s * 0.6 * hp)
 while True:
-    d_ef = t_base - 0.075 - 0.0127
+    d_ef = t_base - REC - 0.0127
     a = 0.0
     for _ in range(10):
         As = Mu * 1e3 / (0.9 * FY * 1e6 * (d_ef - a / 2)) * 1e4    # cm²/m
@@ -348,6 +351,49 @@ put("EancFSDmin", min(x["FSD"] for x in anc)); put("EancFSDsmin", min(x["FSDs"] 
 put("Eancsmax", max(x["smax"] for x in anc), 0)
 put("EanceOK", "SI" if all(x["e"] <= x["a"] / 6 for x in anc) else "NO")
 OUT["anclajes"] = anc
+
+# ================================ 4b. SILLETAS (APOYOS DESLIZANTES) ================================
+# Entre bloques de anclaje la tuberia descansa sobre silletas que toman el peso (tubo + agua), permiten
+# el desplazamiento axial (placa deslizante) y se verifican como apoyos de una viga continua (el tubo).
+sep_s = R["sep_sill"]; n_s = int(R["n_sill"])
+e_prom = sum(t["e"] for t in tr) / len(tr) / 1000                    # espesor medio (m)
+q_lin = w_tubo(L_tub / 2) + w_agua                                   # kN/m (acero +10% anillos y agua llena)
+R_sill = q_lin * sep_s                                               # reaccion vertical por silleta (kN)
+R_norm = R_sill * math.cos(alfa)                                     # componente normal al eje del tubo
+I_tubo = math.pi * (D / 2) ** 3 * e_prom                             # m4 (seccion de pared delgada)
+S_tubo = math.pi * (D / 2) ** 2 * e_prom                             # m3
+M_sill = q_lin * math.cos(alfa) * sep_s ** 2 / 10                    # momento (viga continua), kN·m
+sig_long = M_sill / S_tubo / 1e3                                     # MPa
+sig_adm_s = 0.60 * 250                                               # MPa (A36)
+vm = []                                                              # von Mises por tramo: aro (presion) + flexion
+for t in tr:
+    s_aro = t["p"] * D / (2 * t["e"] / 1000)                         # MPa (t["p"] en MPa, incluye golpe de ariete)
+    vm.append(math.sqrt(s_aro ** 2 - s_aro * sig_long + sig_long ** 2))
+sig_vm_max = max(vm)
+defl = q_lin * 1e3 * sep_s ** 4 / (185 * 200e9 * I_tubo)             # deflexion entre apoyos (m), viga continua
+defl_lim = sep_s / 360
+A_base_s = R_norm / GL["qadm"]                                       # area de la base por capacidad portante (m2)
+a_base_s = math.ceil(math.sqrt(A_base_s) / 0.1) * 0.1
+F_fric_s = mu_ap * R_norm                                            # friccion por dilatacion termica (placa deslizante)
+ang_apoyo = 120                                                      # angulo de contacto de la montura (grados)
+sill_ok = sig_vm_max < sig_adm_s and defl < defl_lim
+put("Esep", sep_s, 1); put("Ensill", n_s, 0); put("Eqlin", q_lin, 1); put("ERsill", R_norm, 0)
+put("Esiglong", sig_long, 1); put("Esigvm", sig_vm_max, 1); put("Esigadms", sig_adm_s, 0); put("Eeprom", e_prom * 1000, 1)
+put("Edefl", defl * 1000, 1); put("Edefllim", defl_lim * 1000, 1); put("Eabasesill", a_base_s, 1)
+put("Effric", F_fric_s, 0); put("Eangapoyo", ang_apoyo, 0); put("EsillOK", "CUMPLE" if sill_ok else "REVISAR")
+tabla("silletas", [
+    f"Carga lineal (acero + agua) & {q_lin:.1f} kN/m \\\\",
+    f"Separación entre silletas & {sep_s:.1f} m ({n_s} apoyos) \\\\",
+    f"Reacción normal por silleta & {R_norm:.0f} kN \\\\",
+    f"Flexión longitudinal del tubo (viga continua) & $\\sigma_L$ = {sig_long:.1f} MPa \\\\",
+    f"Esfuerzo combinado von Mises (máx.) & {sig_vm_max:.1f} / {sig_adm_s:.0f} MPa \\\\",
+    f"Deflexión entre apoyos & {defl*1000:.1f} / {defl_lim*1000:.1f} mm ($L/360$) \\\\",
+    f"Base de la silleta ($q_{{adm}}$={GL['qadm']:.0f} kPa) & {a_base_s:.1f}$\\times${a_base_s:.1f} m \\\\",
+    f"Fuerza de fricción (placa deslizante, $\\mu$={mu_ap}) & {F_fric_s:.0f} kN \\\\",
+    f"Ángulo de apoyo de la montura & {ang_apoyo}$^\\circ$ \\\\",
+])
+OUT["silletas"] = dict(sep=sep_s, n=n_s, q=q_lin, R=R_norm, sig_vm=sig_vm_max, defl=defl,
+                       a_base=a_base_s, F_fric=F_fric_s, ang=ang_apoyo, V=n_s * a_base_s ** 2 * 0.6)
 
 # ================================ 5. CASA DE MÁQUINAS (EJE VERTICAL) ================================
 m_rotor, m_gen = G4["Gmrotor"], G4["Gmgen"]          # t
@@ -459,6 +505,7 @@ OUT["metrado"] = dict(
     e_poza=e_poza,                                       # m (losa de la poza)
     A_muro=(t_cor + t_base) / 2 * (Hm - hz) + Bz * hz,   # m2 por metro de muro
     V_anclajes=sum(x["V"] for x in anc),
+    V_silletas=n_s * a_base_s ** 2 * 0.6,                # m3, zapatas de las silletas
     V_bloques_unidad=2 * a_blk * b_blk * h_blk,          # m3, las dos unidades
     A_casa=L_cm * B_cm, grua_t=cap_g, e_dent=E_DENT)
 put("Edent", E_DENT)

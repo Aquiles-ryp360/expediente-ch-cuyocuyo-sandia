@@ -29,7 +29,9 @@
 05 & Cálculos justificativos & Hidrología modelada (3 escenarios), avenidas, sedimentos, optimización de $Q_d$ y $D$, bocatoma, desarenador, canal, cámara, tubería, turbina, generador, cortocircuito, conductores, puesta a tierra, SSAA & \textcolor{Verde}{\checkmark}\\
 05-B & Diseño de la turbina Pelton & Selección de la turbomáquina, triángulos de velocidad, rodete, cucharas, inyectores, curvas características, dimensionamiento del generador y volante & \textcolor{Verde}{\checkmark}\\
 05-C & Control, regulación y protecciones & Modelo dinámico, regulador PID, simulaciones (isla, rechazo de carga, regulación primaria), excitación, secuencias, protecciones ANSI y SCADA & \textcolor{Verde}{\checkmark}\\
-05-D & Cálculo estructural & Estabilidad del barraje, poza de disipación, muros de encauzamiento, bloques de anclaje y casa de máquinas (supuestos geotécnicos sin EMS) & \textcolor{Verde}{\checkmark}\\
+05-D & Cálculo estructural & Estabilidad del barraje, poza de disipación, muros de encauzamiento, bloques de anclaje, casa de máquinas y muros, losas y flotación del canal, desarenador y cámara de carga (supuestos geotécnicos sin EMS) & \textcolor{Verde}{\checkmark}\\
+05-E & Simulación CFD del desarenador & Navier--Stokes 2D (función de corriente--vorticidad), transporte de sedimento euleriano y lagrangiano, curvas de residencia y eficiencia de retención & \textcolor{Verde}{\checkmark}\\
+05-F & Subestación, sistema eléctrico y SCADA & Unifilar, configuración y cálculo de barras 13.8 y 138 kV, aislamiento, conexión al SEIN (flujo de potencia), protecciones, simulación del disparo de una turbina y de la línea con tubería compartida, control de nivel y SCADA completo & \textcolor{Verde}{\checkmark}\\
 06 & Planilla de estructuras & Línea \Vlin~kV (\nEstr~torres, \Lltreal~km), cálculo mecánico del conductor, anclajes y silletas de la tubería & \textcolor{Verde}{\checkmark}\\
 07 & Metrados & Metrados por partida de todas las obras y equipos & \textcolor{Verde}{\checkmark}\\
 08 & Presupuesto & Presupuesto (S/ \presTOT~M), VAN, TIR, LCOE y sensibilidad & \textcolor{Verde}{\checkmark}\\
@@ -52,7 +54,7 @@ La \Proyecto{} es una central de pasada sobre el \textbf{río Inambari}, aguas a
 provincia de Sandia, región Puno). El sitio se eligió entre \nEsquemas{} esquemas evaluados en toda la provincia: es
 el único que resultó rentable en ese barrido incluso con el caudal conservador, y está fuera del Paisaje Cultural Cuyocuyo y de las áreas protegidas.
 Aprovecha un salto bruto de \HbV~m entre la captación (\ZcapV~m s.n.m.) y la casa de máquinas (\ZcmV~m s.n.m.).
-El agua se capta con un barraje, pasa por un desarenador de dos naves y un canal cubierto de \Lcanal~m por la margen
+El agua se capta con un barraje, pasa por un desarenador de \Nnave~naves y un canal cubierto de \Lcanal~m por la margen
 derecha, y baja por una tubería forzada de acero de \DV~m de diámetro y \Ltub~m de longitud hasta dos turbinas Pelton de
 eje vertical. La energía se eleva a \Vlin~kV y llega al SEIN en la SET Ananea por una línea de \Lltreal~km.
 
@@ -102,8 +104,9 @@ Las pérdidas son \perdPct\% del salto y la sobrepresión \dHmich~m. Cortocircui
 \Tzb~cucharas, chorro de \Tdcero~mm y $c_1$ = \Tcuno~m/s.
 \item[Vols. 06 a 09 -- Planillas, metrados, presupuesto y cronograma] Línea de \Vlin~kV de \Lltreal~km con \nEstr~torres;
 \nAnc~anclajes y \nSil~silletas en la tubería. Inversión: S/ \presTOT~millones (\usdkW~US\$/kW sin IGV); VAN de US\$ \VANeco~M,
-TIR de \TIReco\% y LCOE de \LCOE~US\$/MWh. Ejecución en 24 meses. El resultado económico es marginal: el VAN
-se vuelve negativo con 20~\% más de inversión, 20~\% menos de precio o un año seco (Vol.~08).
+TIR de \TIReco\% y LCOE de \LCOE~US\$/MWh. Ejecución en 24 meses. El resultado económico es marginal: la TIR
+queda prácticamente igual a la tasa de descuento, y el VAN cae claramente con 20~\% más de inversión, 20~\% menos de
+precio o un año seco (Vol.~08).
 \item[Vols. 10 a 13] Planos A3 y CAD, estudios básicos y TdR, anexos con matriz normativa y hojas de cálculo, GIS, datos y
 código de cálculo.
 \end{description}

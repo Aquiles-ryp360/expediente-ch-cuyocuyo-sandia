@@ -6,6 +6,7 @@
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores4.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores5.tex}
 \input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores8.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores11.tex}
 \graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
 \renewcommand{\Volumen}{Cálculo estructural}
 \renewcommand{\VolNum}{05-D}
@@ -21,7 +22,7 @@ Este volumen verifica la estabilidad y predimensiona las estructuras de concreto
 \begin{itemize}[nosep]
 \item barraje (azud) de la bocatoma y su poza disipadora;
 \item muros de encauzamiento de la bocatoma;
-\item bloques de anclaje de la tubería forzada;
+\item bloques de anclaje y silletas (apoyos deslizantes) de la tubería forzada;
 \item casa de máquinas de eje vertical: puente grúa, viga carrilera, fuerza sísmica, flotación y bloques de las unidades.
 \end{itemize}
 Todos los valores salen de \texttt{calc/estructural.py} (Vol.~13), que lee los resultados hidráulicos y electromecánicos de
@@ -215,6 +216,26 @@ El volumen total de concreto de los anclajes es \EVancTot~m$^3$. El Vol.~05 esti
 codo supuesto de 15°. La planilla del Vol.~06, los metrados del Vol.~07 y la lámina PC-02 usan los cuatro bloques de esta tabla.
 
 % =====================================================================
+\section{SILLETAS (APOYOS DESLIZANTES DE LA TUBERÍA)}
+Entre bloques de anclaje la tubería descansa sobre \textbf{\Ensill~silletas} separadas \Esep~m, que toman el peso del tubo
+lleno y permiten el desplazamiento axial sobre una placa deslizante ($\mu$ = \Emuap). Se verifica el tramo entre apoyos
+como una viga continua y se combina la flexión longitudinal con el esfuerzo de aro por la presión interna (von Mises).
+\begin{Caja}[Verificación de las silletas]
+\begin{tabular}{p{9.5cm}p{4.5cm}}
+\toprule
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_e_silletas.tex}
+\end{tabular}
+
+\vspace{1mm}
+Resultado: esfuerzo combinado von Mises \Esigvm~MPa $<$ \Esigadms~MPa y deflexión \Edefl~mm $<$ \Edefllim~mm
+($L/360$) $\Rightarrow$ \textbf{\EsillOK}. El espesor medio considerado es \Eeprom~mm (promedio de los cuatro tramos del
+Vol.~05).
+\end{Caja}
+La montura abraza el tubo con un ángulo de contacto de \Eangapoyo$^\circ$ y transmite al terreno una reacción normal de
+\ERsill~kN por silleta sobre una base de \Eabasesill$\times$\Eabasesill~m. La fuerza de fricción por dilatación térmica
+sobre la placa deslizante (\Effric~kN) la reciben los bloques de anclaje (ya incluida en su verificación).
+
+% =====================================================================
 \section{CASA DE MÁQUINAS DE EJE VERTICAL}
 \subsection{Disposición}
 Las dos unidades Pelton de eje vertical tienen el generador encima de la turbina. La separación entre ejes es el diámetro de
@@ -267,6 +288,58 @@ supuesta, el módulo de corte del suelo es \EGsh~MPa y la rigidez vertical (Lysm
 \Esepemb~\%.
 
 % =====================================================================
+\section{OBRAS DE CONDUCCIÓN: CANAL, DESARENADOR Y CÁMARA DE CARGA}
+Estas tres obras son estanques de concreto armado. Se calculan como muros en
+voladizo empotrados en la losa de fondo, con los mismos supuestos de terreno de la Tabla~\ref{tab:sup}.
+El programa es \texttt{estructural\_conduccion.py} (Vol.~13).
+
+\subsection{Criterios}
+\begin{itemize}[nosep]
+\item \textbf{Estanqueidad} (ACI~350): las cargas factorizadas de la E.060 se multiplican por el factor de durabilidad
+      $S_d=\USd$, que limita el ancho de fisura; recubrimiento \Urec~mm en la cara mojada.
+\item \textbf{Empuje del suelo} en reposo para el muro enterrado y activo con $K_a=\UKa$ para el sismo; sobrecarga de
+      \Uqsobre~kPa al borde. \textbf{Sismo}: incremento de Seed–Whitman con $k_h=\Ukh$ y efecto hidrodinámico del agua.
+\item \textbf{Casos}: A, la obra llena sin relleno exterior (prueba hidráulica); B, la obra vacía con el relleno y el
+      sismo (mantenimiento); C, solo para el desarenador, una nave llena y la vecina vacía (purga de una nave), que
+      carga el tabique por un solo lado.
+\item \textbf{Flotación} con la obra vacía: $FS=W_{concreto}/U\geq1.10$. El nivel freático se supone \Uhfcanal~m sobre la
+      losa en el canal (ladera drenada con lloraderos) y \Uhfsub~m en el desarenador y la cámara, que llevan
+      \textbf{subdrenaje} bajo la losa con válvulas de alivio hacia el canal de purga. Sin subdrenaje, con el freático a
+      media altura, la losa del desarenador tendría que ser mucho más gruesa.
+\end{itemize}
+
+\subsection{Cámara de carga}
+La profundidad sale de la tubería: la clave del tubo (Ø~\DV~m) va 0.30~m sobre el fondo, encima hace falta la
+sumergencia mínima de \hsum~m contra la entrada de aire, y sobre ella se deja una banda de regulación de \Ubanda~m para
+el control de nivel (Vol.~05-F): $y=\Uycc$~m. Con un ancho de \UBcc~m y el volumen pedido de \UVolreq~m$^3$
+(60~s del caudal de diseño) la longitud es \ULcc~m: volumen útil \UVolcc~m$^3$, superficie \UAcc~m$^2$, y muros de
+\UHcc~m de altura con el borde libre y la carga del aliviadero lateral.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Diseño de los muros por metro de longitud: $M_u$ en kN·m/m, $V_u$ y $\phi V_c$ en kN/m, $A_s$ en cm$^2$/m (ya multiplicados por $S_d$).}
+\begin{tabular}{@{}p{2.9cm}cp{2.7cm}ccccp{1.8cm}@{}}
+\toprule
+Muro & $H$ (m) & Caso que manda & $M_u$ & $V_u/\phi V_c$ & $t$ (cm) & $A_s$ & Refuerzo vertical\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_u_muros.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Presión en el terreno (obra llena) y flotación (obra vacía).}
+\begin{tabular}{@{}p{3.6cm}cccp{2.4cm}c@{}}
+\toprule
+Obra & Planta (m) & Losa (cm) & $q/q_{adm}$ (kPa) & FS flotación & Resultado\\\midrule
+\tabinput{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/tab_u_global.tex}
+\end{tabular}
+\end{table}
+
+Resultados: el canal lleva muros de \Utcanal~cm y losa de \Uecanal~cm (\Uccanalml~m$^3$ de concreto por metro); el
+desarenador, muros y tabiques de \Utdesext~cm y losa de \Uedes~cm (\Ucdes~m$^3$ con las transiciones); la cámara de
+carga, muros de \Utcc~cm y losa de \Uecc~cm (\Uccc~m$^3$ con el aliviadero). El desarenador es el más justo en
+flotación (FS~\UFSdes): por eso el subdrenaje es parte obligatoria del diseño y figura en las especificaciones. Estos
+espesores y cuantías alimentan los metrados (Vol.~07) y el presupuesto (Vol.~08).
+
+% =====================================================================
 \section{CONCLUSIONES}
 \begin{enumerate}[nosep]
 \item Con los supuestos del terreno adoptados, todas las estructuras cumplen los criterios de estabilidad. La matriz normativa
@@ -276,6 +349,7 @@ los dentellones de \Edu~m y de una poza gruesa (\Eepoza~m).
 \item Los muros de encauzamiento resultan altos (\EHm~m) porque deben contener la avenida de \QcienV~\mtres.
 \item Los cuatro anclajes suman \EVancTot~m$^3$ de concreto; la planilla (Vol.~06), los metrados (Vol.~07) y el presupuesto (Vol.~08) ya usan este valor.
 \item La casa de máquinas vertical necesita un puente grúa de \Ecapg~t (lámina PM-01 y metrado del Vol.~07).
+\item Las obras de conducción cumplen resistencia, presión en el terreno y flotación; el desarenador depende de su subdrenaje (FS \UFSdes) y la cámara de carga crece a \UBcc~$\times$~\ULcc~m con \Uycc~m de agua.
 \item Todo el volumen debe recalcularse con los parámetros del EMS. Mientras tanto es un predimensionamiento.
 \end{enumerate}
 

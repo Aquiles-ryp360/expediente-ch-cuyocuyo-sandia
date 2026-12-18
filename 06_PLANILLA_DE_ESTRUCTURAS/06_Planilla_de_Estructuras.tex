@@ -88,8 +88,42 @@ f=\frac{w\,a^2}{8\,T}
 Coeficiente de seguridad mínimo en máximo esfuerzo: \CSmax{} $>$ 2.5 \checkmark.\quad Flecha máxima
 (50~°C): \flechaMax~m.\\
 Altura útil mínima del punto de suspensión: $h=h_{seg}+f_{\text{máx}}+1.5=\hlibre+\flechaMax+1.5=\hpostemin$~m
-$\Rightarrow$ torres de 24~m útiles en vanos normales y de 27~m en vanos largos o cruces. La distancia al terreno
-$h_{seg}=\hlibre$~m debe verificarse con la Tabla 232-1 del CNE Suministro (requisito NOR-ELEC-04).
+$\Rightarrow$ torres de \hTorreS~m útiles en vanos normales y de \hTorreA~m en vanos largos o cruces.
+\end{Caja}
+
+\subsection{Distancias de seguridad y faja de servidumbre (CNE Suministro 2011)}
+La distancia vertical mínima al terreno sale de la Regla 232.B.1 (Tabla 232-1, columna de 750~V a 23~kV) más los
+adicionales de la Regla 232.C.1:
+\begin{itemize}[nosep]
+\item 232.C.1.a: 10~mm por kV sobre 23~kV, con la máxima tensión de operación ($U_m$ = \VmaxLT~kV)
+$\Rightarrow$ $+\CNEadicKV$~m;
+\item 232.C.1.b: +3~\% de ese adicional por cada 300~m sobre 1\,000~m s.n.m.; en el punto más alto de la línea
+(\zLTmax~m s.n.m.) $\Rightarrow$ $+\CNEadicAlt$~m.
+\end{itemize}
+\begin{table}[H]
+\centering\small
+\caption{Distancias verticales mínimas de la línea de \Vlin~kV a \zLTmax~m s.n.m.}
+\begin{tabularx}{\linewidth}{@{}Lcc@{}}
+\toprule
+\textbf{Superficie bajo el conductor} & \textbf{T. 232-1 (m)} & \textbf{Con 232.C.1 (m)}\\
+\midrule
+Vías férreas (no hay en el trazo) & 8.0 & \dCNEfer\\
+Carreteras y avenidas (cruces de la PU-503) & 7.0 & \dCNEcarr\\
+Caminos y otros terrenos recorridos por vehículos (pastos, cultivos) & 6.5 & \dCNEterr\\
+Áreas de agua no navegables (río Inambari) & 7.0 & \dCNErio\\
+Áreas no transitables por vehículos & 5.0 & \dCNEpeat\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Se adopta $h_{seg}=\hlibre$~m en toda la línea, el caso más exigente con cruces de carretera. Es mayor que los valores de la
+Tabla 232-1a para 138~kV, que sólo valen hasta 3\,000~m s.n.m. (su nota~1 manda usar el mayor). La Regla 232.C.1.c (corriente
+inducida $\le$ 5~mA en vehículos bajo la línea) se verificará en el estudio definitivo.
+A edificaciones (Regla 234.C, Tabla 234-1, más los adicionales de la Regla 234.G): \dCNEedifH~m en horizontal, sin viento, y
+\dCNEedifV~m en vertical sobre techos. El trazo de gabinete evita los centros poblados.
+
+La \textbf{faja de servidumbre} es de \fajaLT~m, centrada en el eje (Regla 219.B, Tabla 219: 115--145~kV). Sobre los
+\Lltreal~km de la línea ocupa \fajaArea~ha, que son la base del expediente de imposición de servidumbre (LCE, requisito NOR-ELEC-09).
+\begin{Caja}[Hielo]
 Sobre 4\,000~m s.n.m. se agregará la hipótesis de hielo del CNE para la zona de carga correspondiente.
 \end{Caja}
 

@@ -310,44 +310,57 @@ def lamina_secciones():
 
     # ---------------- (3) Desarenador en planta (1:250)
     e3 = 0.25
-    Bn, Ld, Lt = R["B_d_nave"], R["L_d"], R["Lt_trans"]
-    ax3 = ejes_escala(fig, 8, 12, 190, 96, -6.0, -8.0, e3)
+    N = int(R.get("N_nave", 2)); Bn, Ld = R["B_d_nave"], R["L_d"]
+    Lcd, Lout = R.get("L_cd", 8.0), R.get("Lt_out", 10.0)
     tw_ = 0.3
-    Btot = 2 * Bn + 3 * tw_
-    x0 = 0.0
-    canal_in = [(-6.0, -b / 2), (x0, -b / 2), (x0 + Lt, -Btot / 2), (x0 + Lt + Ld, -Btot / 2), (x0 + Lt + Ld + Lt * 0.6, -b / 2),
-                (x0 + 2 * Lt + Ld + 4.0, -b / 2), (x0 + 2 * Lt + Ld + 4.0, b / 2), (x0 + Lt + Ld + Lt * 0.6, b / 2),
-                (x0 + Lt + Ld, Btot / 2), (x0 + Lt, Btot / 2), (x0, b / 2), (-6.0, b / 2)]
-    ax3.add_patch(Polygon(canal_in, fc=AGUA, ec="k", lw=0.9, alpha=0.55))
-    ax3.add_patch(Rectangle((x0 + Lt, -tw_ / 2), Ld, tw_, fc="#9aa3ad", ec="k", lw=0.5))
-    for sg in (1, -1):
-        ax3.add_patch(Rectangle((x0 + Lt + Ld - 0.2, sg * (Bn / 2 + tw_ / 2) - 0.4), 0.4, 0.8, fc="#d9b44a", ec="k", lw=0.5))
-        ax3.plot([x0 + Lt + 1, x0 + Lt + Ld - 1], [sg * (Bn / 2 + tw_ / 2)] * 2, color="#1e6fb0", lw=0.5, ls="--")
-    ax3.annotate("", xy=(x0 + Lt + Ld / 2 + 2, 0.45 * Bn + 0.3), xytext=(x0 + Lt + Ld / 2 - 2, 0.45 * Bn + 0.3),
-                 arrowprops=dict(arrowstyle="-|>", color="#1e6fb0"))
-    ax3.text(x0 + Lt + Ld / 2, -Bn / 2 - 0.1, "Nave 2", fontsize=6, ha="center")
-    ax3.text(x0 + Lt + Ld / 2, Bn / 2 + 0.1, "Nave 1", fontsize=6, ha="center", va="bottom")
-    ax3.text(x0 + Lt + Ld + 0.4, -Btot / 2 - 0.9, "Compuertas de purga", fontsize=5.6)
-    cota(ax3, (x0 + Lt, -Btot / 2), (x0 + Lt + Ld, -Btot / 2), -5, f"L = {Ld:.2f}", e3)
-    cota(ax3, (x0, -Btot / 2), (x0 + Lt, -Btot / 2), -5, f"Lt = {Lt:.2f}", e3)
-    cota(ax3, (x0 + Lt + 2.0, tw_ / 2), (x0 + Lt + 2.0, tw_ / 2 + Bn), 0, f"B nave = {Bn:.2f}", e3)
+    Btot = N * Bn + (N + 1) * tw_
+    x_ext = 6 + Lcd + Ld + Lout + 4                      # extensión horizontal total (m)
+    PW, PH = 190.0, 100.0                                # panel (mm)
+    e3 = max(x_ext / (PW - 8), (Btot + 4) / (PH - 8))    # m por mm de papel (hace caber ancho y alto)
+    xmin3 = -6 - (PW * e3 - x_ext) / 2; ymin3 = -(PH * e3) / 2
+    ax3 = ejes_escala(fig, 8, 10, PW, PH, xmin3, ymin3, e3)
+    x0 = 0.0; xe = x0 + Lcd; xs = xe + Ld; xf = xs + Lout
+    env = [(-6.0, -b / 2), (x0, -b / 2), (xe, -Btot / 2), (xs, -Btot / 2), (xf, -b / 2), (xf + 4.0, -b / 2),
+           (xf + 4.0, b / 2), (xf, b / 2), (xs, Btot / 2), (xe, Btot / 2), (x0, b / 2), (-6.0, b / 2)]
+    ax3.add_patch(Polygon(env, fc=AGUA, ec="k", lw=0.9, alpha=0.55))
+    for k in range(N + 1):                                   # N+1 tabiques longitudinales
+        yw = -Btot / 2 + k * (Bn + tw_)
+        ax3.add_patch(Rectangle((xe, yw), Ld, tw_, fc="#9aa3ad", ec="k", lw=0.5))
+    for k in range(N):                                       # naves y compuertas de purga
+        yc_ = -Btot / 2 + tw_ + k * (Bn + tw_) + Bn / 2
+        ax3.text(xe + Ld / 2, yc_, f"Nave {k+1}", fontsize=5.4, ha="center", va="center")
+        ax3.add_patch(Rectangle((xs - 0.2, yc_ - 0.3), 0.4, 0.6, fc="#d9b44a", ec="k", lw=0.4))
+    ax3.plot([x0 + Lcd * 0.6] * 2, [-Btot / 2 + 0.3, Btot / 2 - 0.3], color="#1e6fb0", lw=0.8, ls=":")
+    ax3.text(x0 + Lcd * 0.55, Btot / 2 + 0.1, "Pantalla difusora", fontsize=5.0, ha="center", va="bottom")
+    ax3.annotate("", xy=(xe + Ld / 2 + 3, 0), xytext=(xe + Ld / 2 - 3, 0), arrowprops=dict(arrowstyle="-|>", color="#1e6fb0"))
+    ax3.text(xs + 0.3, -Btot / 2 - 1.0, "Compuertas de purga de fondo", fontsize=5.4)
+    cota(ax3, (xe, -Btot / 2), (xs, -Btot / 2), -5, f"L = {Ld:.0f}", e3)
+    cota(ax3, (x0, -Btot / 2), (xe, -Btot / 2), -5, f"Lcd = {Lcd:.0f}", e3)
+    cota(ax3, (xs, -Btot / 2), (xf, -Btot / 2), -5, f"Lsal = {Lout:.0f}", e3)
+    cota(ax3, (xe + 2.0, tw_ / 2), (xe + 2.0, tw_ / 2 + Bn), 0, f"B nave = {Bn:.2f}", e3)
     cota(ax3, (-3.5, -b / 2), (-3.5, b / 2), 0, f"{b:.2f}", e3)
     ax3.text(-5.8, b / 2 + 0.4, "Canal desde bocatoma", fontsize=5.6)
-    ax3.text(x0 + 2 * Lt + Ld + 0.6, b / 2 + 0.4, "Al canal de\nconducción", fontsize=5.6)
-    ax3.text(12.0, -7.95, "3. DESARENADOR DE DOS NAVES (PLANTA) — ESC. 1:250", fontsize=7.5, weight="bold", ha="center", va="bottom")
+    ax3.text(xf + 0.6, b / 2 + 0.4, "Al canal de\nconducción", fontsize=5.6)
+    ax3.text(xmin3 + PW * e3 / 2, ymin3 + 0.8, f"3. DESARENADOR DE {N} NAVES (PLANTA) — ESC. 1:{e3*1000:.0f}",
+             fontsize=7.5, weight="bold", ha="center", va="bottom")
 
     # ---------------- (4) Cámara de carga (1:100)
     e4 = 0.100
     zw = R["Z_cc"]; D = R["D"]; hs = R["h_sum"]
-    zfondo = zw - (0.30 + D + hs)
-    ax4 = ejes_escala(fig, 205, 12, 96, 108, -2.0, zfondo - 1.6, e4)
-    Lcc = 6.0
-    hatch_rect(ax4, -0.3, zfondo - 0.4, Lcc + 0.6, 0.4, hatch="////")
-    hatch_rect(ax4, -0.3, zfondo, 0.3, zw + 0.6 - zfondo, hatch="////")
-    hatch_rect(ax4, Lcc, zfondo + 0.3 + D, 0.3, zw + 0.6 - (zfondo + 0.3 + D), hatch="////")
-    hatch_rect(ax4, Lcc, zfondo - 0.4, 0.3, 0.7, hatch="////")
+    fe = RES / "estructural_conduccion.json"
+    K = json.load(open(fe))["camara"] if fe.exists() else dict(L=15, t=0.30, e=0.40, banda=0.0)
+    zfondo = zw - (0.30 + D + hs + K["banda"])                 # banda de regulación del control de nivel (Vol. 05-F)
+    ax4 = ejes_escala(fig, 205, 12, 96, 108, -2.0, zfondo - 1.9, e4)
+    Lcc = 6.0                                       # largo dibujado (tramo interrumpido); el real sale del Vol. 05-D
+    tk, ek = K["t"], K["e"]
+    hatch_rect(ax4, -tk, zfondo - ek, Lcc + 2 * tk, ek, hatch="////")
+    hatch_rect(ax4, -tk, zfondo, tk, zw + 0.6 - zfondo, hatch="////")
+    hatch_rect(ax4, Lcc, zfondo + 0.3 + D, tk, zw + 0.6 - (zfondo + 0.3 + D), hatch="////")
+    hatch_rect(ax4, Lcc, zfondo - ek, tk, 0.3 + ek, hatch="////")
+    for xb in (1.0, 1.3):                                               # símbolo de tramo interrumpido
+        ax4.plot([xb, xb + 0.15, xb - 0.15, xb], [zfondo - ek - 0.1, zfondo + 1.0, zfondo + 2.0, zw + 0.7], color="k", lw=0.5)
     ax4.add_patch(Rectangle((0, zfondo), Lcc, zw - zfondo, fc=AGUA, ec="none", alpha=0.6))
-    ax4.add_patch(Rectangle((Lcc + 0.3, zfondo + 0.3), 2.5, D, fc=AGUA, ec="k", lw=0.8))
+    ax4.add_patch(Rectangle((Lcc + tk, zfondo + 0.3), 2.5, D, fc=AGUA, ec="k", lw=0.8))
     ax4.plot([Lcc + 0.3, Lcc + 2.8], [zfondo + 0.3 + D / 2] * 2, ls=CL, lw=0.4, color="#444")
     ax4.plot([3.6, 3.6 + (zw + 0.4 - zfondo) / math.tan(math.radians(75))], [zfondo, zw + 0.4], color="k", lw=1.2)
     ax4.text(3.0, zw + 0.5, "Rejilla fina 75°", fontsize=5.6, ha="right")
@@ -358,15 +371,15 @@ def lamina_secciones():
     ax4.text(Lcc + 0.7, zw + 1.0, "Tubo de\naireación", fontsize=5.4)
     nivel(ax4, -1.5, zw, f"N. agua {zw:.2f}", e4, color="#1e6fb0")
     nivel(ax4, 1.0, zfondo, f"Fondo {zfondo:.2f}", e4)
-    cota(ax4, (Lcc - 0.4, zfondo + 0.3 + D), (Lcc - 0.4, zw), 8, f"hs = {hs:.2f}", e4)
+    cota(ax4, (Lcc - 0.4, zfondo + 0.3 + D), (Lcc - 0.4, zw), 8, f"hs + banda = {zw - zfondo - 0.3 - D:.2f}", e4)
     cota(ax4, (Lcc + 1.6, zfondo + 0.3), (Lcc + 1.6, zfondo + 0.3 + D), 0, f"Ø {D:.2f}", e4)
-    cota(ax4, (0, zfondo - 0.4), (Lcc, zfondo - 0.4), -6, f"{Lcc:.2f}", e4)
-    ax4.text(2.6, zfondo - 1.55, "4. CÁMARA DE CARGA (CORTE) — ESC. 1:100", fontsize=7.5, weight="bold", ha="center", va="bottom")
+    cota(ax4, (0, zfondo - ek), (Lcc, zfondo - ek), -6, f"L = {K['L']:.2f} (ver PC-03)", e4)
+    ax4.text(2.6, zfondo - 1.85, "4. CÁMARA DE CARGA (CORTE) — ESC. 1:100", fontsize=7.5, weight="bold", ha="center", va="bottom")
     ax4.text(1.2, zw + 1.25, f"Aliviadero lateral L = {R['L_alv']:.0f} m\nVolumen útil ≥ {R['Vol_cc']:.0f} m³", fontsize=5.6)
 
     filas = [["Q diseño / captación", f"{R['Qd']:.2f} / {R['Qcap']:.2f} m³/s"], ["Q100 (diseño bocatoma)", f"{R['Q100']:.1f} m³/s"],
              ["Barraje: P / Hd / L", f"{P:.2f} / {Hd:.2f} / {R['B_rio']:.1f} m"], ["Ventana / limpia", f"{R['b_vent']:.1f} / {R['b_limp']:.1f} m"],
-             ["Desarenador", f"2 × {Bn:.2f} × {Ld:.0f} m, h = {R['h_d']:.1f} m"], ["Canal", f"{b:.2f} × {H:.2f} m, S = 0.001"],
+             ["Desarenador", f"{N} × {Bn:.2f} × {Ld:.0f} m, h = {R['h_d']:.1f} m"], ["Canal", f"{b:.2f} × {H:.2f} m, S = 0.001"],
              ["Sumergencia (Gordon)", f"{hs:.2f} m"], ["Concreto", "f'c 210–280 kg/cm²"]]
     tabla_texto(fig, 306, 132, 80, filas, "DATOS DE DISEÑO", col1=0.48)
     axn = fig.add_axes([306 / W_MM, 12 / H_MM, 80 / W_MM, 112 / H_MM]); axn.axis("off")

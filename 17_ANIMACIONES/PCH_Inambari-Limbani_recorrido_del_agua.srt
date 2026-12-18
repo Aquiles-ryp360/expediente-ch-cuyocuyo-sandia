@@ -1,0 +1,113 @@
+1
+00:00:09,500 --> 00:00:16,800
+El agua del río Inambari se capta en la bocatoma y recorre
+2.44 km de canal por la ladera, casi sin pendiente.
+
+2
+00:00:17,000 --> 00:00:24,600
+En la cámara de carga entra a la tubería forzada y cae 238 m
+hasta las turbinas; luego vuelve al mismo río.
+
+3
+00:00:25,600 --> 00:00:33,800
+El barraje fijo eleva el río 1.5 m y desvía el agua
+hacia una ventana lateral protegida por una rejilla.
+
+4
+00:00:34,000 --> 00:00:42,600
+El desripiador y el canal de limpia devuelven al río piedras y grava;
+en la avenida de diseño (930 m³/s) el agua pasa sobre el barraje.
+
+5
+00:00:43,600 --> 00:00:50,800
+El canal rectangular de concreto conduce 10.76 m³/s
+a 1.98 m/s: rápido para no sedimentar, lento para no erosionar.
+
+6
+00:00:51,000 --> 00:00:58,600
+Sigue la ladera con una pendiente muy pequeña, por eso
+el agua llega a la cámara de carga casi a la misma cota.
+
+7
+00:00:59,600 --> 00:01:06,800
+En el desarenador el agua se frena a 0.18 m/s: la arena
+de 0.20 mm o más cae al fondo antes de salir (vista acelerada).
+
+8
+00:01:07,000 --> 00:01:14,600
+Así no desgasta las cucharas de las turbinas. Cada nave
+se purga por el fondo sin parar la central.
+
+9
+00:01:15,600 --> 00:01:20,800
+La cámara de carga es el último depósito antes de la caída: mantiene
+la entrada de la tubería sumergida 2.60 m para que no entre aire.
+
+10
+00:01:21,000 --> 00:01:26,600
+Si las turbinas toman menos agua, el exceso sale por un aliviadero
+de 33 m y vuelve al río.
+
+11
+00:01:27,600 --> 00:01:35,800
+La tubería forzada de acero (1.95 m de diámetro) baja 238 m:
+la altura se convierte en presión, unos 23 bar al pie.
+
+12
+00:01:36,000 --> 00:01:44,600
+Se apoya en 43 silletas cada 9 m y en 4 bloques de anclaje
+que toman el peso y el empuje en cada cambio de dirección.
+
+13
+00:01:45,600 --> 00:01:50,600
+La casa de máquinas está junto al río, al pie de la ladera.
+
+14
+00:01:50,800 --> 00:01:56,600
+Adentro, 2 grupos iguales: una turbina Pelton de eje vertical
+bajo cada generador. Quitamos el techo para verlos.
+
+15
+00:01:57,600 --> 00:02:05,600
+Un anillo distribuidor reparte el agua entre 3 inyectores; cada aguja regula
+un chorro de 18 cm que sale a 66 m/s.
+
+16
+00:02:05,800 --> 00:02:13,600
+Los chorros golpean las 21 cucharas del rodete (D = 1.94 m) y lo hacen girar
+a 300 rpm. Aquí lo mostramos muy ralentizado.
+
+17
+00:02:13,800 --> 00:02:22,600
+El mismo eje mueve el generador de 24 polos: 12.5 MVA a 13.8 kV
+por grupo. El agua, ya sin energía, cae al canal de descarga.
+
+18
+00:02:23,600 --> 00:02:28,800
+Si la red se desconecta de golpe, el deflector se cruza
+en un instante y desvía el chorro: el rodete no se embala.
+
+19
+00:02:29,000 --> 00:02:34,600
+Después la aguja cierra despacio, en 20 s, para que la presión
+en la tubería no suba más de 13.6 m (golpe de ariete).
+
+20
+00:02:35,500 --> 00:02:42,600
+El agua turbinada sale por el canal de descarga y vuelve al río Inambari:
+la central usa la energía del agua, no la consume.
+
+21
+00:02:43,600 --> 00:02:51,600
+En la subestación, el transformador eleva la tensión de 13.8 kV
+a 138 kV para transportar la energía con pocas pérdidas.
+
+22
+00:02:51,800 --> 00:03:00,600
+La línea de 138 kV recorre 112.5 km hasta la subestación Ananea,
+donde la energía entra al Sistema Eléctrico Interconectado Nacional.
+
+23
+00:03:01,600 --> 00:03:14,600
+20.0 MW de energía renovable: unos 118 GWh al año,
+con un factor de planta de 67 %.

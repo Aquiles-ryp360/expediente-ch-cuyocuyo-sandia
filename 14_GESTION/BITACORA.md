@@ -183,8 +183,149 @@ barraje antigua (la vigente está en PC-01); DXF de desarenador, canal, planta g
 sitios del Vol. 01 usa su propio modelo de costos y no recoge el aumento de la bocatoma; `sitio_config.py` y
 `hidrologia_inambari.py` no se pudieron reejecutar (falta `region60.npz`, que pide pysheds), sus salidas no cambiaron.
 
+## 2026-12-11 (tarde) — Revisión del trabajo de Renzo, integrantes y 7 normas leídas del texto oficial
+**Revisión del repositorio:** las ramas de Renzo (PR 1 a 4) ya están integradas en `main` (a888a08). Este trabajo
+continúa en la rama `continuar-cierre`.
+
+**Hecho**
+- Carátulas para trabajo grupal: `comun/integrantes.tex` tiene los 5 integrantes en orden alfabético (Chaña Calizaya, Mamani
+  Galindo, Mayta Lampa, Ramos Yapo, Siguayro Coila), `\AutorCorto` para el encabezado y `\IntegrantesCorto` para el rótulo
+  "INTEGRANTES" de las láminas A3 (antes decía "ALUMNO" con un solo nombre).
+- Textos oficiales descargados a `normativa/textos/` (.pdf + .txt): CNE Suministro 2011, D.S. 014-2019-EM (RPAAE),
+  RNE E.050 y E.060 (fuentes en `FUENTES.md`).
+- **Incumplimiento encontrado y corregido (NOR-ELEC-04):** la línea de 138 kV usaba 7.7 m al terreno. Con el CNE, Tabla 232-1
+  (7.0 m en carreteras) + Regla 232.C.1.a (10 mm/kV sobre 23 kV, Um = 145 kV: +1.22 m) + 232.C.1.b (+3 %/300 m sobre 1000 m;
+  a 4790 m: +0.46 m), se requieren 8.68 m. `calc/complementos.py` ahora lo calcula y adopta 8.7 m; la altura de suspensión
+  pasa a 19.75 m (cabe en las torres de 24 m). Vol. 06 tiene una sección nueva con la tabla de distancias.
+- NOR-ELEC-05: distancias a edificaciones (Tabla 234-1 + 234.G) de 4.18 m en horizontal y 5.68 m en vertical. La 235.B.1.b no exige
+  separación entre fases del mismo circuito de más de 50 kV (excepción).
+- NOR-ELEC-06: la Regla 036.B no fija resistencia máxima para estaciones; exige limitar toque, paso y transferidas (IEEE 80).
+- NOR-ELEC-09: faja de servidumbre de 20 m (Tabla 219, 115–145 kV), 225 ha en total; LCE arts. 110–112.
+- NOR-AMB-02: Anexo 1 del RPAAE → **EIA-sd** (de pasada ≤ 20 MW con LT > 20 km). Riesgos: barraje considerado regulación
+  (EIA-d) o bofedales SERFOR (área A). Con EIA-sd el caudal ecológico debe ir por simulación de hábitat (R.J. 267-2019-ANA).
+  Vol. 11 (TdR 4) y Vol. 01 (permisos) actualizados.
+- NOR-CIV-02: E.060 Tabla 4.2 (a/mc ≤ 0.50, f'c ≥ 28 MPa) y art. 7.7.1 (70 mm contra el suelo): cumple con 28 MPa y 75 mm;
+  `calc/estructural.py` exporta `\Efc`, `\Eacmax`, `\Erec`.
+- NOR-CIV-03: E.050 art. 3.1 a): EMS obligatorio para centrales de generación y subestaciones.
+- `verificar_normativa.py --md`: 54 requisitos, **40 verificados, 14 por leer, 0 NO CUMPLE**. `tab_normativa.tex` regenerada.
+- Prueba de compilación de los Vols. 01, 06, 11 y 12 (copia con babel inglés porque falta `texlive-langspanish`): sin errores
+  ni cajas desbordadas en el Vol. 06.
+
+**Archivos tocados:** `calc/{complementos,estructural}.py`, `resultados/valores{2,8}.tex`, `tab_normativa.tex`, Vols. 01, 06, 11,
+`comun/{integrantes.tex,estilo_expediente.sty}`, `normativa/{requisitos.yaml,MATRIZ_NORMATIVA.md,REPORTE_VERIFICACION.md,textos/}`.
+
+**Pendiente:** 14 normas (COES PR-20/PR-21, RESESATAE, LRH y su reglamento, ECA-agua, Ley ANP,
+CIRA, Ley Forestal, LGM y los estándares IEC/IEEE, que son de pago y sólo se citan); 232.C.1.c (5 mA) e hipótesis de hielo
+(Regla 250); DXF de desarenador, canal, planta general y unifilar; recompilar los PDF con babel español.
+
 ## 2026-12-12 (3) — Plan de cierre para un cierre el viernes 18 (rama `plan-cierre-viernes`, sin fusionar)
 - El evento de entrega del calendario de Renzo dice que el Aula Virtual cierra el **viernes 18-dic a las 23:00**, con un solo
   intento y 100 MB como máximo; el plan usaba el sábado 19. Versión alternativa de `PLAN_CIERRE.md`: congelar el miércoles 16
   a las 20:00, compilar el jueves 17 y subir el viernes 18 antes de las 18:00. `EXPEDIENTE_COMPLETO.pdf` pesa 16 MB.
 - Renzo confirmó el 12-dic que el cierre es el viernes 18 a las 23:00.
+
+## 2026-12-14 — Reevaluación: desarenador, CFD, subestación/SCADA y silletas
+**Reevaluación completa del expediente** (auditoría parte por parte) y corrección de errores/huecos.
+
+**Hecho**
+- **Error de diseño del desarenador corregido.** El avance tenía 2 naves de 14.3×23 m (más anchas que largas, L/b=1.6 →
+  cortocircuito hidráulico, no sedimenta). Rediseño a **4 naves esbeltas de 6.40×31 m, h=2.5 m (L/b=4.8)** con velocidad
+  horizontal de diseño al 90 % de la límite de Camp (10 % de margen) y carga superficial 14.2 < 21.6 mm/s. Cámara de
+  distribución con pantalla difusora + transición de salida; purga continua de fondo. `calc/calculos.py` §4; propagado a
+  memoria de cálculo (05), resumen (00), memoria descriptiva (01), metrados (07) y presupuesto (muros a N+1 tabiques).
+- **Nuevo requisito normativo CT-HID-07**: verifica la GEOMETRÍA del desarenador (L/b≥4, v_h≤0.95 v_lim, q_s<w), no solo la
+  partícula. `verificar_normativa.py` ahora lo chequea (antes el error pasaba inadvertido).
+- **Simulación CFD (Vol. 05-E nuevo).** Solver propio `calc/cfd_desarenador.py` (Navier-Stokes 2D función de
+  corriente-vorticidad + transporte de sedimento euleriano y lagrangiano, sin OpenFOAM). Demuestra el cortocircuito del
+  avance (t10/τ=0.14) frente al flujo pistón de la corrección (t10/τ≈1.0) y una retención de la partícula de 0.20 mm del
+  **98 % (euler) / 99 % (lagrangiano)**. Figuras `cfd_*.pdf`, `resultados/cfd_desarenador.json`, `valores9.tex`.
+- **Subestación, sistema eléctrico y SCADA (Vol. 05-F nuevo).** `calc/sistema_electrico.py` genera el **unifilar
+  definitivo**, el **esquema de barras 138 kV** (barra simple, bahía de trafo y de línea), la **disposición de la SET
+  elevadora** y los **niveles de control y comunicaciones con el COES** (IEC 61850 / ICCP), más tablas de señales,
+  enclavamientos y matriz disparo→bloqueo (86E/86M) con el análisis del transitorio en la otra unidad. Láminas PE-01
+  (unifilar) actualizada a `se_unifilar.pdf` y **PE-02 nueva** (barras+SET+SCADA). `valores10.tex`.
+- **Silletas de la tubería forzada (Vol. 05-D).** Antes solo se contaban (43 a 9 m); ahora se diseñan: viga continua +
+  von Mises (116.4 < 150 MPa), deflexión 0.2 < 25 mm (L/360), base 1.0×1.0 m, fricción 64 kN, apoyo 120° → CUMPLE.
+  `calc/estructural.py` §4b; requisito **CT-EST-08**.
+- **Coherencia de planos:** `calc/planos_obras.py` (PH-01) redibuja el desarenador de 4 naves con escala y encuadre
+  automáticos.
+- `verificar_normativa.py`: **42 verificados, 14 por leer, 0 NO CUMPLE, sin duplicados**.
+
+**Archivos tocados:** `calc/{calculos,complementos,estructural,planos_obras}.py` (modificados); `calc/{cfd_desarenador,
+sistema_electrico}.py` (nuevos); `05_CALCULOS_JUSTIFICATIVOS/{05E_Simulacion_CFD,05F_Subestacion_SCADA}.tex` (nuevos);
+`05_.../{05_Calculos_Justificativos,05D_Calculo_Estructural}.tex`, `00_...`, `01_...`, `07_...`, `10_PLANOS/{10_Planos_A3,
+10_Lista_de_Planos}.tex`; `normativa/requisitos.yaml` (CT-HID-07, CT-EST-08); `ejecutar_todo.sh`, `LEEME.txt`,
+`LEEME_PRIMERO.txt`; `resultados/{valores9,valores10,cfd_desarenador.json,tab_*}`; figuras `cfd_*`, `se_*`, `pl_secciones`.
+
+**Pendiente:** DXF de canal y planta general; extender la CFD al barraje/poza (resalto hidráulico) y al inyector Pelton;
+recompilar los PDF con babel español (falta `texlive-langspanish`); estudio de pre-operatividad del COES (PR-20) para los
+ajustes definitivos de protecciones; EMS para los parámetros geotécnicos reales.
+
+## 2026-12-15 — Cierre técnico: control, transitorios, barras, conexión al SEIN, SCADA y obras de conducción
+Continuación en la nube de la sesión del 14-dic (que se cortó en la PC). Rama `claude/project-thread-3j1zkf` del fork.
+
+**Hecho**
+- **Control (Vol. 05-C).** `calc/control.py` integra la columna de agua de forma implícita (antes oscilaba numéricamente con
+  el paso de tiempo usado) y se renombraron macros con nombres ambiguos. Ajustes del regulador: Kp 7.56, Ki 2.578, bp 4 %.
+- **Sistema eléctrico (Vol. 05-F reescrito, 19 p.).** `calc/sistema_electrico.py` ya no tiene números fijos: lee el
+  cortocircuito, los conductores y el regulador. Calcula:
+  barra 13.8 kV en platina Cu 80×10 (1250 A, 16 kA; σ 28.7 MPa; Smín 116 mm²);
+  barra 138 kV en tubo Al 4" sch 40 (1250 A, 31.5 kA; flecha 34 < 50 mm; corona V0 401 kV);
+  coordinación de aislamiento con Ka por altitud (SET y línea a 4790 m: 14 discos); neutro por resistencia (1304 Ω, 6.1 A);
+  flujo de potencia de la LT con modelo π (SIL 49.9 MW, Ferranti 139.4 kV, pérdidas 1.62 %, tensión en ±5 %);
+  curva de capacidad del generador. Diagramas nuevos: celdas 13.8 kV, servicios auxiliares, red SCADA (IEC 61850 PRP,
+  IEC 62443), HMI, lazos de control, P&ID y lógica de disparo. Unifilar también en DXF (`dxf/PE-01_Unifilar.dxf`).
+- **Transitorios con tubería compartida** (`calc/transitorios.py`, nuevo, `valores12.tex`). Dos unidades sobre la misma
+  tubería: disparo de U1 con U2 en el SEIN (324 rpm, +1.5 % de presión, U2 varía 2.2 %); disparo de la línea (329 rpm,
+  +3.0 %); falla del deflector (423 rpm, actúa el relé 12 a 3.8 s y el 86M). Control de nivel de la cámara de carga:
+  sin él la cámara se vacía en 59 s si baja el canal; con él, el nivel baja 44 cm (banda de 50 cm).
+- **Obras de conducción (Vol. 05-D, `calc/estructural_conduccion.py` nuevo, `valores11.tex`).** Muros en voladizo con
+  ACI 350 (Sd 1.3), sismo Seed–Whitman y flotación. Canal 0.20 m; desarenador 0.30 m con losa de 0.40 m y **subdrenaje
+  obligatorio** (FS 1.14); cámara de carga redimensionada a **8 × 15 × 6.20 m** (antes 15 × 6 × 4.5 m, que no dejaba banda
+  de control), muros de 0.60 m.
+- **Metrados y presupuesto** (`complementos.py`) usan esos espesores. **La economía queda marginal: TIR 12.0 %, VAN −0.15
+  MUS$, B/C 1.00** (antes TIR 12.2 %). Textos de los Vol. 00 y 08 ajustados.
+- **Planos:** nueva lámina **PC-03** (canal, desarenador y cámara de carga, DXF); PH-01 con la cámara nueva; lámina PE-01
+  arreglada (no compilaba por `max totalheight`). Imágenes PNG de `10_PLANOS/imagenes/` regeneradas, con PC-01, PC-02, PC-03 y PE-02.
+- `ejecutar_todo.sh --pdf` corre completo; `verificar_normativa.py`: **56 requisitos, 0 NO CUMPLE, 0 errores**. Todos los
+  volúmenes compilan sin errores ni líneas fuera de margen de más de 20 pt. `EXPEDIENTE_COMPLETO.pdf`: **193 páginas**.
+
+**Pendiente:** que el docente acepte el cambio de río (Inambari); EMS y topografía reales; estudio de pre-operatividad del
+COES (PR-20) para los ajustes definitivos; revisar si se acepta un proyecto con VAN cercano a cero o se optimiza el costo
+(la línea de 138 kV es el 64 % del costo directo); DXF de la planta general.
+
+## 2026-12-15 — Maqueta 3D imprimible (terreno real y obras)
+
+**Hecho**
+- Nuevo `calc/maqueta_3d.py` (manifold3d + trimesh): terreno Copernicus GLO-30 a 1:10 000 (H = V) en 9 piezas de 160 mm
+  con pasadores y código grabado; pieza general 1:25 000; río trazado por D8 desde la bocatoma (coincide con el talweg del
+  GIS a < 50 m), quebradas, canal, tubería, obras y torres de la LT sobre el relieve.
+- Obras con las dimensiones de `resultados.json`, `estructural*.json` y `valores4.tex`: O1 bocatoma, O2 canal (1:100),
+  O3 desarenador (2 piezas), O4 cámara de carga, O5 tubería forzada (1:1000, 3 piezas), O6 casa de máquinas (edificio,
+  techo y puente grúa), O7 subestación. 23 STL, todos sólidos cerrados de un cuerpo y dentro de una cama de 220 mm.
+- `16_MODELOS_3D/maqueta/plano_de_armado.pdf`, vistas PNG y `resumen_maqueta.json`; LEEME actualizado.
+
+**Supuestos:** cama 220 × 220 mm; obras agrandadas en el terreno para que se vean; altura de márgenes de la bocatoma,
+equipos del patio y ubicación de la SET en el terreno son esquemáticos.
+
+**Pendiente:** confirmar la impresora del usuario; imprimir una pieza de prueba (T-B2, la más baja) para calibrar pasadores.
+
+## 2026-12-16 — Animaciones de toda la central (video 1080p)
+
+**Hecho**
+- Nuevo paquete `calc/animacion/` (motor 3D propio con moderngl sin pantalla, ffmpeg): terreno Copernicus ajustado a las
+  cotas de diseño (parche fino de 2 m en la bocatoma), río con agua animada, todas las obras desde los sólidos de la maqueta,
+  tubería con silletas y anclajes, casa de máquinas sin techo, grupo Pelton con los STL del rodete y del inyector,
+  generador, subestación y LT 138 kV.
+- Guion de 14 capítulos (3 min 25 s) siguiendo el agua: bocatoma, canal, desarenador (sedimentación acelerada), cámara de
+  carga, tubería forzada (gráfico de presión con golpe de ariete), casa de máquinas, turbina y generador, regulación ante
+  un disparo (deflector y cierre de aguja en 20 s), restitución, subestación y SEIN, resumen de potencia y créditos.
+  Cifras leídas de `resultados/*.json`, sin valores escritos a mano.
+- Integrado el `main` de Renzo (gaelrenzo, commit 3052873): plan de cierre con entrega en el Aula Virtual el **viernes 18 a
+  las 23:00** (un intento, 100 MB máx.). No toca datos del diseño, así que el video no cambia.
+- Salida en `17_ANIMACIONES/`: video completo, capítulos sueltos, subtítulos `.srt`, una imagen por capítulo y `LEEME.md`.
+
+**Supuestos:** textura del terreno ilustrativa (sin imagen satelital); desarenador y casa movidos unos metros para asentar en
+el relieve; patio de llaves, torres y compuertas esquemáticos; giro del rodete ralentizado y caída de la arena acelerada ×12.
+
+**Pendiente:** narración en audio si se quiere proyectar sin texto; foto satelital real cuando haya acceso al servidor de imágenes.

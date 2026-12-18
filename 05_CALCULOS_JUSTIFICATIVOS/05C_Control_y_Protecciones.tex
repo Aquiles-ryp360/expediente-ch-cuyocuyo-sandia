@@ -95,7 +95,7 @@ Antiwindup & Integración condicional (las agujas saturan en 0 y 1)\\
 en \CtEst~s en \CfFin~Hz, según el estatismo.\\[1mm]
 \textbf{b) Rechazo total de carga a plena potencia:} el deflector desvía el chorro en \CTdefl~s y la velocidad máxima es
 \CnMax~rpm (+\CnMaxPct~\%), muy por debajo del 15~\% que dispara la protección 12. Las agujas cierran en \CTcierre~s
-(sobrepresión de Michaud de \dHmich~m, Vol.~05); luego el regulador vuelve a la apertura de vacío y el grupo se estabiliza en
+(en la simulación con columna rígida la carga en el inyector sube solo +\Chmax~\%; la fórmula de Michaud, más conservadora, da \dHmich~m, Vol.~05); luego el regulador vuelve a la apertura de vacío y el grupo se estabiliza en
 la velocidad nominal.\\[1mm]
 \textbf{c) Regulación primaria:} ante una caída de 0.3~Hz en el SEIN la unidad aporta +\CdP~\% de su potencia (teórico
 $\Delta P=\Delta f/(f\,b_p)$ = \CdPteo~\%). Alcanza el 90~\% en \CtNoventa~s, limitado por la apertura lenta de agujas que exige
@@ -137,8 +137,8 @@ de la cámara de carga y el \textbf{caudal ecológico}, con medición diaria seg
 % =====================================================================
 \section{PROTECCIONES}
 \subsection{Transformadores de medida}
-TC de generador \CTg/1~A ($I_n$ = \CIg~A); TT de generador $\CVTRg/\sqrt3\,/\,0.11/\sqrt3$~kV.
-TC de línea \CTl/1~A ($I_n$ = \CIlt~A en \Vlin~kV); TT de línea $\CVTRl/\sqrt3\,/\,0.11/\sqrt3$~kV.
+TC de generador \CTCg/1~A ($I_n$ = \CIg~A); TT de generador $\CVTRg/\sqrt3\,/\,0.11/\sqrt3$~kV.
+TC de línea \CTCl/1~A ($I_n$ = \CIlt~A en \Vlin~kV); TT de línea $\CVTRl/\sqrt3\,/\,0.11/\sqrt3$~kV.
 Impedancia de la línea: $Z_L=(\CZlR+j\,\CZlX)$~$\Omega$, $|Z_L|$ = \CZl~$\Omega$ (AAAC 240~mm$^2$, \Lltreal~km).
 La impedancia base del generador es $Z_b$ = \CZbg~$\Omega$.
 

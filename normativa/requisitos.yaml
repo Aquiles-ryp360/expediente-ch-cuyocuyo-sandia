@@ -76,37 +76,37 @@ requisitos:
 
 - id: NOR-ELEC-04
   norma: CNE-S-2011
-  articulo: "Regla 232 / Tabla 232-1"
+  articulo: "Regla 232.B.1 (Tabla 232-1, columna 750 V a 23 kV) + Regla 232.C.1.a y 232.C.1.b + Tabla 232-1a (pp. 123-132)"
   tipo: NORMA_TECNICA
   etapa: DISENO
   aplica_a: [linea]
   requisito: Distancias verticales mínimas de seguridad de conductores sobre el terreno, vías y cruces para la tensión de la línea.
-  criterio: "Valor de tabla para 138 kV (extraer)"
-  chequeo: ""
-  evidencia: "Vol. 06 planilla de estructuras"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: ""
+  criterio: "Base 7.0 m (carreteras), 6.5 m (caminos y terrenos con vehículos), 7.0 m (agua no navegable); +10 mm/kV sobre 23 kV con Um=145 kV (+1.22 m); +3 % de ese adicional por cada 300 m sobre 1000 m (a 4790 m: +0.46 m); nunca menor que la Tabla 232-1a (138 kV: 8.1 m). Requerido: 8.68 m en cruces de carretera."
+  chequeo: "V['hlibre'] >= V['dCNEcarr'] and V['hlibre'] >= V['dCNEterr'] and V['hlibre'] >= V['dCNErio'] and V['hpostemin'] <= V['hTorreS']"
+  evidencia: "Vol. 06 §Distancias de seguridad y faja de servidumbre; calc/complementos.py"
+  texto_oficial: normativa/textos/CNE-S-2011.txt
+  cita: '"será incrementada a razón de 10 mm por kilovolt que sobrepase de 23 kV" (232.C.1.a); "se incrementará en un 3 % por cada 300 m que sobrepase de 1 000 m" (232.C.1.b)'
+  estado: VERIFICADO
+  nota: "2026-12-11: el expediente usaba 7.7 m (NO CUMPLÍA en cruces de la PU-503). Corregido a 8.7 m; altura de suspensión 19.75 m < torre de 24 m. Pendiente para el estudio definitivo: 232.C.1.c (corriente inducida <= 5 mA en vehículos) e hipótesis de hielo de la zona de carga (Regla 250)."
 
 - id: NOR-ELEC-05
   norma: CNE-S-2011
-  articulo: "Reglas 234 / 235"
+  articulo: "Regla 234.C.1 (Tabla 234-1, p. 154-155) + Regla 234.G.1/234.G.2 (p. 158-159); Regla 235.B.1 (p. 162)"
   tipo: NORMA_TECNICA
   etapa: DISENO
   aplica_a: [linea, subestacion]
   requisito: Distancias horizontales a edificaciones y separación entre conductores.
-  criterio: "Extraer de tablas"
-  chequeo: ""
-  evidencia: "Vol. 06"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: ""
+  criterio: "A edificaciones: horizontal 2.5 m y vertical sobre techos 4.0 m (columna 750 V a 23 kV), + 10 mm/kV sobre 23 kV (Um) + 3 %/300 m sobre 1000 m -> 4.18 m y 5.68 m a 4790 m. Separación entre fases del mismo circuito > 50 kV: la 235.B.1.b no fija requisito (excepción); se rige por el balanceo de cadenas (235.B.2)."
+  chequeo: "V['fajaLT'] / 2 >= V['dCNEedifH']"
+  evidencia: "Vol. 06 §Distancias de seguridad; calc/complementos.py"
+  texto_oficial: normativa/textos/CNE-S-2011.txt
+  cita: '"deberá ser incrementada a razón de 10 mm por kV que sobrepase de 23 kV" (234.G.1)'
+  estado: VERIFICADO
+  nota: "El chequeo es de primer orden (semifaja frente a la distancia horizontal sin viento). El desplazamiento del conductor por viento (234.C.1.b) y la geometría de la cabeza de torre se verifican en el estudio definitivo."
 
 - id: NOR-ELEC-06
   norma: CNE-S-2011
-  articulo: "Sección 03 / Regla 036 (puesta a tierra de subestaciones)"
+  articulo: "Regla 036.A y 036.B (p. 37)"
   tipo: NORMA_TECNICA
   etapa: DISENO
   aplica_a: [subestacion, casa_maquinas]
@@ -114,10 +114,10 @@ requisitos:
   criterio: "E_malla < E_toque tolerable ; E_paso_malla < E_paso tolerable (método IEEE 80)"
   chequeo: "V['Emalla'] < V['Etoque'] and V['Espaso'] < V['Epaso']"
   evidencia: "Vol. 05 §Puesta a tierra"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: "Comprobar si el CNE exige además una resistencia máxima."
+  texto_oficial: normativa/textos/CNE-S-2011.txt
+  cita: '"deberán ser diseñados para limitar las tensiones de toque, de paso y las tensiones transferidas" (036.B); NOTA: guía IEEE Std 80-2000'
+  estado: VERIFICADO
+  nota: "Leído 2026-12-11: para estaciones de suministro el CNE no fija una resistencia máxima; exige limitar tensiones de toque, paso y transferidas y remite a IEEE 80. El chequeo actual cubre ese criterio."
 
 - id: NOR-ELEC-07
   norma: NTCSE
@@ -151,18 +151,18 @@ requisitos:
 
 - id: NOR-ELEC-09
   norma: LCE
-  articulo: "Título de servidumbres"
+  articulo: "LCE arts. 110-115 (servidumbres de obras hidroeléctricas, electroducto y paso); CNE-S Regla 219.B, Tabla 219 (p. 102)"
   tipo: LEY
   etapa: PERMISOS
   aplica_a: [linea, canal, tuberia, bocatoma]
   requisito: Imposición de servidumbres (acueducto, obras hidráulicas, electroducto) y franja de servidumbre de la línea.
-  criterio: "Ancho de franja para 138 kV (extraer)"
-  chequeo: ""
-  evidencia: ""
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: ""
+  criterio: "Faja de servidumbre de 20 m para 115-145 kV, centrada en el eje (Tabla 219). La servidumbre la impone el MINEM (art. 111) con indemnización y pago por uso (art. 112)."
+  chequeo: "V['fajaLT'] >= 20"
+  evidencia: "Vol. 06 §Faja de servidumbre (área total en ha); Vol. 01 tabla de permisos"
+  texto_oficial: normativa/textos/LCE.txt; normativa/textos/CNE-S-2011.txt
+  cita: '"De electroductos para establecer subestaciones de transformación, líneas de transmisión" (LCE art. 110 b); Tabla 219: 115-145 kV -> 20 m'
+  estado: VERIFICADO
+  nota: "El reglamento de la LCE (D.S. 009-93-EM, procedimiento de imposición) aún no está en textos/."
 
 # ------------------------------- AGUA -----------------------------------------------
 - id: NOR-AGUA-01
@@ -318,18 +318,18 @@ requisitos:
 
 - id: NOR-AMB-02
   norma: RPAAE
-  articulo: "Clasificación / categoría del instrumento"
+  articulo: "D.S. 014-2019-EM, art. 8.2 y Anexo 1 (Clasificación anticipada; El Peruano 07-07-2019, pp. 32-34)"
   tipo: REGLAMENTO
   etapa: PERMISOS
   aplica_a: [proyecto]
   requisito: Determinar el instrumento de gestión ambiental (DIA, EIA-sd, EIA-d) que corresponde a una hidroeléctrica de ~20 MW (2 Pelton).
-  criterio: "Según anexo de categorización del reglamento vigente y su modificatoria"
-  chequeo: ""
-  evidencia: "Vol. 11"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: "2026-12-12: el RPAAE (D.S. 014-2019-EM) se leyó por web hasta el Título III, pero no su Anexo 1 (clasificación anticipada); la categoría sigue sin verificar. Art. 13.6: la autoridad puede asignar otra categoría. El expediente cita D.S. 011-2026-EM como modificatoria: verificar número y contenido."
+  criterio: "Central hidroeléctrica sin estructura de regulación (de pasada) <= 20 MW: área B con LT asociada > 20 km -> EIA-sd; área A1 -> EIA-sd; área B con LT <= 20 km -> DIA. Con estructura de regulación (embalse) -> EIA-d. LT > 20 km en área D -> EIA-sd."
+  chequeo: "V['PeV'] <= 20000 and V['Lltreal'] > 20"
+  evidencia: "Vol. 11 TdR 4; Vol. 01 tabla de permisos"
+  texto_oficial: normativa/textos/RPAAE.txt
+  cita: 'Anexo 1: "Sin estructura de regulación ... Con potencia instalada menor o igual a 20 MW | Línea de transmisión asociada mayor a 20 km | EIA-sd"'
+  estado: VERIFICADO
+  nota: "Categoría esperada: EIA-sd (Categoría II), porque la LT mide 112.5 km. Riesgos: que el barraje se considere estructura de regulación (EIA-d), o que el trazo cruce bofedales declarados ecosistema frágil por SERFOR (área A, sin fila para <= 20 MW: requiere clasificación). Con EIA-sd, R.J. 267-2019-ANA exige caudal ecológico por simulación de hábitat. La modificatoria citada antes (D.S. 011-2026-EM) sigue sin verificar."
 
 - id: NOR-AMB-03
   norma: LEY-ANP
@@ -409,33 +409,33 @@ requisitos:
 
 - id: NOR-CIV-02
   norma: RNE-E060
-  articulo: "Recubrimientos y durabilidad"
+  articulo: "Norma E.060, art. 4.2.2 (Tabla 4.2) y art. 7.7.1"
   tipo: NORMA_TECNICA
   etapa: DISENO
   aplica_a: [bocatoma, canal, desarenador, camara_carga, casa_maquinas, anclajes]
   requisito: "Concreto armado en contacto con agua: resistencia mínima, recubrimiento y control de fisuración."
-  criterio: "Adoptado (por verificar en el texto): f'c >= 28 MPa en obras en contacto con agua; recubrimiento 75 mm contra el terreno"
-  chequeo: ""
-  evidencia: "Vol. 05-D §3 (muros) y §6 (materiales)"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: "2026-12-12: solo se pudo leer la propuesta E.060 2019 (CIP): Tabla 4.3.1, clase W2 (contacto con agua, baja permeabilidad): a/mc 0,50 y f'c 28 MPa, igual a lo adoptado. El recubrimiento no se pudo leer y la versión vigente (D.S. 010-2009-VIVIENDA) no se consiguió en fuente legible; queda por verificar."
+  criterio: "Baja permeabilidad en exposición al agua: a/mc <= 0.50 y f'c >= 28 MPa (Tabla 4.2). Recubrimiento: 70 mm contra el suelo; 50 mm (barras >= 3/4\") o 40 mm (<= 5/8\") a la intemperie (7.7.1). Sin hielo-deshielo: obras a ~1000-1300 m s.n.m."
+  chequeo: "V['Efc'] >= 28 and V['Eacmax'] <= 0.50 and V['Erec'] >= 70"
+  evidencia: "Vol. 05-D (calc/estructural.py)"
+  texto_oficial: normativa/textos/RNE-E060.txt
+  cita: '"Concreto colocado contra el suelo y expuesto permanentemente a él ... 70 mm" (7.7.1 a)'
+  estado: VERIFICADO
+  nota: "Control de fisuración (art. 9.9) a verificar en el diseño definitivo de muros y losas."
 
 - id: NOR-CIV-03
   norma: RNE-E050
-  articulo: "Estudio de mecánica de suelos"
+  articulo: "Norma E.050, art. 3.1 a) y g)"
   tipo: NORMA_TECNICA
   etapa: DISENO
   aplica_a: [bocatoma, casa_maquinas, anclajes, camara_carga]
   requisito: EMS obligatorio para cimentaciones.
-  criterio: ""
+  criterio: "EMS obligatorio: centrales de generación de electricidad y subestaciones (3.1 a) y edificaciones junto a taludes (3.1 g). Firmado por profesional responsable; resumen de condiciones de cimentación transcrito en los planos."
   chequeo: ""
-  evidencia: "Vol. 11"
-  texto_oficial: ""
-  cita: ""
-  estado: PENDIENTE_TEXTO
-  nota: ""
+  evidencia: "Vol. 11 TdR de geotecnia; Vol. 05-D usa parámetros referenciales hasta tener el EMS"
+  texto_oficial: normativa/textos/RNE-E050.txt
+  cita: '"Es obligatorio efectuar el EMS en los siguientes casos: ... centrales de generación de electricidad, sub-estaciones eléctricas" (3.1 a)'
+  estado: VERIFICADO
+  nota: "Los parámetros de suelo del Vol. 05-D son referenciales (no hay EMS). Requisito documental: se cumple al ejecutar el TdR de geotecnia."
 
 # ------------------------------- CRITERIOS TÉCNICOS (no son ley, pero son obligatorios para este diseño) -----
 - id: CT-HID-01
@@ -512,6 +512,21 @@ requisitos:
   cita: ""
   estado: VERIFICADO
   nota: "Hallazgo I4: considerar 0.15 mm."
+
+- id: CT-HID-07
+  norma: CRIT-PCH
+  articulo: "Geometría hidráulica del desarenador"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [desarenador]
+  requisito: El desarenador debe ser hidráulicamente eficiente, no sólo retener la partícula de diseño.
+  criterio: "Naves alargadas L/b >= 4 (flujo casi pistón); velocidad horizontal con margen v_h <= 0.95 v_lim (Camp); carga superficial q_s < w."
+  chequeo: "R['LB_des'] >= 4 and R['v_h_des'] <= 0.95*R['v_lim_des'] and R['q_sup_des']*100 < V['wsed']"
+  evidencia: "Vol. 05 §Desarenador; Vol. 05-E (CFD)"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Hallazgo I5 (reevaluación dic-2026): el avance tenía naves más anchas que largas (L/b<2), con cortocircuito hidráulico. Corregido a N naves esbeltas."
 
 - id: CT-HID-06
   norma: CRIT-PCH
@@ -843,6 +858,21 @@ requisitos:
   cita: ""
   estado: VERIFICADO
   nota: "La lámina PM-01 dice 20 t (horizontal, versión anterior): corregir a 50 t en el plano DXF de la casa de máquinas vertical."
+
+- id: CT-EST-08
+  norma: CRIT-PCH
+  articulo: "Silletas (apoyos deslizantes) de la tubería forzada"
+  tipo: CRITERIO_TECNICO
+  etapa: DISENO
+  aplica_a: [tuberia, anclajes]
+  requisito: Entre bloques de anclaje la tubería debe apoyarse en silletas que resistan el tramo como viga continua, con el esfuerzo combinado y la deflexión admisibles.
+  criterio: "von Mises (aro + flexión longitudinal) <= 0.6 fy (A36) y deflexión <= L/360 entre apoyos."
+  chequeo: "R.get('sep_sill') is not None and V['Esigvm'] <= V['Esigadms'] and V['Edefl'] <= V['Edefllim']"
+  evidencia: "Vol. 05-D §Silletas"
+  texto_oficial: ""
+  cita: ""
+  estado: VERIFICADO
+  nota: "Reevaluación dic-2026: el avance solo contaba las silletas; aquí se verifican estructuralmente (viga continua + von Mises)."
 
 # Componentes válidos para 'aplica_a':
 # proyecto, hidrologia, bocatoma, desarenador, canal, camara_carga, tuberia, anclajes, casa_maquinas,
