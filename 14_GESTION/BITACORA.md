@@ -329,3 +329,22 @@ equipos del patio y ubicación de la SET en el terreno son esquemáticos.
 el relieve; patio de llaves, torres y compuertas esquemáticos; giro del rodete ralentizado y caída de la arena acelerada ×12.
 
 **Pendiente:** narración en audio si se quiere proyectar sin texto; foto satelital real cuando haya acceso al servidor de imágenes.
+
+## 2026-12-17 (noche) — Integración en main y revisión final
+
+**Hecho**
+- Fusionado en `main` el PR #7 de Aquiles (incluye el PR #5): sistema eléctrico y SCADA (Vol. 05-F), obras de conducción,
+  CFD del desarenador (Vol. 05-E), maqueta 3D, animación y carátulas con los 5 integrantes.
+- Revisión de coherencia de los PDF de `main` (15-dic): las cifras clave coinciden entre volúmenes y con
+  `resultados/valores*.tex` (19.99 MW, Qd 10.25 m³/s, Hn 232.55 m, 118.11 GWh/año, LT 138 kV de 112.5 km,
+  valor referencial de obra S/ 183.69 M, inversión total S/ 194.71 M, VAN US$ -0.15 M, TIR 12.0 %, B/C 1.00).
+  `EXPEDIENTE_COMPLETO.pdf` (193 p.) = suma de los volúmenes; sin referencias rotas; fechas "Diciembre de 2026";
+  las menciones a Cuyocuyo son las del sitio descartado y del Paisaje Cultural, que son correctas. Ningún .tex cambió
+  después de los PDF del 15-dic.
+- `LEEME_PRIMERO.txt` todavía decía "Cuyocuyo–Sandia" y un solo estudiante en el encabezado: corregido al sitio Inambari
+  y a los 5 integrantes. `CLAUDE.md`: río Inambari.
+
+**No verificado:** no se recompiló LaTeX ni se reejecutó el código en esta revisión (sin TeX Live en el entorno).
+
+**Pendiente (equipo):** aceptar el VAN ≈ 0 como resultado marginal o bajar el costo de la LT 138 kV; DXF de planta
+general; 14 requisitos con texto oficial por leer (declarados como pendientes); confirmar la escritura de los nombres.
