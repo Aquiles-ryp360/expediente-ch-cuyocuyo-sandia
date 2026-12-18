@@ -8,6 +8,11 @@ ayuda, un gráfico (sección del canal, presión en la tubería con golpe de ari
 |---|---|
 | `PCH_Inambari-Limbani_recorrido_del_agua.mp4` | Video completo, 1920 × 1080, 24 cuadros/s, ≈ 3 min 25 s, sin audio |
 | `PCH_Inambari-Limbani_recorrido_del_agua.srt` | Los textos del video como subtítulos (para leerlos aparte o traducirlos) |
+| `PCH_Inambari-Limbani_recorrido_del_agua_narrado.mp4` | **Versión con narración en español y fondo suave**, 1920 × 1080, ≈ 3 min 32 s, 71 MB (cabe en el límite de 100 MB del Aula Virtual) |
+| `PCH_Inambari-Limbani_recorrido_del_agua_narrado.srt` | Subtítulos de lo que dice la voz, sincronizados con la versión narrada |
+| `PCH_Inambari-Limbani_narracion.mp3` | Solo el audio (voz + fondo) de la versión narrada |
+| `PCH_Inambari-Limbani_recorrido_del_agua_narrado_v2.mp4` | **Versión 2, la que se entrega**: los 14 capítulos más 5 capítulos explicativos nuevos (A–E), voz en todos, 1920 × 1080, ≈ 6 min 30 s, < 100 MB |
+| `PCH_Inambari-Limbani_recorrido_del_agua_narrado_v2.srt` | Subtítulos de la voz de la versión 2 (los capítulos nuevos, sincronizados palabra por palabra) |
 | `capitulos/capNN.mp4` | Cada capítulo por separado (no se sube al repositorio por su peso; se generan con `--caps`) |
 | `fotos/NN_*.png` | Una imagen fija de cada capítulo, para el informe o las diapositivas |
 
@@ -69,3 +74,41 @@ Los archivos intermedios (`datos/animacion/`) se regeneran solos y no se suben a
 - **El giro del rodete está ralentizado** (a 300 rpm no se vería) y **la caída de la arena está acelerada ×12**.
 - Las partículas luminosas que viajan por la ruta y por la línea son una ayuda visual del sentido del flujo, no una
   velocidad real.
+
+## Versión narrada
+
+- Voz: **Alvaro** (español latino, clara), generada con ElevenLabs (modelo `eleven_v4`), una toma por capítulo.
+- Cada capítulo lleva su propia narración, que empieza 0.6 s después de que el capítulo arranca. Donde la voz dura más
+  que la escena (capítulos 1, 2, 3 y 10), la escena se alarga congelando un cuadro justo antes del fundido a negro
+  (entre 1.6 y 2.4 s); la voz **no** se aceleró. Por eso el video narrado dura ≈ 3 min 32 s en vez de 3 min 25 s.
+- En la primera versión narrada los capítulos 8, 11 y 14 quedaron sin voz (ElevenLabs bloqueó la cuenta gratuita a mitad
+  del trabajo). **En la versión 2 ya tienen voz**, igual que todos los demás.
+- Fondo: acorde suave con rumor de agua, generado con ffmpeg (sin música de terceros), que baja de volumen cuando habla
+  la voz.
+
+## Versión 2: capítulos explicativos nuevos (A–E)
+
+Se añadieron 5 capítulos en diagramas 2D (no 3D), intercalados donde corresponde, para responder las preguntas de
+diseño: de dónde se capta exactamente, cuánto caudal se deja al río, cómo se manejan las compuertas y el mantenimiento
+sin parar la central, por qué el proyecto se movió de Cuyocuyo al Inambari y por qué las obras no van bajo tierra.
+Las cifras salen de `resultados/alternativas.json` (script `calc/alternativas_subterraneas.py`); el sustento escrito
+está en el volumen **05-G** (`05_CALCULOS_JUSTIFICATIVOS/05G_Alternativas_y_Operacion.pdf`).
+
+| Orden | Rótulo | Capítulo | Va después de | Qué explica |
+|---|---|---|---|---|
+| 3 | 02+ | Por qué el río Inambari | Esquema general | Mapa GEOCATMIN: la toma de Cuyocuyo caía dentro del Paisaje Cultural Cuyocuyo; distancias de la nueva toma al Parque Nacional Bahuaja-Sonene y a su zona de amortiguamiento |
+| 5 | 03+ | Dónde y cómo se capta el agua | Bocatoma | Planta de la bocatoma con coordenadas, barraje, ventana con rejilla, 2 compuertas, canal de limpia, orificio ecológico y escala de peces |
+| 6 | 03+ | Caudal ecológico | Dónde y cómo se capta | Caudal mes a mes: lo que se capta, el ecológico (15 % del caudal medio mensual, R.J. 267-2019-ANA) y lo que vierte sobre el barraje |
+| 12 | 08+ | ¿Por qué no bajo tierra? | Casa de máquinas | Perfil del diseño exterior frente a túnel + pique + caverna (como San Gabán II), costos y decisión |
+| 16 | 11+ | Compuertas, control y mantenimiento | Restitución al río | Control automático, remoto y manual; vigas de ataguía (stoplogs) con candado y tarjeta; calendario de mantenimiento |
+
+```bash
+cd 13_GIS_Y_CODIGO_DE_CALCULO/calc/animacion
+python3 capitulos_extra.py --narr DIR_NARRACION --sal DIR_SALIDA            # dibuja capA…capE (≈ 2 min, solo numpy + PIL + ffmpeg)
+python3 capitulos_extra.py --caps E --foto 20 --narr DIR_NARRACION --sal /tmp  # una imagen de prueba
+python3 armar_narrado.py --cap DIR_CAP_ORIG --extra DIR_SALIDA --narr DIR_NARRACION --sal video_v2.mp4
+```
+
+`DIR_NARRACION` tiene `n01…n14.mp3` y `nA…nE.mp3` con `nX_words.json` (tiempos por palabra de ElevenLabs, que sincronizan
+los textos de los capítulos nuevos con la voz). Los audios no se suben al repositorio; están en la carpeta del proyecto
+`cuyocuyo/animaciones/narracion_audios`. El video final se codifica en dos pasadas (≈ 1.7 Mb/s) para quedar bajo 100 MB.

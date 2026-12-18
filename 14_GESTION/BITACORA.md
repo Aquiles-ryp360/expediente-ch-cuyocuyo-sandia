@@ -330,6 +330,32 @@ el relieve; patio de llaves, torres y compuertas esquemáticos; giro del rodete 
 
 **Pendiente:** narración en audio si se quiere proyectar sin texto; foto satelital real cuando haya acceso al servidor de imágenes.
 
+## 2026-12-17 — Alternativas subterráneas, operación de la bocatoma y video narrado v2
+
+**Pedido:** analizar túnel en vez de canal, tubería forzada en pique y casa de máquinas en caverna (como San Gabán II y
+III); explicar de dónde se capta, el caudal ecológico, las compuertas y su control, el mantenimiento sin parar la central
+y por qué se dejó Cuyocuyo; rehacer el video con voz en todos los capítulos.
+
+**Hecho**
+- `calc/alternativas_subterraneas.py` → `resultados/alternativas.json`, `valores_alt.tex`, `tab_alt_*.tex`: costo y
+  energía de 4 esquemas (exterior, túnel, pique blindado, caverna) en roca buena, media y mala; pérdidas de carga;
+  nivel de crecidas Q100/Q500 en la casa; caudal ecológico mes a mes (15 % del caudal medio mensual, R.J. 267-2019-ANA);
+  distancias GIS a Bahuaja-Sonene, su zona de amortiguamiento y el Paisaje Cultural Cuyocuyo.
+- **Decisión: las obras se quedan afuera.** Todo subterráneo cuesta ≈ +28.8 MUS$ (+55 % de la inversión) para ganar
+  ≈ 0.4 % de energía; el túnel solo se paga si el canal estuviera fuera de servicio ≈ 56 días al año. La casa queda sobre
+  la crecida de 500 años. Se recomienda canal cubierto en laderas empinadas, drenes, anclajes en roca y válvula
+  automática a la entrada de la tubería; túneles cortos solo donde la geología de campo muestre tramos inestables.
+- Nuevo volumen **05-G** (`05_CALCULOS_JUSTIFICATIVOS/05G_Alternativas_y_Operacion.tex` y `.pdf`, 6 págs.) con
+  `calc/informe_alternativas.py`.
+- Video narrado v2 (`17_ANIMACIONES/…_narrado_v2.mp4`): 5 capítulos explicativos nuevos (`calc/animacion/capitulos_extra.py`)
+  y voz en los 19 capítulos (`calc/animacion/armar_narrado.py`).
+
+**Supuestos:** costos unitarios de túnel, pique y caverna de referencias generales (no cotizados); geología de la casa
+inferida de GEOCATMIN; datos de San Gabán II de fuentes secundarias.
+
+**Pendiente:** el `.pdf` de 05-G se hizo con reportlab porque aquí no hay LaTeX; compilar el `.tex` en Kiles u Overleaf
+para que quede con el estilo del expediente. No se corrió `ejecutar_todo.sh` (el resto del expediente no cambió).
+
 ## 2026-12-17 (noche) — Integración en main y revisión final
 
 **Hecho**

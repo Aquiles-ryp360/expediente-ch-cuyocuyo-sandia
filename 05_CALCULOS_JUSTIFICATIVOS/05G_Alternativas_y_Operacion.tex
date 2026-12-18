@@ -1,0 +1,240 @@
+\documentclass[12pt]{article}
+\usepackage{../comun/estilo_expediente}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores.tex}
+\input{../13_GIS_Y_CODIGO_DE_CALCULO/resultados/valores_alt.tex}
+\graphicspath{{../13_GIS_Y_CODIGO_DE_CALCULO/figuras/}}
+\renewcommand{\Volumen}{Alternativas subterráneas, captación y operación}
+\renewcommand{\VolNum}{05-G}
+% Generado por calc/informe_alternativas.py — no editar a mano
+\begin{document}
+\Caratula{VOLUMEN 05-G}{ALTERNATIVAS SUBTERRÁNEAS, CAPTACIÓN, CAUDAL ECOLÓGICO, COMPUERTAS Y MANTENIMIENTO}
+\tableofcontents
+\newpage
+
+
+\section{OBJETIVO}
+Este volumen responde a las preguntas del equipo después de ver la animación de la central: \textbf{¿no convenía llevar el agua por un túnel, bajar la tubería forzada por dentro del cerro y poner la casa de máquinas en caverna, como en San Gabán II y III?}, \textbf{¿de dónde exactamente se toma el agua y cuánta se deja al río?}, \textbf{¿cómo se manejan las compuertas y cómo se hace el mantenimiento sin parar la central?} y \textbf{¿por qué el proyecto se trasladó de Cuyocuyo al río Inambari?}
+
+Todos los números salen de calc/alternativas\_subterraneas.py, que usa los resultados del diseño (Vols. 05, 05-D y 08), los precios unitarios del presupuesto y los polígonos oficiales de GEOCATMIN. Lo que es supuesto se declara como tal.
+
+
+\section{POR QUÉ EL RÍO INAMBARI Y NO CUYOCUYO}
+El primer planteamiento captaba el río Sandia en Cuyocuyo. La revisión de la Fase 1 lo descartó por cuatro razones medidas, no por preferencia:
+
+\begin{itemize}[leftmargin=*]
+\item las coordenadas del avance no caían sobre el río;
+\item la cuenca real en ese punto es de 169 km$^2$, no de 410 km$^2$, así que el caudal estaba sobrestimado;
+\item la serie de caudales era sintética, sin base hidrológica;
+\item la captación caía \textbf{dentro del Paisaje Cultural Cuyocuyo} (Patrimonio Cultural de la Nación, R.V.M. N.$^\circ$ 000016-2021-VMPCIC/MC, 11 594.7 ha, Ministerio de Cultura). Una bocatoma y un canal en las andenerías del paisaje protegido no son autorizables.
+\end{itemize}
+Después se evaluaron \textbf{51 222 esquemas} en toda la provincia de Sandia (Fase 3), vetando el Paisaje Cultural y las Áreas Naturales Protegidas y penalizando la zona de amortiguamiento, las zonas arqueológicas, urbanas y los peligros geológicos. El tramo bajo del Inambari en Limbani fue el único rentable incluso con el caudal pesimista.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Distancias del sitio elegido a las áreas restringidas (polígonos GEOCATMIN, recalculadas en este volumen).}
+\begin{tabular}{@{}p{5.10cm}p{3.14cm}p{3.53cm}p{3.53cm}@{}}
+\toprule
+Punto & PN Bahuaja-Sonene & Zona de amortiguamiento & Paisaje Cultural Cuyocuyo\\\midrule
+Captación Inambari & 16.7 km & 8.4 km & 53.4 km\\
+Casa de máquinas Inambari & 14.3 km & 6.0 km & 55.3 km\\
+Captación Cuyocuyo (descartada) & 63.3 km & 56.4 km & dentro\\
+\bottomrule
+\end{tabular}
+\end{table}
+El Parque Nacional Bahuaja-Sonene (D.S. 012-96-AG, SERNANP) queda a \altDistPq{} km de la captación y su zona de amortiguamiento a \altDistAm{} km: ninguna obra está dentro de un área protegida ni de su zona de amortiguamiento. Eso no elimina el impacto: el sitio está en bosque montano (yungas), el desbosque requiere autorización forestal (Ley 29763) y, por la línea de 138 kV, el proyecto se clasificaría como EIA-sd.
+
+
+\section{DÓNDE Y CÓMO SE CAPTA EL AGUA}
+La bocatoma está en el río Inambari, \textbf{margen derecha, distrito de Limbani (Sandia)}, en -13.94642 , -69.70314 (WGS84), con el lecho a 1 263 m s.n.m. El río mide unos 25 m de ancho y baja con 8.1 \% de pendiente; la orilla opuesta ya es Coasa (Carabaya). El agua recorre, en este orden:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Barraje fijo tipo Creager} de 1.50 m de alto a todo el ancho del río: levanta el nivel para que el agua entre a la toma. Lo que no se capta pasa por encima del barraje y sigue por el río; en la avenida de 100 años (930 m$^3$/s) vierte con 6.80 m de carga y se disipa en una poza de 12 m.
+\item \textbf{Ventana de captación} lateral de 12.40 m con \textbf{rejilla gruesa} inclinada: deja pasar el agua y detiene troncos y piedras. Su umbral está por encima del fondo para que no entre el material que arrastra el río.
+\item \textbf{Dos compuertas de admisión} de \altBcomp{} $\times$ \altHcomp{} m detrás de la rejilla. Regulan el caudal que entra (hasta 11.28 m$^3$/s) y cierran la toma en crecidas. Cada una puede pasar el 60 \% del caudal, de modo que una sola mantiene la central en estiaje.
+\item \textbf{Canal de limpia} de 2.50 m con \textbf{compuerta radial} junto a la ventana: se abre en crecidas para arrastrar la arena y la grava que se acumula delante de la toma.
+\item \textbf{Orificio de caudal ecológico} regulable (\altAorif{} m$^2$ de área útil) y \textbf{escala de peces} en la margen: devuelven al río, siempre, el caudal ecológico del mes. Aguas abajo hay un limnímetro con medición diaria.
+\item \textbf{Desarenador de 4 naves}, canal de 2.44 km, cámara de carga y tubería forzada (Vols. 05 y 05-E).
+\end{itemize}
+
+\section{CAUDAL ECOLÓGICO Y TRAMO DERIVADO}
+La R.J. 267-2019-ANA (art. 4 y Anexo I, num. 4.2) fija el caudal ecológico \textbf{mes a mes}, con el 15 \% del caudal medio mensual como referencia del método hidrológico. Con el escenario medio de la hidrología (sin aforos), el río conserva:
+
+\begin{table}[H]\centering\footnotesize
+\caption{Caudal del río, caudal ecológico, caudal captado y caudal que queda en los 2 977 m de río entre la toma y la descarga (m$^3$/s, escenario medio).}
+\begin{tabular}{@{}p{1.37cm}p{1.76cm}p{1.96cm}p{1.96cm}p{1.76cm}p{2.94cm}p{1.76cm}@{}}
+\toprule
+Mes & Río & Ecológico & Captado & Vierte & Queda en el tramo & \% del río\\\midrule
+Ene & 20.91 & 3.14 & 11.28 & 6.49 & 9.63 & 46 \%\\
+Feb & 28.03 & 4.20 & 11.28 & 12.56 & 16.76 & 60 \%\\
+Mar & 20.35 & 3.05 & 11.28 & 6.03 & 9.08 & 45 \%\\
+Abr & 13.67 & 2.05 & 11.28 & 0.35 & 2.39 & 18 \%\\
+May & 9.53 & 1.43 & 8.10 & 0.00 & 1.43 & 15 \%\\
+Jun & 6.99 & 1.05 & 5.94 & 0.00 & 1.05 & 15 \%\\
+Jul & 5.48 & 0.82 & 4.66 & 0.00 & 0.82 & 15 \%\\
+Ago & 5.08 & 0.76 & 4.32 & 0.00 & 0.76 & 15 \%\\
+Set & 5.11 & 0.77 & 4.34 & 0.00 & 0.77 & 15 \%\\
+Oct & 6.96 & 1.04 & 5.92 & 0.00 & 1.04 & 15 \%\\
+Nov & 7.34 & 1.10 & 6.24 & 0.00 & 1.10 & 15 \%\\
+Dic & 15.61 & 2.34 & 11.28 & 1.99 & 4.33 & 28 \%\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}[leftmargin=*]
+\item De diciembre a abril el río trae más de lo que la central puede tomar: sobre el barraje vierte el excedente y en el tramo queda entre el 18 \% y el 60 \% del caudal.
+\item De mayo a noviembre la central toma todo lo disponible y en el tramo queda exactamente el caudal ecológico (0.76 a 1.43 m$^3$/s), más el aporte de las quebradas laterales (el canal cruza 8).
+\item El tramo afectado es corto (2 977 m) y el agua vuelve completa al mismo río en la descarga: la central no consume agua.
+\end{itemize}
+\begin{Caja}[Lo que falta para que el caudal ecológico sea definitivo]
+Con la clasificación EIA-sd, la norma exige el método de simulación de hábitat u holístico (art. 6.1), con trabajo de campo: secciones del río, especies presentes y su hábitat. El 15 \% es el valor inicial de diseño; la Autoridad Administrativa del Agua aprueba el definitivo. Se mide el caudal a diario aguas abajo de la toma y aguas arriba de la descarga y se reporta cada trimestre (Anexo I, num. 8; art. 12.1).
+\end{Caja}
+
+\section{COMPUERTAS, CONTROL Y SEGURIDAD}
+\begin{table}[H]\centering\footnotesize
+\caption{Órganos de cierre y su control.}
+\begin{tabular}{@{}p{2.94cm}p{2.16cm}p{3.72cm}p{2.35cm}p{3.33cm}@{}}
+\toprule
+Equipo & Dónde & Tipo y accionamiento & Estado normal & Mando\\\midrule
+Compuertas de admisión (2) & Bocatoma & Deslizantes, motor eléctrico con volante manual & Abiertas, regulando & Automático por nivel; remoto; local\\
+Compuerta de limpia & Bocatoma & Radial, servomotor hidráulico & Cerrada & Remoto o local con sirena\\
+Orificio ecológico & Bocatoma & Compuerta pequeña con posición fija por mes & Abierto & Local; se verifica con el limnímetro\\
+Compuertas de purga (4) & Desarenador & Deslizantes de fondo & Purga continua & Programada por PLC\\
+Compuerta de cabecera & Cámara de carga & Vagón con tubo de aireación & Abierta & Remoto; cierra sola si se rompe la tubería\\
+Válvulas esféricas (2) & Casa de máquinas & Una por grupo, con sello de mantenimiento & Abiertas & Secuencia de arranque y parada\\
+Ataguías de vigas (stoplogs) & Ranuras aguas arriba de cada compuerta & Vigas que se bajan con tecle & Guardadas & Manual, sólo para mantenimiento\\
+\bottomrule
+\end{tabular}
+\end{table}
+El control tiene tres niveles, como pide el Vol. 05-C: \textbf{local manual} (volante o pulsadores junto al equipo, sirve aunque falle todo lo demás), \textbf{remoto} desde el SCADA de la casa de máquinas por fibra óptica a lo largo del canal, y \textbf{automático} (el PLC de la toma mantiene el nivel de la cámara de carga y el caudal ecológico). Las compuertas de la toma tienen respaldo de baterías y grupo electrógeno.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Enclavamientos}: la compuerta de limpia no abre sin aviso de sirena y semáforo, porque el agua sube de golpe aguas abajo; la compuerta de cabecera no abre sin igualar presiones con el by-pass.
+\item \textbf{Bloqueo y etiquetado} antes de intervenir: el equipo queda sin energía, con candado y tarjeta del responsable.
+\item \textbf{Doble aislamiento}: nadie entra a un recinto que sólo esté cerrado por una compuerta; se baja además la ataguía y se drena.
+\item Trabajo en espacio confinado con permiso, medición de gases y vigía en la tubería, el canal cubierto y las naves.
+\end{itemize}
+
+\section{MANTENIMIENTO CON LA CENTRAL EN SERVICIO}
+El principio es \textbf{aislar sólo lo que se repara}. Para eso cada compuerta tiene aguas arriba unas ranuras donde se bajan ataguías de vigas (stoplogs): con ellas la compuerta queda en seco y se revisa mientras el resto sigue funcionando. No hace falta desviar todo el río.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Cómo se aísla cada parte y si la central sigue generando.}
+\begin{tabular}{@{}p{3.33cm}p{4.12cm}p{3.53cm}p{3.53cm}@{}}
+\toprule
+Parte & Cómo se aísla & ¿Sigue generando? & Cuándo\\\midrule
+Una compuerta de admisión & Se cierra y se bajan sus ataguías & Sí, con la otra (60 \% del caudal) & Mayo a noviembre, sin pérdida\\
+Una nave del desarenador & Compuerta de entrada + ataguía y purga & Sí, con 3 naves & \altMesesNave{}: sin pérdida\\
+Barraje y canal de limpia & Ataguía de enrocado en medio río & Sí & Estiaje, por mitades\\
+Canal o tubería forzada & Se cierran las compuertas de admisión & No: parada anual corta & \altMesParo{}, el mes de menos agua\\
+Un grupo turbina-generador & Su válvula esférica & Sí, con el otro grupo & Estiaje (basta un grupo)\\
+Rejillas & Limpiarrejas automático & Sí & Continuo\\
+\bottomrule
+\end{tabular}
+\end{table}
+Con una nave cerrada, las otras tres llevarían el caudal completo a una velocidad mayor que la de arrastre, así que se trabaja en los meses en que el río no da más del 75 \% del caudal de captación (\altMesesNave{}): ahí no se pierde energía. La parada anual para revisar el canal y la tubería (5 a 7 días) se hace en \altMesParo{}, cuando la central sólo podría generar unos \altEparo{} MWh por día.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Plan de mantenimiento.}
+\begin{tabular}{@{}p{2.35cm}p{8.82cm}p{3.33cm}@{}}
+\toprule
+Tipo & Qué se hace & Frecuencia\\\midrule
+Preventivo & Limpieza de rejillas y desarenador, prueba de apertura y cierre de compuertas, engrase, revisión de sellos & Diario a mensual\\
+Preventivo & Desbroce de la franja del canal y la tubería, cunetas y drenes (selva: la vegetación vuelve rápido) & Mensual y tras lluvias fuertes\\
+Predictivo & Vibraciones y temperatura de cojinetes, termografía, análisis de aceite, espesor de la tubería por ultrasonido & Mensual a anual\\
+Predictivo & Inspección del rodete Pelton por erosión de arena (tintes penetrantes) y de los inyectores & Cada parada anual\\
+Correctivo & Reparación de juntas del canal, recarga de soldadura en cucharas, pintura de compuertas & Según hallazgo; pintura cada 5 a 7 años\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{ALTERNATIVAS SUBTERRÁNEAS}
+
+\subsection{Conducción: canal en ladera o túnel}
+El canal sigue la curva de nivel por la margen derecha: \altLad{} \% de su trazo cruza laderas de más de 70 \% de pendiente, un riesgo real en selva (deslizamientos, caída de árboles y rocas). La alternativa es un túnel recto de \altLtunel{} m hasta la cámara de carga. Con la sección mínima que permite excavar con equipo mecanizado (\altBt{} m de ancho, \altAexc{} m$^2$ excavados) el agua va con \altYt{} m de tirante, \altVt{} m/s y \altLlen{} \% de llenado, con la misma pérdida de carga del canal.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Costo directo (MUS$) y pérdida de carga de cada alternativa, según la calidad de la roca.}
+\begin{tabular}{@{}p{6.08cm}p{1.96cm}p{1.96cm}p{1.96cm}p{2.16cm}@{}}
+\toprule
+Alternativa & Roca buena & Roca media & Roca mala & Pérdida (m)\\\midrule
+Canal en ladera, 30 \% cubierto (diseño) & 2.70 & 2.70 & 2.70 & 2.44\\
+Canal 100 \% cubierto & 3.13 & 3.13 & 3.13 & 2.44\\
+Túnel a pelo libre 3.2 m & 8.80 & 10.91 & 17.24 & 2.44\\
+Túnel a presión D = 3.0 m + chimenea & 10.52 & 13.06 & 20.68 & 1.43\\
+Tubería a la intemperie (diseño) & 1.27 & 1.27 & 1.27 & igual\\
+Pique inclinado blindado & 3.23 & 3.61 & 4.74 & igual\\
+Casa exterior (diseño), costo adicional & 0.00 & 0.00 & 0.00 & igual\\
+Casa en caverna, costo adicional & 5.50 & 6.82 & 10.39 & igual\\
+\bottomrule
+\end{tabular}
+\end{table}
+El túnel cuesta unos \altdInv{} MUS$ más con gastos generales, IGV y supervisión. Su ventaja es que no se corta por deslizamientos. Una parada en época de lluvias cuesta \altUSdia{} mil US$ por día; para que el túnel se pague, el canal tendría que estar parado **\altDias{} días por año** durante 30 años. Aun si el canal costara el doble de lo presupuestado y la roca fuera buena, harían falta \altDiasMin{} días por año, algo que no ocurre en un canal bien protegido.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Días de parada del canal por año que igualarían el sobrecosto del túnel.}
+\begin{tabular}{@{}p{5.88cm}p{3.53cm}p{2.35cm}@{}}
+\toprule
+Caso & Sobrecosto (MUS$) & Días/año\\\midrule
+canal x1, roca buena & 9.00 & 41\\
+canal x1, roca media & 12.11 & 55\\
+canal x1.5, roca buena & 7.00 & 32\\
+canal x1.5, roca media & 10.12 & 46\\
+canal x2, roca buena & 5.01 & 23\\
+canal x2, roca media & 8.12 & 37\\
+\bottomrule
+\end{tabular}
+\end{table}
+El túnel a presión pierde menos carga (\altHftp{} m frente a \altHfc{} m), pero el tiempo de arranque del agua sube de \altTw{} s a \altTwtp{} s y obliga a una chimenea de equilibrio de unos \altDch{} m de diámetro. La ganancia es de \altGanE{} MWh por año (\altGanEpct{} \%), que vale \altGanVA{} MUS$ en 30 años: no cubre el sobrecosto.
+
+
+\subsection{Tubería forzada: a la intemperie o por un pique}
+La pérdida de carga depende del diámetro, la longitud y la rugosidad, no de si la tubería está afuera o dentro del cerro: un pique inclinado por el mismo trazo \textbf{no es más eficiente}. Cuesta entre \altCpiqB{} y \altCpiqR{} MUS$ frente a \altCtubE{} MUS$ de la tubería sobre silletas, porque hay que excavar en inclinación, rellenar con concreto alrededor del blindaje e inyectar. Un pique vertical sería peor: obligaría a un túnel horizontal blindado de unos 300 m hasta la casa de máquinas. La tubería exterior, además, se inspecciona a simple vista y se repara sin entrar a un espacio confinado.
+
+
+\subsection{Casa de máquinas: exterior o en caverna}
+Una caverna para dos grupos Pelton verticales necesita unos \altLcav{} $\times$ \altBcav{} $\times$ \altHcav{} m (\altVcav{} m$^3$ de roca), un túnel de acceso por donde entre el estator del generador, un túnel de descarga, ventilación, bombeo de drenaje y protección contra incendio. Cuesta entre \altCcavB{} y \altCcavR{} MUS$ más que la casa exterior y suma gastos de operación. La casa exterior está a \altZpiso{} m s.n.m., por encima del nivel del río en la avenida de 100 años (\altZcien{} m) y en la de 500 años (\altZqui{} m), así que no necesita protegerse de crecidas metiéndose en el cerro. Además, el Vol. 11 registra una \textbf{falla inferida cerca de la casa de máquinas}: excavar una caverna ahí sin sondeos ni galería de exploración sería un riesgo grande.
+
+
+\subsection{¿Por qué San Gabán sí está bajo tierra?}
+C.H. San Gabán II (Carabaya, Puno; en servicio desde 2000): 110 MW, salto neto 644 m, 19 m$^3$/s, dos Pelton verticales de 5 inyectores, túnel de aducción de 7 270 m (herradura de 3.60 m), chimenea de equilibrio vertical de 289 m, conducto forzado inclinado a 60$^\circ$ de 3.35 m y unos 738 m, y casa de máquinas en caverna de 51.05 $\times$ 18.6 $\times$ 29.8 m. Esa central tiene 5.5 veces nuestra potencia y 2.8 veces nuestro salto: su agua llega por un túnel largo a presión, baja 638 m por un pique y la caverna queda al pie, en un cañón estrecho sin terrazas. Para San Gabán III (unos 206 MW, Three Gorges, en servicio desde 2025) el esquema también es subterráneo, con túnel, cámara de equilibrio y túnel de descarga. A esas escalas el costo de las obras subterráneas se reparte entre muchos más kilovatios. En nuestro caso hay una terraza junto al río, el salto se gana en sólo 390 m de tubería y la central tiene 20 MW.
+
+
+\subsection{Impacto ambiental y en la fauna}
+\begin{table}[H]\centering\footnotesize
+\caption{Comparación ambiental.}
+\begin{tabular}{@{}p{3.33cm}p{5.68cm}p{5.49cm}@{}}
+\toprule
+Aspecto & Esquema exterior (diseño) & Esquema subterráneo\\\midrule
+Desbosque & Franja del canal y de la tubería (\altFranja{} ha la tubería) & Sólo portales, chimenea y botaderos\\
+Material excedente & \altVexcC{} m$^3$ de corte en ladera & \altVexcT{} m$^3$ del túnel, más caverna y accesos\\
+Barrera para la fauna & Canal abierto: se mitiga cubriéndolo y con pasos de fauna & Ninguna\\
+Ruido y voladuras & Cortes superficiales & Voladuras durante \altMesT{} meses o más\\
+Agua subterránea & Sin efecto & Puede drenar manantiales que alimentan quebradas\\
+Paisaje & Canal y tubería visibles & Casi invisible\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{DECISIÓN}
+\begin{Caja}[Se mantiene el esquema exterior]
+Hacer toda la central subterránea (túnel a presión, pique y caverna) costaría unos \altdTodo{} MUS$ más, es decir \altdTodoPct{} \% de la inversión de \altInvTot{} MUS$, para ganar sólo \altGanEpct{} \% de energía. El proyecto ya tiene VAN cercano a cero, así que ese sobrecosto lo haría inviable. Se mantienen el canal en ladera, la tubería a la intemperie y la casa de máquinas exterior.
+\end{Caja}
+Para el clima de selva se recomienda reforzar el esquema exterior, con estas medidas para el estudio definitivo:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Cubrir el canal en todos los tramos de ladera empinada}, no sólo en el 30 \% previsto: cuesta \altdInvCub{} MUS$ más y se paga si evita \altDiasCub{} días de parada por año. Además impide que caigan ramas, rocas y animales, y la losa sirve de paso de fauna.
+\item Cunetas de coronación, drenes y subdrenes en todo el canal; zanjas de drenaje y protección contra caída de rocas en la tubería.
+\item Bloques de anclaje fundados en roca y válvula de cierre automático en la cabecera de la tubería por si se rompe.
+\item Túneles cortos sólo donde la geología de campo muestre espolones rocosos o tramos inestables que el canal no pueda cruzar.
+\item Sondeos y geología de campo en la terraza de la casa de máquinas por la falla inferida.
+\end{itemize}
+
+\section{SUPUESTOS Y LÍMITES}
+\begin{itemize}[leftmargin=*]
+\item Costo de túnel: 2 500 US$/m en sección de 2.2 $\times$ 2.5 m, escalado con el área a la potencia 0.75 (el mismo supuesto de las Fases 2 y 3, sin cotización). Roca buena $\times$ 0.8, mala $\times$ 1.6 (NVE, 2015: la roca difícil puede triplicar la obra en roca).
+\item Caverna: 90 a 180 US$/m$^3$ excavado y sostenido; NVE (2015) da 50 US$/m$^3$ en Noruega sin sostenimiento. Piques: 1.5 veces el costo del túnel de igual sección.
+\item Precios del canal, la tubería y la casa: Vol. 08 (S/, tipo de cambio 3.70). Valor del día de parada: potencia nominal $\times$ 24 h $\times$ 56.5 US$/MWh.
+\item Hidrología modelada (PISCO, SENAMHI) sin aforos; geotecnia sin datos de campo. Los datos de San Gabán II son de fuentes secundarias publicadas y deben confirmarse con la empresa.
+\end{itemize}
+Referencias: R.J. 267-2019-ANA; Ley 29338; Ley 29763; D.S. 012-96-AG; R.V.M. 000016-2021-VMPCIC/MC; GEOCATMIN-INGEMMET; NVE, Cost base for small hydropower plants (2015); Vols. 05, 05-C, 05-D, 05-E, 08 y 11 de este expediente.
+
+
+\end{document}
