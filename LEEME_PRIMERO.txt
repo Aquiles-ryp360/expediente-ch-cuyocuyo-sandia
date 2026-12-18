@@ -1,17 +1,19 @@
-NOTA (dic-2026): el proyecto cambió de sitio al río Inambari (PCH Inambari–Limbani). Leer AVANCE.md y PLANTEAMIENTO.md primero.
-Los PDF ya están recompilados con el sitio Inambari (12-dic-2026). El texto de abajo describe el encargo original.
-
-EXPEDIENTE TÉCNICO — PEQUEÑA CENTRAL HIDROELÉCTRICA CUYOCUYO–SANDIA (río Sandia, Puno)
+EXPEDIENTE TÉCNICO — PEQUEÑA CENTRAL HIDROELÉCTRICA INAMBARI–LIMBANI (río Inambari, Sandia, Puno)
 Universidad Nacional del Altiplano — EPIME — Curso: Centrales Hidroeléctricas — IX semestre
-Estudiante: DILMAR HUMBERTO SIGUAYRO COILA
-Docente:    GREGORIO MEZA MAROCHO
+Integrantes: CHAÑA CALIZAYA RUSS PHAUL HENRY, MAMANI GALINDO RENZO GABRIEL, MAYTA LAMPA STEVEN ALEX,
+             RAMOS YAPO AQUILES TAYLOR, SIGUAYRO COILA DILMAR HUMBERTO
+Docente:     GREGORIO MEZA MAROCHO
+
+NOTA (dic-2026): el encargo original era el tramo Cuyocuyo–Sandia del río Sandia; se descartó y el
+sitio vigente es el río Inambari aguas abajo de Limbani (ver AVANCE.md y PLANTEAMIENTO.md).
+Los PDF están recompilados con el sitio Inambari (15-dic-2026; EXPEDIENTE_COMPLETO.pdf de 193 páginas).
 
 CONTENIDO (cada carpeta tiene su .tex y su .pdf):
  00 Resumen ejecutivo e índice        06 Planilla de estructuras
  01 Memoria descriptiva               07 Metrados
  02 Estudio de mercado eléctrico      08 Presupuesto y evaluación económica
  03 Esp. técnicas de suministro       09 Cronograma (Gantt y curva S)
- 04 Esp. técnicas de montaje          10 Planos: lista de planos + 10 láminas A3 (10_Planos_A3.pdf)
+ 04 Esp. técnicas de montaje          10 Planos: lista de planos + láminas A3 (10_Planos_A3.pdf)
  05 Cálculos justificativos              e imágenes PNG de cada lámina (10_PLANOS/imagenes)
  05-B Diseño de la turbina Pelton     11 Estudios básicos y TdR
  05-C Control y protecciones          05-E Simulación CFD del desarenador

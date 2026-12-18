@@ -1,6 +1,6 @@
 # Reglas del proyecto — PCH Inambari–Limbani (antes Cuyocuyo–Sandia)
 
-Expediente técnico de una pequeña central hidroeléctrica (río Sandia, Puno, Perú). Idioma de trabajo: español.
+Expediente técnico de una pequeña central hidroeléctrica (río Inambari, provincia de Sandia, Puno, Perú). Idioma de trabajo: español.
 
 ## Al empezar cada sesión
 1. Leer `PLANTEAMIENTO.md` (objetivo, fases, decisiones abiertas) y la última entrada de `14_GESTION/BITACORA.md`.
